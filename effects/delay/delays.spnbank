@@ -1,0 +1,217 @@
+{
+  "version": "2.0",
+  "name": "",
+  "description": "",
+  "author": "",
+  "license": "",
+  "slots": [
+    {
+      "slot": 1,
+      "path": "digital-delay.spndiagram",
+      "name": "Digital Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "path": "vintage-delay.spndiagram",
+      "name": "Vintage Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "path": "modulated-delay.spndiagram",
+      "name": "Modulated Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "path": "modulated-vintage-delay.spndiagram",
+      "name": "Modulated Vintage Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "path": "delay-chorus-reverb.spndiagram",
+      "name": "Delay-Chorus-Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "path": "mn3011-delay.spndiagram",
+      "name": "MN3011 Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "path": "eight-tap-delay.spndiagram",
+      "name": "Eight-Tap Delay",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "path": "automatic-double-tracker.spndiagram",
+      "name": "Automatic Double Tracker",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

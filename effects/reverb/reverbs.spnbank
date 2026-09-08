@@ -1,0 +1,217 @@
+{
+  "version": "2.0",
+  "name": "Reverbs",
+  "description": "A collection of reverb effects",
+  "author": "Audiofab",
+  "license": "",
+  "slots": [
+    {
+      "slot": 1,
+      "path": "room-reverb.spndiagram",
+      "name": "Room Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Reverb Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Tone",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "path": "hall-reverb.spndiagram",
+      "name": "Hall Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Reverb Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Tone",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "path": "plate-reverb.spndiagram",
+      "name": "Plate Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Damping",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Decay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "path": "spring-reverb.spndiagram",
+      "name": "Spring Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Reverb Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Tone",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "path": "shimmer-reverb.spndiagram",
+      "name": "Shimmer Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Reverb Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Shimmer",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "path": "mn3011-reverb.spndiagram",
+      "name": "MN3011 Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "path": "cascaded-reverb.spndiagram",
+      "name": "Cascaded Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Damping",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "path": "three-tap-reverb.spndiagram",
+      "name": "Three Tap Reverb",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Delay Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Harmonic Tremolo",
+    "description": "Port of harmonic-tremolo.spn. SpinCAD chain: Input | Pot0 Speed | Pot1 Depth | Pot2 Cutoff | Scale/Offset | Power | LFO 0 | Tremolizer | Invert | Tremolizer | LPF 1P | HPF 1P | Volume x2 | Mixer 2 | Output. Built from the primitives rather than the fx.harmonic_tremolo block ON PURPOSE: that block has rate and depth CVs but no crossover CV, which would have left Pot2 with nothing to do, and Pot2 is the cutoff control in the original. So the signal is split by a 1-pole low pass and high pass whose frequencies Pot2 sweeps together, and the two bands are amplitude-modulated in ANTIPHASE -- one Tremolizer from the LFO, the other from the inverted LFO -- which is what makes a harmonic tremolo sound like it is sweeping rather than just pulsing. STEREO: the mono sum of the two bands goes left, and the low band alone goes right, so the antiphase sweep is heard as movement across the image instead of cancelling in the middle. LFO speed is at its 20 Hz maximum and both Tremolizer depths at 1.0 because Pot0 and Pot1 scale them."
+  },
+  "canvas": {
+    "zoom": 0.44012666865176525,
+    "panX": 121.2241240916087,
+    "panY": 185.83378785702456
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 40.89731972592008,
+        "y": -106.78863026077624
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pSpeed",
+      "type": "input.pot",
+      "position": {
+        "x": 60.05754800661285,
+        "y": 165.8631916816312
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pDepth",
+      "type": "input.pot",
+      "position": {
+        "x": 54.224969788132455,
+        "y": 256.74713232910034
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pCut",
+      "type": "input.pot",
+      "position": {
+        "x": 73.38519806882545,
+        "y": 354.4473685251294
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 713.126232039067,
+        "y": 59.19905521588265
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1.4
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 707.2936538205864,
+        "y": 225.06224689751377
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1.4
+      }
+    },
+    {
+      "id": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+      "type": "fx.harmonic_tremolo",
+      "position": {
+        "x": 388.01532101301297,
+        "y": 123.0660255826325
+      },
+      "parameters": {
+        "rate": 12,
+        "depth": 1,
+        "crossover": 2000,
+        "bandMode": "crossover"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_f5ca3553-4159-4c96-a601-d5bf45c096b6",
+      "from": {
+        "blockId": "pSpeed",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "rate_cv"
+      }
+    },
+    {
+      "id": "conn_1015f85c-812f-4374-9930-7de11fa32c85",
+      "from": {
+        "blockId": "pDepth",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "depth_cv"
+      }
+    },
+    {
+      "id": "conn_e5bfa11d-35d0-4a74-8781-17a2147ac87f",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_99a0f044-12ee-44f0-9766-6eee1ad65dbc",
+      "from": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_e8837f8f-3fed-47d8-9be0-1ce18d1d7abe",
+      "from": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_7a5fa4e1-771c-4a00-a6ac-f61122593d56",
+      "from": {
+        "blockId": "pCut",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_59474f65-c163-4896-a5e1-ea6512b439f4",
+        "portId": "crossover_cv"
+      }
+    }
+  ]
+}

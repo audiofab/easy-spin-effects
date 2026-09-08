@@ -1,0 +1,245 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Spring Reverb",
+    "description": "Port of spring-reverb.spn. Pot0 Tone, Pot1 Reverb Time, Pot2 Mix. STEREO: the spring_reverb block produces two decorrelated outputs and both are used, one crossfade per channel against the mono dry, so the tank image is preserved. The original summed to mono at the DACs. Tone and Reverb Time are driven by CV, which this block maps to its full internal range ([0.1,0.5] and [0.7,0.85]) on its own, so the matching parameters are bypassed and the pots get full travel. chirpFilters is 27 rather than 33: stereo costs a second crossfade, and each filter is 2 instructions."
+  },
+  "canvas": {
+    "zoom": 0.5688000922764596,
+    "panX": 37.89538945100787,
+    "panY": 179.11124751778732
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 133.61492284868248,
+        "y": -16.907416956342075
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTone",
+      "type": "input.pot",
+      "position": {
+        "x": 8.790449755310988,
+        "y": 274.26408983554
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": 5.274260659059806,
+        "y": 188.34122534910455
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": 321.73063369031803,
+        "y": 419.33928370729575
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "spring",
+      "type": "effects.springreverb",
+      "position": {
+        "x": 260,
+        "y": 180
+      },
+      "parameters": {
+        "tone": 1,
+        "reverbTime": 0.85,
+        "chirpFilters": 26
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 936.6949875809156,
+        "y": 107.69328702349884
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 933.178806214337,
+        "y": 370.7604167885107
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_d5dbf793-3039-453c-9864-f697d468b117",
+      "type": "math.crossfade",
+      "position": {
+        "x": 655.9504018849303,
+        "y": 133.4286434286006
+      },
+      "parameters": {
+        "fade": 1,
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "block_47456180-2cc0-44b0-a27e-54c67b1723de",
+      "type": "math.crossfade",
+      "position": {
+        "x": 659.4664777649042,
+        "y": 310.9928974346552
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": 0,
+        "fade": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spring",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_6b6e9568-ee01-42d5-9716-3dafcd651250",
+      "from": {
+        "blockId": "block_d5dbf793-3039-453c-9864-f697d468b117",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_4ecb51b8-7bf9-4476-851e-abc580382d11",
+      "from": {
+        "blockId": "block_47456180-2cc0-44b0-a27e-54c67b1723de",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_6aecd065-e94f-4d6b-ba54-5bb9f2e99f1f",
+      "from": {
+        "blockId": "spring",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_d5dbf793-3039-453c-9864-f697d468b117",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_3dc8d6d6-e892-46bf-8539-264882d8b54b",
+      "from": {
+        "blockId": "spring",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "block_47456180-2cc0-44b0-a27e-54c67b1723de",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_1e7e4fda-510f-4930-839c-53824dd3b609",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_d5dbf793-3039-453c-9864-f697d468b117",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_a3d98070-0118-4400-bc53-87120bcad58d",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_47456180-2cc0-44b0-a27e-54c67b1723de",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_b8879710-2f2c-4458-9172-fce63463db7f",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_47456180-2cc0-44b0-a27e-54c67b1723de",
+        "portId": "input0"
+      }
+    },
+    {
+      "id": "conn_31d4abe1-05c5-465d-bd32-a7973a06f0a6",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_d5dbf793-3039-453c-9864-f697d468b117",
+        "portId": "input0"
+      }
+    },
+    {
+      "id": "conn_c67a22e8-f37b-4532-9033-1bca0af4c502",
+      "from": {
+        "blockId": "pTone",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spring",
+        "portId": "reverbTimeCV"
+      }
+    },
+    {
+      "id": "conn_8b1f7673-1f25-4bba-833f-94f0e035c74f",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spring",
+        "portId": "toneCV"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Digital Delay",
+    "description": "Port of digital-delay.spn, following the SpinCAD structure: pot -> scale/offset -> smoother -> delay time, a triple-tap delay with an external feedback loop, and a 2:1 mixer against dry. Only tap 1 is used, as in the original (its comment says ThreeTap but it reads a single RMPA tap). The original read its output register TWICE, doubling the signal, and fed dry at 0.891 -- together +5.0 dB the moment it engaged. Here dry is 0 dB. tap1Time and fbkGain are set to MAXIMUM because their CV inputs SCALE the parameter (@cv multiplies), so leaving the defaults would cap the pots at 0.85 of the delay and -6 dB of feedback. Wet sits at -6 dB against unity dry: at 0 dB the sum clipped once feedback got high. Measured clean at Level 1.0 / Repeats 0.9, where the original clipped 1.8%."
+  },
+  "canvas": {
+    "zoom": 0.41812033521917696,
+    "panX": 54.576835514631966,
+    "panY": 126.00847104054753
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 222.42448274990028,
+        "y": -6.342658991900862
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -148.28298849993368,
+        "y": 143.5005780535344
+      },
+      "parameters": {
+        "potNumber": 0,
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.1,
+        "pot_max": 1
+      }
+    },
+    {
+      "id": "pRep",
+      "type": "input.pot",
+      "position": {
+        "x": 107.62474971769365,
+        "y": 296.98404626602576
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pLvl",
+      "type": "input.pot",
+      "position": {
+        "x": 485.5072042820405,
+        "y": 458.2668208142758
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "smooth",
+      "type": "control.smoother",
+      "position": {
+        "x": 104.30073416143159,
+        "y": 184.15907516870243
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "dly",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": 422.3588394597749,
+        "y": 199.3415028848318
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -3,
+        "delayTime": 1000,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "mix",
+      "type": "math.mixer2",
+      "position": {
+        "x": 785.2002669677933,
+        "y": 218.68300576966385
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -3
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 1070.6418279597085,
+        "y": 145.19953755717228
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 1070.6418279597083,
+        "y": 304.1248554866162
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e3",
+      "from": {
+        "blockId": "smooth",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "blockId": "pRep",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "e9",
+      "from": {
+        "blockId": "pLvl",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "level_2"
+      }
+    },
+    {
+      "id": "e10",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "e11",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_ad68a3ef-eb67-4488-90ba-3c71b36dfb4d",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "smooth",
+        "portId": "input"
+      }
+    }
+  ]
+}

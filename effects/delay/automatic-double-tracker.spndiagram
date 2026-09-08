@@ -1,0 +1,299 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Automatic Double Tracker",
+    "description": "Port of automatic-double-tracker.spn. SpinCAD chain: Input | Pot0 Delay (speedup high-shelf) | Pot1 Chorus Depth -> Scale/Offset | Pot2 Mix | Smoother | ThreeTap | Chorus | LPF 1P | Mixer 3 | Output. An ADT is a short delay plus a detuned copy, so unlike the rest of this family it has NO feedback -- one repeat only. The 3:1 mixer is what the original used: dry, the dry delay tap, and the chorused tap, so you hear the doubling as two distinct voices. Pot1 drives the chorus width CV, so width sits at its maximum of 10 for full pot travel. STEREO: BOTH sides carry the chorused tap -- an earlier version panned the plain tap left and the chorused tap right, which left the left channel with no chorus at all and made the patch sound flat. The stereo now comes from how much of the un-chorused tap each side adds underneath."
+  },
+  "canvas": {
+    "zoom": 0.3004975455147211,
+    "panX": 207.72952898568383,
+    "panY": 128.6337172926564
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -281.8462836919779,
+        "y": 35.55883765267015
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -581.7007978707624,
+        "y": 191.96364778640725
+      },
+      "parameters": {
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.1,
+        "pot_max": 1,
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pDepth",
+      "type": "input.pot",
+      "position": {
+        "x": 36.11744600918274,
+        "y": 392.6544179670806
+      },
+      "parameters": {
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.18
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": 575.5991151262388,
+        "y": 248.68133600103806
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -337.01209332774874,
+        "y": 210.5139596500917
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "dly",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": 0.19192262153967476,
+        "y": 177.68505665018478
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -6,
+        "delayTime": 50,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "cho",
+      "type": "fx.chorus",
+      "position": {
+        "x": 274.03923695328535,
+        "y": 290.57383145697463
+      },
+      "parameters": {
+        "baseDelay": 10,
+        "rate": 0.5,
+        "width": 10,
+        "lfoSel": 0
+      }
+    },
+    {
+      "id": "lpf",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 545.618879953498,
+        "y": 385.79425995218855
+      },
+      "parameters": {
+        "freq": 3090
+      }
+    },
+    {
+      "id": "mixL",
+      "type": "math.mixer3",
+      "position": {
+        "x": 935.9601705410155,
+        "y": 110.70646453190113
+      },
+      "parameters": {
+        "gain1": -6,
+        "gain2": -6,
+        "gain3": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1240.261788035026,
+        "y": 235.7651407830523
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1266.0570479625044,
+        "y": 4.573041133661633
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "pDepth",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "lfo_width"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "cho",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpf",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "level_2"
+      }
+    },
+    {
+      "id": "c15",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_8b078930-e8dd-4883-83c0-ff6fe6a7704b",
+      "from": {
+        "blockId": "lpf",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_0a81fc4c-8f19-47c1-85d8-a69b641acbb1",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap2"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_884305c0-a6e0-4a12-b584-58d4c484fd8f",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input3"
+      }
+    },
+    {
+      "id": "conn_a65fe5d0-bfcc-4dbc-a580-76507d1c2e3e",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "level_1"
+      }
+    },
+    {
+      "id": "conn_016d1a3f-9e91-4e53-902c-3be6af4cc6c2",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    }
+  ]
+}

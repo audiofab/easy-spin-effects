@@ -1,0 +1,369 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "MN3011 Reverb",
+    "description": "Port of mn3011-reverb.spn. SpinCAD chain: Input | Pot0 | Pot1 | Pot2 | Feedback Output | Scale/Offset | Smoother | MN3011 | LPF 1P | Allpass | LPF 1P | LFO 0 | Crossfade x2 | FB In 1 | Output. The MN3011 bucket-brigade block supplies the multi-tap early-reflection pattern this reverb is built on, its summed mix returning through a damping low pass to the feedback input to build the tail. SUBSTITUTION: the single Allpass stage has no ATL equivalent (see the three-tap-reverb port for the same problem), so the tail leans on the chip's six unevenly spaced taps for diffusion instead. Pot0 sets delay time through the smoother, Pot1 the feedback, Pot2 the crossfade against dry -- and the original's two Crossfade blocks map cleanly onto the stereo pair here. STEREO: the summed tap mix goes left and the raw sixth tap right, so the two sides hear different tap weightings. time is 1.0 because the smoothed pot scales it."
+  },
+  "canvas": {
+    "zoom": 0.3409810100973489,
+    "panX": 277.47913580142904,
+    "panY": 230.5886666842281
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -217.98921749367275,
+        "y": -22.774964817831687
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -550.1390321779776,
+        "y": 149.66405451718038
+      },
+      "parameters": {
+        "potNumber": 0,
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.2,
+        "pot_max": 1
+      }
+    },
+    {
+      "id": "pFbk",
+      "type": "input.pot",
+      "position": {
+        "x": -231.57476479161778,
+        "y": 283.06027702162487
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": 685.5364857465343,
+        "y": 209.1026963246983
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -293.9638682448628,
+        "y": 178.94615214010742
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "mn",
+      "type": "effects.delay.mn3011",
+      "position": {
+        "x": 0,
+        "y": 150
+      },
+      "parameters": {
+        "input_gain": -3,
+        "fb_level": 1,
+        "fbk_gain": -3,
+        "time": 1,
+        "max_delay": 962,
+        "tap1_gain": -1,
+        "tap2_gain": -3,
+        "tap3_gain": -4,
+        "tap4_gain": -5,
+        "tap5_gain": -6,
+        "tap6_gain": -8
+      }
+    },
+    {
+      "id": "lpfFb",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 296.7526942956406,
+        "y": 268.22071505946934
+      },
+      "parameters": {
+        "freq": 3890
+      }
+    },
+    {
+      "id": "mixL",
+      "type": "math.crossfade",
+      "position": {
+        "x": 919.9173019049538,
+        "y": 118.74874029075409
+      },
+      "parameters": {
+        "fade": 1,
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "mixR",
+      "type": "math.crossfade",
+      "position": {
+        "x": 238.5216514256059,
+        "y": 526.6192301470877
+      },
+      "parameters": {
+        "fade": 1,
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1221.4767723759653,
+        "y": 74.39419191473587
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1230.6848976585622,
+        "y": 181.85066503682856
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_9b9dfdbe-53e1-477f-b848-e0f666e5188e",
+      "type": "effects.reverb.allpass4",
+      "position": {
+        "x": 608.189456338657,
+        "y": 306.1266141520049
+      },
+      "parameters": {
+        "inputGain": 0
+      }
+    },
+    {
+      "id": "block_48ff5352-454d-41c2-9173-005b180dcdf5",
+      "type": "control.sincos_lfo",
+      "position": {
+        "x": -76.90308985518777,
+        "y": 565.8929871219356
+      },
+      "parameters": {
+        "speed": 1.5,
+        "width": 1,
+        "outputRange": "unipolar"
+      }
+    },
+    {
+      "id": "block_8f036ad6-fbaa-4952-84af-9e0c5b96f819",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 341.2886176521181,
+        "y": 147.70390077150833
+      },
+      "parameters": {
+        "freq": 5000
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mn",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "mn",
+        "portId": "time_cv"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "pFbk",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mn",
+        "portId": "fb_level_cv"
+      }
+    },
+    {
+      "id": "conn_4dea9deb-e54c-44e1-bbad-fb90541593e7",
+      "from": {
+        "blockId": "mn",
+        "portId": "tap6"
+      },
+      "to": {
+        "blockId": "lpfFb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_ba5df77b-8ddd-4c8a-9124-16ec9ded71b1",
+      "from": {
+        "blockId": "lpfFb",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "block_9b9dfdbe-53e1-477f-b848-e0f666e5188e",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_561bc96f-cf35-41fc-baa9-4a8765e757b2",
+      "from": {
+        "blockId": "block_9b9dfdbe-53e1-477f-b848-e0f666e5188e",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_e60befbc-ef94-4b90-83bd-c2cf15ed4b73",
+      "from": {
+        "blockId": "lpfFb",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_9bcfa036-6208-425c-a91e-d8b60fcd5e83",
+      "from": {
+        "blockId": "block_48ff5352-454d-41c2-9173-005b180dcdf5",
+        "portId": "sine"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input0"
+      }
+    },
+    {
+      "id": "conn_754a17fc-7285-488a-9e41-57fc6155827c",
+      "from": {
+        "blockId": "mixR",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "mn",
+        "portId": "fb_in"
+      }
+    },
+    {
+      "id": "conn_05e1bbdf-4cb9-4c55-bc0d-cb2486c17c71",
+      "from": {
+        "blockId": "mn",
+        "portId": "mix"
+      },
+      "to": {
+        "blockId": "block_8f036ad6-fbaa-4952-84af-9e0c5b96f819",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_78a889fe-b7f0-4a3d-a0a6-46bd51ee81ce",
+      "from": {
+        "blockId": "block_8f036ad6-fbaa-4952-84af-9e0c5b96f819",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_2a41f506-5e54-49bd-8d71-27c7cf7eb54a",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_fe6f180c-d8ca-4ba9-b6b6-2e25c284502a",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_43d63c87-f992-4a23-b826-958d6a7168c0",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_1f65cb3b-8c29-4d97-807b-c6fa99d84f05",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input0"
+      }
+    }
+  ]
+}

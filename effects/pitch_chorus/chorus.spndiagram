@@ -1,0 +1,277 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Chorus",
+    "description": "Port of chorus.spn. SpinCAD chain: Input | Pot0 Speed | Pot1 Depth | Pot2 Feedback | Feedback Output | HPF 1P | Mixer 2 | Chorus | Mixer 2 | LPF 1P | FB In 1 | Output. The first 2:1 mixer sums the input with the fed-back, low-passed chorus output; the high pass in front of the delay line keeps the recirculating bass from building up, which is what the original used it for. rate and width are both at their maximum of 10 because Pot0 and Pot1 drive the block's rate and width CVs -- that is what gives full pot travel. MONO, like the original: fx.chorus has a single output, so there is no genuine stereo pair to spread here (see the multi-voice-chorus port, whose block does offer one)."
+  },
+  "canvas": {
+    "zoom": 0.3235335449737089,
+    "panX": -0.8864519214153006,
+    "panY": 239.48035457983644
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 130.41986705087731,
+        "y": -111.42595210447143
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pRate",
+      "type": "input.pot",
+      "position": {
+        "x": 953.4012779837944,
+        "y": -60.51167485403721
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pDepth",
+      "type": "input.pot",
+      "position": {
+        "x": 1012.0997045424856,
+        "y": 27.54726424232223
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pFbk",
+      "type": "input.pot",
+      "position": {
+        "x": 508.55853242308194,
+        "y": 49.60849348266464
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "mixIn",
+      "type": "math.mixer2",
+      "position": {
+        "x": 761.8513132857333,
+        "y": -224.73733328464115
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -3
+      }
+    },
+    {
+      "id": "hpf",
+      "type": "filter.hpf_1p",
+      "position": {
+        "x": 420.93209134550796,
+        "y": -85.82581006759011
+      },
+      "parameters": {
+        "freq": 40
+      }
+    },
+    {
+      "id": "cho",
+      "type": "fx.chorus",
+      "position": {
+        "x": 1246.9812050405533,
+        "y": -54.88631193032916
+      },
+      "parameters": {
+        "baseDelay": 16,
+        "rate": 7.7,
+        "width": 2,
+        "lfoSel": 0
+      }
+    },
+    {
+      "id": "lpfFb",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 1366.2764201650084,
+        "y": -400.3994794053219
+      },
+      "parameters": {
+        "freq": 3235
+      }
+    },
+    {
+      "id": "mixOut",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1478.6248726114977,
+        "y": 243.25164656779742
+      },
+      "parameters": {
+        "gain1": -6,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1749.782965277777,
+        "y": 170.72433541949886
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1755.8541527414889,
+        "y": 306.7767755832874
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "pDepth",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "lfo_width"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "mixOut",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "blockId": "mixOut",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_3843e8c8-7077-4ecf-b6e3-0b73aa42a2f4",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "hpf",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_69c71b14-af4c-4737-975e-af7dd8e5f6d7",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "mixOut",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_8930c658-882e-4947-8b76-c9390a0fdeea",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "mixIn",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_7f668c7d-842a-4d9c-af47-af87e8b26d8a",
+      "from": {
+        "blockId": "mixIn",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_3c896120-b3b3-460c-888c-175efe8b7097",
+      "from": {
+        "blockId": "cho",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixOut",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_9ad13a30-58e2-474c-9eb2-08a589dc0b2a",
+      "from": {
+        "blockId": "mixOut",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "lpfFb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_98356027-a131-4ad5-949c-fd6c2f6b9066",
+      "from": {
+        "blockId": "lpfFb",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "mixIn",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_d3d4adb9-f200-427f-96e8-0af0edcac562",
+      "from": {
+        "blockId": "pFbk",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixIn",
+        "portId": "level_2"
+      }
+    }
+  ]
+}

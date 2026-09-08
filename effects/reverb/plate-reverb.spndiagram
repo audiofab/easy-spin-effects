@@ -1,0 +1,247 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Plate Reverb",
+    "description": "Port of plate-reverb.spn. That patch is hand-written assembly with no SpinCAD graph, and we have a dedicated plate reverb block, so this is the block plus a stereo mix. Pot0 Damping, Pot1 Decay, Pot2 Mix -- the same map as the original's header comments. damping and decayTime sit at 1.0 because their CV inputs scale them down from there, which is what gives full pot travel. density is Standard rather than High: High costs 122 of the 128 instructions on its own and leaves no room for the stereo mix. This one needed no level correction -- it measures -6.9 dB at full wet against the original's -6.4 dB, and 0% clipping. STEREO: outL and outR are decorrelated and both are used, one crossfade per channel against the mono dry."
+  },
+  "canvas": {
+    "zoom": 0.6286737862002976,
+    "panX": -41.14233228867147,
+    "panY": 384.1980250711865
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 310.17879142969593,
+        "y": -375.3976016878004
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pDamp",
+      "type": "input.pot",
+      "position": {
+        "x": 240.91207437355712,
+        "y": -63.626712150474646
+      },
+      "parameters": {
+        "potNumber": 0,
+        "invert": true
+      }
+    },
+    {
+      "id": "pDecay",
+      "type": "input.pot",
+      "position": {
+        "x": 241.63441794770853,
+        "y": 41.35736289780846
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": 562.0795157647777,
+        "y": 101.80273944075941
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "plate",
+      "type": "effects.platereverb",
+      "position": {
+        "x": 491.2221382397686,
+        "y": -101.80273944075938
+      },
+      "parameters": {
+        "damping": 1,
+        "decayTime": 1,
+        "preDelay": 20,
+        "density": "Standard"
+      }
+    },
+    {
+      "id": "mixL",
+      "type": "math.crossfade",
+      "position": {
+        "x": 878.0445788163704,
+        "y": -211.08159145394356
+      },
+      "parameters": {
+        "fade": 1,
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "mixR",
+      "type": "math.crossfade",
+      "position": {
+        "x": 902.6268294235754,
+        "y": 13.202568876479404
+      },
+      "parameters": {
+        "fade": 1,
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1189.668057394369,
+        "y": -168.1335607523732
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1195.1623823751315,
+        "y": -5.885444768662808
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "plate",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pDamp",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "plate",
+        "portId": "dampingCV"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "pDecay",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "plate",
+        "portId": "decayTimeCV"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "plate",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input0"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "plate",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input0"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "mixR",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    }
+  ]
+}

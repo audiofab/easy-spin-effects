@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-05-16T14:40:35.140Z",
+  "generatedAt": "2026-09-08T18:57:51.446Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -58,6 +58,10 @@
       "directoryPath": "effects/delay",
       "file": "automatic-double-tracker",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/automatic-double-tracker.spn"
     },
     {
@@ -111,6 +115,10 @@
       "directoryPath": "effects/delay",
       "file": "delay-chorus-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/delay-chorus-reverb.spn"
     },
     {
@@ -161,6 +169,10 @@
       "directoryPath": "effects/delay",
       "file": "digital-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/digital-delay.spn"
     },
     {
@@ -213,6 +225,10 @@
       "directoryPath": "effects/delay",
       "file": "eight-tap-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/eight-tap-delay.spn"
     },
     {
@@ -265,6 +281,10 @@
       "directoryPath": "effects/delay",
       "file": "mn3011-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/mn3011-delay.spn"
     },
     {
@@ -316,6 +336,10 @@
       "directoryPath": "effects/delay",
       "file": "modulated-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/modulated-delay.spn"
     },
     {
@@ -368,6 +392,10 @@
       "directoryPath": "effects/delay",
       "file": "modulated-vintage-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/modulated-vintage-delay.spn"
     },
     {
@@ -419,6 +447,10 @@
       "directoryPath": "effects/delay",
       "file": "vintage-delay",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/vintage-delay.spn"
     },
     {
@@ -469,6 +501,10 @@
       "directoryPath": "effects/modulation",
       "file": "basic-tremolo",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/basic-tremolo.spn"
     },
     {
@@ -519,6 +555,10 @@
       "directoryPath": "effects/modulation",
       "file": "flanger",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/flanger.spn"
     },
     {
@@ -570,6 +610,10 @@
       "directoryPath": "effects/modulation",
       "file": "harmonic-tremolo",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/harmonic-tremolo.spn"
     },
     {
@@ -619,6 +663,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/chorus.spn"
     },
     {
@@ -671,6 +719,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "fourth-fifth-chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/fourth-fifth-chorus.spn"
     },
     {
@@ -722,6 +774,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "multi-voice-chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/multi-voice-chorus.spn"
     },
     {
@@ -774,6 +830,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "octave-chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/octave-chorus.spn"
     },
     {
@@ -826,6 +886,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "octave-chorus-split",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/octave-chorus-split.spn"
     },
     {
@@ -878,6 +942,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "octave-flanger",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/octave-flanger.spn"
     },
     {
@@ -930,6 +998,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "octave-multi-chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/octave-multi-chorus.spn"
     },
     {
@@ -982,6 +1054,10 @@
       "directoryPath": "effects/pitch_chorus",
       "file": "third-fifth-chorus",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/third-fifth-chorus.spn"
     },
     {
@@ -1033,6 +1109,10 @@
       "directoryPath": "effects/reverb",
       "file": "cascaded-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/cascaded-reverb.spn"
     },
     {
@@ -1084,6 +1164,10 @@
       "directoryPath": "effects/reverb",
       "file": "hall-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/hall-reverb.spn"
     },
     {
@@ -1136,6 +1220,10 @@
       "directoryPath": "effects/reverb",
       "file": "mn3011-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/mn3011-reverb.spn"
     },
     {
@@ -1187,6 +1275,10 @@
       "directoryPath": "effects/reverb",
       "file": "plate-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/plate-reverb.spn"
     },
     {
@@ -1237,6 +1329,10 @@
       "directoryPath": "effects/reverb",
       "file": "room-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/room-reverb.spn"
     },
     {
@@ -1289,6 +1385,10 @@
       "directoryPath": "effects/reverb",
       "file": "shimmer-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/shimmer-reverb.spn"
     },
     {
@@ -1341,6 +1441,10 @@
       "directoryPath": "effects/reverb",
       "file": "spring-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/spring-reverb.spn"
     },
     {
@@ -1392,6 +1496,10 @@
       "directoryPath": "effects/reverb",
       "file": "three-tap-reverb",
       "format": "spn",
+      "formats": [
+        "spn",
+        "spndiagram"
+      ],
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/three-tap-reverb.spn"
     }
   ]

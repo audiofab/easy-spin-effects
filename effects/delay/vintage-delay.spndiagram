@@ -1,0 +1,282 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Modulated Delay",
+    "description": "Port of modulated-delay.spn. SpinCAD chain: Input | Feedback Output | Pot0 Delay | Pot1 Repeats | Pot2 Level | Scale/Offset | Smoother | ThreeTap | Chorus | Mixer 2 | FB In 1 | Output. The chorus sits INSIDE the feedback loop -- the delay output is modulated and that modulated signal is what feeds back, so each repeat drifts further, which is the point of the patch. No pot drives the chorus, so its rate and width stay at musical values rather than maxima; the max-value rule only applies where a CV scales the parameter."
+  },
+  "canvas": {
+    "zoom": 0.33886094666683864,
+    "panX": 71.55717609552107,
+    "panY": 184.11349047191624
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -212.47826678350918,
+        "y": 56.07041324625186
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -522.0380652448607,
+        "y": 156.40694221322894
+      },
+      "parameters": {
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.1,
+        "pot_max": 1,
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pRpt",
+      "type": "input.pot",
+      "position": {
+        "x": -264.9891522835205,
+        "y": 292.1563637567858
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pLvl",
+      "type": "input.pot",
+      "position": {
+        "x": 375.70107570360085,
+        "y": 309.86281004507623
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -287.9891673969334,
+        "y": 168.21123973875558
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "dly",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": 0,
+        "y": 150
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -3,
+        "delayTime": 950,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "mix",
+      "type": "math.mixer2",
+      "position": {
+        "x": 646.8967426623736,
+        "y": 117.53818180480181
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -4
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 921.6521778556731,
+        "y": 37.859173507496564
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 927.8586925309257,
+        "y": 188.3639669579619
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_7a587197-91d3-4e52-90ee-cf7cd2662ad9",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 322.97685131994837,
+        "y": 185.59391849907
+      },
+      "parameters": {
+        "freq": 2570
+      }
+    },
+    {
+      "id": "block_14d49dc8-99d1-4de0-8840-716b5a93bb02",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 7.206378548925159,
+        "y": 386.2671700094975
+      },
+      "parameters": {
+        "freq": 1737
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "pRpt",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "pLvl",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "level_2"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_66f83a77-55ff-46a4-94e2-12eb66319ef0",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "block_14d49dc8-99d1-4de0-8840-716b5a93bb02",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_d082f8b2-f0aa-4bdc-9212-d70b83c613f4",
+      "from": {
+        "blockId": "block_14d49dc8-99d1-4de0-8840-716b5a93bb02",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "conn_974c6295-5306-454b-833b-e635b2db3208",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "block_7a587197-91d3-4e52-90ee-cf7cd2662ad9",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_7f74bbe1-05a3-4f24-a6b6-0c1d8a73d877",
+      "from": {
+        "blockId": "block_7a587197-91d3-4e52-90ee-cf7cd2662ad9",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input2"
+      }
+    }
+  ]
+}

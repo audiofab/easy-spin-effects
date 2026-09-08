@@ -1,0 +1,217 @@
+{
+  "version": "2.0",
+  "name": "Pitch and Chorus Effects",
+  "description": "A collection of pitch and chorus effects for audio processing",
+  "author": "Audiofab",
+  "license": "",
+  "slots": [
+    {
+      "slot": 1,
+      "path": "chorus.spndiagram",
+      "name": "Chorus",
+      "description": "A simple chorus effect",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "path": "multi-voice-chorus.spndiagram",
+      "name": "Multi-Voice Chorus",
+      "description": "A chorus effect with multiple voice modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "path": "octave-chorus.spndiagram",
+      "name": "Octave Chorus",
+      "description": "A chorus effect with octave modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Octave Up/Dn Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "path": "octave-chorus-split.spndiagram",
+      "name": "Octave Chorus Split",
+      "description": "A chorus effect with split octave level control",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Octave Up Level",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Octave Down Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "path": "third-fifth-chorus.spndiagram",
+      "name": "Third-Fifth Chorus",
+      "description": "A chorus effect with third and fifth interval modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Third Level",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Fifth Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "path": "fourth-fifth-chorus.spndiagram",
+      "name": "Fourth-Fifth Chorus",
+      "description": "A chorus effect with fourth and fifth interval modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Fourth Level",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Fifth Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "path": "octave-multi-chorus.spndiagram",
+      "name": "Octave Multi Chorus",
+      "description": "A multi-chorus effect with octave up/down modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Octave Up Level",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Octave Down Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "path": "octave-flanger.spndiagram",
+      "name": "Octave Flanger",
+      "description": "A flanger effect with octave modulation",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Octave Up Level",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Octave Down Level",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

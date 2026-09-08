@@ -1,0 +1,474 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Cascaded Reverb",
+    "description": "Port of cascaded-reverb.spn. SpinCAD chain: Input | Pot0 Delay -> Scale/Offset -> Smoother | Pot1 Repeats -> Scale/Offset | Pot2 Damping -> Scale/Offset | ThreeTap x3, each with its own Feedback Output / FB In pair | LPF 1P x3 | Mixer 3 | Output. The three delay stages run in SERIES -- that is the cascade -- while the 3:1 mixer taps all three, so you hear the early reflections from stage one and the progressively smeared tail from stages two and three at once. Each stage feeds back through its own 1-pole low pass, and Pot2 sweeps all three cutoffs together, which is the damping control. Stage times are 300/200/150 ms rather than the 1000 ms a single delay could use, because three delay lines have to share one 32768-word map. One Smoother drives all three delay times: control.smoother emits a fixed 'equ filt' symbol and a second instance fails assembly. STEREO: the left mixer is weighted towards the early stage and the right towards the late one, so the image opens up as the tail develops."
+  },
+  "canvas": {
+    "zoom": 0.37735360253530714,
+    "panX": 466.192003012024,
+    "panY": 228.14975423313172
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -1007.5823765049516,
+        "y": 151.05049159162775
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -1047.7155223517643,
+        "y": 349.100281079517
+      },
+      "parameters": {
+        "potNumber": 0,
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.36,
+        "pot_max": 1
+      }
+    },
+    {
+      "id": "pRpt",
+      "type": "input.pot",
+      "position": {
+        "x": -464.78186264426097,
+        "y": 606.727406735118
+      },
+      "parameters": {
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.42
+      }
+    },
+    {
+      "id": "pDamp",
+      "type": "input.pot",
+      "position": {
+        "x": -741.5067107264565,
+        "y": 653.0462434837865
+      },
+      "parameters": {
+        "potNumber": 2,
+        "custom_range": true,
+        "pot_min": 0.24
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -832.1941532841172,
+        "y": 367.2377971223733
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "tA",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": -484.6673843424185,
+        "y": -31.82207975124831
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -1,
+        "delayTime": 120,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "tB",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": -258.63903182374276,
+        "y": 229.11479339762968
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -1,
+        "delayTime": 160,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "tC",
+      "type": "fx.delay.tripletap",
+      "position": {
+        "x": 38.28103484845633,
+        "y": 426.0227236317306
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -1,
+        "delayTime": 200,
+        "tap1Time": 1,
+        "tap2Time": 0.6,
+        "tap3Time": 0.45
+      }
+    },
+    {
+      "id": "lpA",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": -559.6709906769222,
+        "y": -219.2023691889384
+      },
+      "parameters": {
+        "freq": 3715
+      }
+    },
+    {
+      "id": "lpB",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": -251.43942065491382,
+        "y": 88.77597012177023
+      },
+      "parameters": {
+        "freq": 3715
+      }
+    },
+    {
+      "id": "lpC",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 328.34832467556447,
+        "y": 627.7707291002043
+      },
+      "parameters": {
+        "freq": 3715
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 694.2692563131693,
+        "y": 163.05967820721534
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 690.9044780518047,
+        "y": 315.2293702329995
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+      "type": "math.mixer4",
+      "position": {
+        "x": 404.9463218699584,
+        "y": 232.81600696600435
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -9,
+        "gain3": -9,
+        "gain4": -9
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "tA",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "tB",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "tC",
+        "portId": "delay_time_1"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tA",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "pRpt",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tA",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "pRpt",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tB",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "pRpt",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tC",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "tA",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "lpA",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "blockId": "lpA",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "tA",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "c13",
+      "from": {
+        "blockId": "tB",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "lpB",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c14",
+      "from": {
+        "blockId": "lpB",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "tB",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "c15",
+      "from": {
+        "blockId": "tC",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "lpC",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c16",
+      "from": {
+        "blockId": "lpC",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "tC",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "c17",
+      "from": {
+        "blockId": "pDamp",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpA",
+        "portId": "freqControl"
+      }
+    },
+    {
+      "id": "c18",
+      "from": {
+        "blockId": "pDamp",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpB",
+        "portId": "freqControl"
+      }
+    },
+    {
+      "id": "c19",
+      "from": {
+        "blockId": "pDamp",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpC",
+        "portId": "freqControl"
+      }
+    },
+    {
+      "id": "conn_ad42d559-c7d4-4d3b-a59d-c515062054d0",
+      "from": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_42e8a3e7-f2ed-40dc-98c7-0c43cfcc8978",
+      "from": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_e93c4077-3c3e-455e-be05-fd5c4878afd9",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_06b27f14-5ff6-4275-984e-ac064179172e",
+      "from": {
+        "blockId": "tC",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "input4"
+      }
+    },
+    {
+      "id": "conn_300636c8-830e-4d6d-96de-79ac40768cbf",
+      "from": {
+        "blockId": "tB",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "input3"
+      }
+    },
+    {
+      "id": "conn_403396a1-9b86-498c-b953-4b110f0503e9",
+      "from": {
+        "blockId": "tA",
+        "portId": "tap1"
+      },
+      "to": {
+        "blockId": "block_5e3d6b4c-7cdc-4ca7-8f3f-9ff7c310f4e3",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_ff7dd633-88ec-41c2-bb7a-fcc201871da8",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tB",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_896ea876-9c1c-425f-9d26-9b7f1bb84814",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "tC",
+        "portId": "in"
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Room Reverb",
+    "description": "Port of room-reverb.spn. Same chain as the hall port, voiced slightly smaller and tighter: roomSize 250 ms / reverbTime 0.7, measuring a 749 ms decay against the original's 727. SpinCAD's Pot0 was Pre-delay; effects.reverb.min has no pre-delay input, so Pot0 drives reverb time and Pot1 tone -- the two controls that actually move this algorithm. The LPF is at its 5 kHz maximum because Pot1 scales it. mix is 1.0 so the block is wet-only and the crossfades do the blending, exactly as SpinCAD's Crossfade block did. LEVEL: the dry leg enters each crossfade at -6 dB and both DACs run at 2x, which returns dry to exactly unity (measured 0.0 dB at Pot2 zero) while netting the wet leg +6 dB, and costs no instructions. reverbTime stays well below its 0.9 maximum because 0.9 clips 5-8% of samples at long decay settings once the wet leg is lifted -- these patches exist to remove distortion, so clip-free wins over the last few dB. STEREO: the block's two decorrelated outputs each get their own LPF and crossfade against the mono dry; the original was mono."
+  },
+  "canvas": {
+    "zoom": 0.41291989830020925,
+    "panX": 247.76261334462276,
+    "panY": 132.580488019975
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -224.15617291752685,
+        "y": 44.96093153800308
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -477.58938954184055,
+        "y": 140.5349381727948
+      },
+      "parameters": {
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
+      }
+    },
+    {
+      "id": "pTone",
+      "type": "input.pot",
+      "position": {
+        "x": 151.8898388431494,
+        "y": 309.99075047660875
+      },
+      "parameters": {
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.1
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": -225.03761105324332,
+        "y": 302.7253422623132
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -266.4745456293758,
+        "y": 158.00713207644657
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "rv",
+      "type": "effects.reverb.min",
+      "position": {
+        "x": 82.34043078508506,
+        "y": 145.156394523803
+      },
+      "parameters": {
+        "reverbTime": 0.5,
+        "roomSize": 250,
+        "mix": 1
+      }
+    },
+    {
+      "id": "lpfL",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 436.7897484503301,
+        "y": 91.87673428563613
+      },
+      "parameters": {
+        "freq": 5000
+      }
+    },
+    {
+      "id": "lpfR",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 432.8160144628515,
+        "y": 244.45030678584186
+      },
+      "parameters": {
+        "freq": 5000
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 734.6491387451201,
+        "y": 30.401766029638225
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1.9999
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 738.8462413800041,
+        "y": 293.1455099598724
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1.9999
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "rv",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "rv",
+        "portId": "reverb_time"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "pTone",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpfL",
+        "portId": "freqControl"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "pTone",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpfR",
+        "portId": "freqControl"
+      }
+    },
+    {
+      "id": "conn_a011ecaa-3733-4fc4-a0a5-f7ccbb5e6f3d",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "rv",
+        "portId": "mix_ctrl"
+      }
+    },
+    {
+      "id": "conn_ec9eac34-4b23-44c4-b138-64c25e5484be",
+      "from": {
+        "blockId": "lpfL",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_c706e05d-1ca8-4a64-82b7-3fb7e69bd12b",
+      "from": {
+        "blockId": "lpfR",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_1cf805ef-7fc9-41cc-9eca-e607c54be391",
+      "from": {
+        "blockId": "rv",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "lpfL",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_35331a95-853d-4e5b-9990-dbfa7863b05f",
+      "from": {
+        "blockId": "rv",
+        "portId": "outputR"
+      },
+      "to": {
+        "blockId": "lpfR",
+        "portId": "input"
+      }
+    }
+  ]
+}

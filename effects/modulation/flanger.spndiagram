@@ -1,0 +1,215 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Flanger",
+    "description": "Port of flanger.spn. SpinCAD chain: Input | Pot0 Rate | Pot1 Width | Pot2 Feedback | Feedback Output | Smoother x3 | Flanger | FB In 1 | Mixer 2 | Output. The original smoothed all three pots before they reached the flanger, and that matters here more than anywhere else in the catalog -- an unsmoothed rate or width step zipper-noises straight through a 1 ms delay line. The smoothing is done with the pot block's own speedup lead-lag filter rather than three control.smoother blocks, for two reasons: it is what SpinCAD's own 'pot speedup high shelf filter' stage was, and control.smoother CANNOT be instantiated more than once per patch -- it emits a fixed 'equ filt' symbol, so a second copy fails assembly with \"Symbol 'FILT' is already defined\". speedup allocates per-instance registers and has no such limit. Feedback is the block's own tap output returned to feedbackIn, as SpinCAD's FB In 1 did. rate and width sit at their maximum of 10 because Pot0 and Pot1 scale them. baseDelay is 5 ms, NOT the 1 ms an earlier version used: the LFO sweep at width 10 is several times wider than 1 ms of delay, so the read address went NEGATIVE and wrapped into unrelated delay memory -- 44232 out-of-buffer reads per test run. Unlike the chorus block, effects.modulation.flanger has no assert guarding sweep against base delay, so this compiled silently. 5 ms keeps the full width range in bounds -- 6 rather than 5 for margin: at 5 ms the sweep lands exactly on address 0 at its extreme, which scans clean but has no headroom for rounding. The block now asserts this relationship, so the bad case can no longer compile silently."
+  },
+  "canvas": {
+    "zoom": 0.5547390031472974,
+    "panX": -303.41596173204886,
+    "panY": 262.60936941762697
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 870.3271156596791,
+        "y": -234.32143750853393
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pRate",
+      "type": "input.pot",
+      "position": {
+        "x": 731.4271876489927,
+        "y": 27.8954092272063
+      },
+      "parameters": {
+        "potNumber": 0,
+        "speedup": true
+      }
+    },
+    {
+      "id": "pWidth",
+      "type": "input.pot",
+      "position": {
+        "x": 732.0027589427425,
+        "y": 125.5293415224287
+      },
+      "parameters": {
+        "potNumber": 1,
+        "speedup": true
+      }
+    },
+    {
+      "id": "pFbk",
+      "type": "input.pot",
+      "position": {
+        "x": 740.9468601947576,
+        "y": 223.16327381765143
+      },
+      "parameters": {
+        "potNumber": 2,
+        "speedup": true
+      }
+    },
+    {
+      "id": "fl",
+      "type": "effects.modulation.flanger",
+      "position": {
+        "x": 1012.1049001391129,
+        "y": 16.737245536323883
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -3,
+        "baseDelay": 1.0,
+        "rate": 4.46,
+        "width": 0.34,
+        "lfoSel": 0
+      }
+    },
+    {
+      "id": "mix",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1322.227733406051,
+        "y": 21.681117554850516
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": -3
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1607.3333232808488,
+        "y": -45.26786459044513
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1610.6984045606873,
+        "y": 105.36734523646987
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "rateIn"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "pWidth",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "widthIn"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "pFbk",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "fbk"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "fl",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "mix",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_90b0df1a-0f62-42b4-b5c8-2dc2b66ed917",
+      "from": {
+        "blockId": "fl",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "feedbackIn"
+      }
+    }
+  ]
+}

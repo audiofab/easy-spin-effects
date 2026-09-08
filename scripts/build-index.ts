@@ -42,8 +42,15 @@ interface IndexEntry extends EffectMeta {
   directoryPath: string;
   /** Base filename of the source (without extension), e.g. "digital-delay" */
   file: string;
-  /** Source format, detected from the file on disk. */
+  /** Primary source format, detected from the file on disk. */
   format: SourceFormat;
+  /**
+   * EVERY source format present for this effect, in priority order. An effect
+   * ported to a block diagram keeps its original .spn beside the .spndiagram,
+   * so `format` alone hides one of them. Consumers that specifically want
+   * diagrams (the VS Code template picker) filter on this.
+   */
+  formats: SourceFormat[];
   /** URL to the source on GitHub, using the correct extension for the format. */
   sourceUrl: string;
 }
@@ -131,15 +138,18 @@ function buildIndex(): void {
     const dirPath = dirname(relPath); // e.g. "effects/delay"
     const file = basename(relPath, ".json"); // e.g. "digital-delay"
 
-    // Detect source format by looking for .spn / .hex / .spndiagram next to the .json.
-    // First match wins, in declared priority order.
-    let format: SourceFormat | undefined;
-    for (const ext of SOURCE_FORMATS) {
-      if (existsSync(resolve(dirname(absPath), `${file}.${ext}`))) {
-        format = ext;
-        break;
-      }
-    }
+    // Detect source formats by looking for .spn / .hex / .spndiagram next to the
+    // .json. `format` is the PRIMARY source (first match in priority order) and is
+    // what compiles when the effect is loaded. `formats` lists everything present.
+    //
+    // Both matter because a ported effect keeps its original .spn alongside the
+    // .spndiagram it was ported to, sharing a basename. With only `format`, the
+    // .spn always wins and the diagram is invisible to consumers -- which is
+    // exactly what a diagram-template picker needs to find.
+    const formats: SourceFormat[] = SOURCE_FORMATS.filter((ext) =>
+      existsSync(resolve(dirname(absPath), `${file}.${ext}`))
+    );
+    const format: SourceFormat | undefined = formats[0];
 
     if (meta.hasSource && !format) {
       console.warn(
@@ -157,6 +167,7 @@ function buildIndex(): void {
       directoryPath: dirPath,
       file,
       format: resolvedFormat,
+      formats: formats.length > 0 ? formats : [resolvedFormat],
       sourceUrl,
     };
 

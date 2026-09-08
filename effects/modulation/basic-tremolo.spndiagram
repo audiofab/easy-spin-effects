@@ -1,0 +1,294 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Basic Tremolo",
+    "description": "Port of basic-tremolo.spn. SpinCAD chain: Input | Pot0 Speed | Pot1 Depth | Pot2 Tone | Scale/Offset x2 | LFO 0 | Power | Tremolizer | Volume | Invert | Shelving Lowpass | Output. The Power block between the LFO and the Tremolizer is the shaping stage the original used to bend the sine into a more abrupt, squarer swell; it is kept at power 3. The Tremolizer turns the bipolar LFO into a unipolar gain that the Volume block applies to the audio. Pot2 feeds the shelving low pass through an Invert so that turning the pot up brightens rather than darkens, matching the original's Invert block. LFO speed is at its 20 Hz maximum and Tremolizer depth at 1.0 because Pot0 and Pot1 scale them. MONO: an amplitude tremolo applies the same gain to both channels, so there is no stereo pair here to spread."
+  },
+  "canvas": {
+    "zoom": 0.27738957312183365,
+    "panX": 8.160472601267657,
+    "panY": 159.3460267571528
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 802.5837707780232,
+        "y": 208.44032978876896
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pSpeed",
+      "type": "input.pot",
+      "position": {
+        "x": -28.30649329121158,
+        "y": 317.53059584644234
+      },
+      "parameters": {
+        "potNumber": 0,
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.45
+      }
+    },
+    {
+      "id": "pDepth",
+      "type": "input.pot",
+      "position": {
+        "x": 529.7400943055586,
+        "y": 488.95815679421446
+      },
+      "parameters": {
+        "potNumber": 1,
+        "speedup": true
+      }
+    },
+    {
+      "id": "pTone",
+      "type": "input.pot",
+      "position": {
+        "x": 1511.4957262544551,
+        "y": 506.57949842468383
+      },
+      "parameters": {
+        "potNumber": 2,
+        "invert": true
+      }
+    },
+    {
+      "id": "lfo",
+      "type": "control.sincos_lfo",
+      "position": {
+        "x": 219.88405947197157,
+        "y": 344.8031623608607
+      },
+      "parameters": {
+        "lfoSel": 0,
+        "speed": 8,
+        "width": 1,
+        "outputRange": "bipolar"
+      }
+    },
+    {
+      "id": "pw",
+      "type": "control.power",
+      "position": {
+        "x": 492.84877186126164,
+        "y": 368.1805321153469
+      },
+      "parameters": {
+        "power": 3,
+        "invert": true,
+        "flip": true
+      }
+    },
+    {
+      "id": "trem",
+      "type": "control.tremolizer",
+      "position": {
+        "x": 784.0170736390489,
+        "y": 356.4922893234533
+      },
+      "parameters": {
+        "depth": 1
+      }
+    },
+    {
+      "id": "vol",
+      "type": "math.volume",
+      "position": {
+        "x": 1082.9772340225043,
+        "y": 288.3108730374073
+      },
+      "parameters": {
+        "gain": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 2034.3160789381593,
+        "y": 245.85891720246184
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 2033.281470234649,
+        "y": 412.4284121021416
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_ca7ccd56-c4a6-4115-b38d-9ac3e0119343",
+      "type": "filter.hpf_1p",
+      "position": {
+        "x": 1369.0410284640448,
+        "y": 387.9734243469537
+      },
+      "parameters": {
+        "freq": 2042
+      }
+    },
+    {
+      "id": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1759.1435852493685,
+        "y": 311.614566049205
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": 0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pSpeed",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lfo",
+        "portId": "speed"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "lfo",
+        "portId": "sine"
+      },
+      "to": {
+        "blockId": "pw",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "pw",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "trem",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "pDepth",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "trem",
+        "portId": "width"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "vol",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "trem",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "vol",
+        "portId": "volume"
+      }
+    },
+    {
+      "id": "conn_b3e8bd68-008e-4367-946b-8b3aa0c302b4",
+      "from": {
+        "blockId": "vol",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_ca7ccd56-c4a6-4115-b38d-9ac3e0119343",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_8680f9c5-f0c1-432e-afc3-c0520a95d21c",
+      "from": {
+        "blockId": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_4f00cfef-ae0b-43ef-9878-aaf7530695bb",
+      "from": {
+        "blockId": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_dcf1ddff-de08-4abe-9fe3-c773f6b04fce",
+      "from": {
+        "blockId": "block_ca7ccd56-c4a6-4115-b38d-9ac3e0119343",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_d036e47e-0480-4217-8059-14ca92314277",
+      "from": {
+        "blockId": "pTone",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+        "portId": "level_2"
+      }
+    },
+    {
+      "id": "conn_d6a6dde1-295c-4ff5-9d7b-e3cc05e73211",
+      "from": {
+        "blockId": "vol",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_e8e0a999-20f1-4817-8129-37708ea53647",
+        "portId": "input1"
+      }
+    }
+  ]
+}

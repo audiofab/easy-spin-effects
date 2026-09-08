@@ -1,0 +1,313 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Eight Tap Delay",
+    "description": "Port of eight-tap-delay.spn. SpinCAD chain: Input | Feedback Output | Pot0 Delay -> Scale/Offset -> Smoother | Pot1 Repeats | Eight Tap | Pot2 Level | LPF 1P | FB In 1 | LPF 1P | Chorus | Mixer 2 | Output. STEREO: the eight-tap block exposes two independent tap mixes, mix1 and mix2, which is a genuine stereo pair rather than a synthesised one -- mix1 feeds the left mixer and mix2 the right, so the eight taps spread across the image. The original summed to mono. Feedback is taken from tap8 through a low pass so repeats darken. time is 1.0 because the smoothed pot scales it. The Chorus stage the original had between the feedback low pass and the output mixer is present -- leaving it out was what made an earlier version of this port sound significantly different. It costs 984 delay words, so the line is 950 ms rather than 1000."
+  },
+  "canvas": {
+    "zoom": 0.4395669899429456,
+    "panX": 135.23423003292766,
+    "panY": 164.95525192290646
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -242.8677083514674,
+        "y": 30.358333335805582
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": -517.2089689697478,
+        "y": 163.931199765526
+      },
+      "parameters": {
+        "speedup": true,
+        "custom_range": true,
+        "pot_min": 0.1,
+        "pot_max": 1,
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pRpt",
+      "type": "input.pot",
+      "position": {
+        "x": -281.3529254005953,
+        "y": 293.5175451624459
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pLvl",
+      "type": "input.pot",
+      "position": {
+        "x": 648.1208960601116,
+        "y": 370.08612388155257
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "sm",
+      "type": "control.smoother",
+      "position": {
+        "x": -285.92679673397276,
+        "y": 179.1198670529899
+      },
+      "parameters": {
+        "freq": 12
+      }
+    },
+    {
+      "id": "dly",
+      "type": "effects.delay.eighttap",
+      "position": {
+        "x": 0,
+        "y": 150
+      },
+      "parameters": {
+        "inputGain": 0,
+        "fbkGain": -3,
+        "delayLength": 950,
+        "time": 1,
+        "tap1_gain": -3,
+        "tap2_gain": -4,
+        "tap3_gain": -6,
+        "tap4_gain": -7,
+        "tap5_gain": -8,
+        "tap6_gain": -10,
+        "tap7_gain": -11,
+        "tap8_gain": -12
+      }
+    },
+    {
+      "id": "lpfFb",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": -24.200746799048375,
+        "y": 438.85853650907393
+      },
+      "parameters": {
+        "freq": 2041
+      }
+    },
+    {
+      "id": "cho",
+      "type": "fx.chorus",
+      "position": {
+        "x": 608.4963696704733,
+        "y": 210.5729259070098
+      },
+      "parameters": {
+        "baseDelay": 12,
+        "rate": 0.9,
+        "width": 5,
+        "lfoSel": 0
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1209.8296955116707,
+        "y": 35.783514459271814
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1222.762370046813,
+        "y": 235.8189060241773
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_09812bf8-343d-4703-ad6b-d32254a0e606",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 311.5331635652491,
+        "y": 196.40946463386547
+      },
+      "parameters": {
+        "freq": 3467
+      }
+    },
+    {
+      "id": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+      "type": "math.mixer2",
+      "position": {
+        "x": 901.857993181944,
+        "y": 142.89710821033788
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -3
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sm",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "sm",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "time_cv"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "pRpt",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "fbk_ctrl"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "dly",
+        "portId": "tap8"
+      },
+      "to": {
+        "blockId": "lpfFb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "lpfFb",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "dly",
+        "portId": "feedback"
+      }
+    },
+    {
+      "id": "conn_3ff13ffa-4f3d-4e93-b28a-e28648990f4b",
+      "from": {
+        "blockId": "dly",
+        "portId": "mix1"
+      },
+      "to": {
+        "blockId": "block_09812bf8-343d-4703-ad6b-d32254a0e606",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_60593a21-f618-46a9-819d-4a2c8bb345de",
+      "from": {
+        "blockId": "block_09812bf8-343d-4703-ad6b-d32254a0e606",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_c83f622e-3ec8-468e-8253-ac150ddabb22",
+      "from": {
+        "blockId": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_b191467b-2f11-484b-9fe8-abf27a85d046",
+      "from": {
+        "blockId": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_ba0c7e2c-2196-4978-9d1b-7f7f3f8aeb2f",
+      "from": {
+        "blockId": "cho",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_45ef44e5-b645-446b-a1a3-7c901c62caeb",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_5aaa6e7f-d0e9-49e0-a83a-4713628e7d69",
+      "from": {
+        "blockId": "pLvl",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_0efa7513-cc0e-4c3f-ba1d-95c6672fe533",
+        "portId": "level_2"
+      }
+    }
+  ]
+}

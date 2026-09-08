@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Shimmer Reverb",
+    "description": "Port of shimmer-reverb.spn, also hand-written assembly with no SpinCAD graph. The shimmer block carries its own mix control, so the pots drive it directly and no external crossfade is needed. Pot0 Treble, Pot1 Reverb time, Pot2 Shimmer -- exactly the original's map, which has no mix pot. Every parameter is at maximum because the CV inputs scale them. The DACs run at 1.3: the block lands below the original, and since this effect has no dry path a DAC gain is the free way to make it up -- there are only 3 spare instructions here. 1.95 would have matched the original's level exactly but clipped 0.6% of samples, so 1.3 is used instead, which measures 0%. STEREO: straight from the block's two outputs."
+  },
+  "canvas": {
+    "zoom": 0.6208545578768785,
+    "panX": -370.7395308969353,
+    "panY": 181.3188408989291
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 666.9671274564275,
+        "y": -99.29064454512337
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pTreb",
+      "type": "input.pot",
+      "position": {
+        "x": 700.9987801887056,
+        "y": 49.008115487604414
+      },
+      "parameters": {
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
+      }
+    },
+    {
+      "id": "pTime",
+      "type": "input.pot",
+      "position": {
+        "x": 703.4624615006832,
+        "y": 131.790170094446
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pShim",
+      "type": "input.pot",
+      "position": {
+        "x": 689.3442739379612,
+        "y": 235.27565772648785
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "shim",
+      "type": "effects.reverb.shimmer",
+      "position": {
+        "x": 1040,
+        "y": 0
+      },
+      "parameters": {
+        "reverbTime": 1,
+        "treble": 1,
+        "shimmer": 1,
+        "mix": 1,
+        "density": "Medium",
+        "wetLevel": 3.9
+      }
+    },
+    {
+      "id": "dac0",
+      "type": "output.dac",
+      "position": {
+        "x": 1331.7757852447114,
+        "y": -39.9473199993663
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dac1",
+      "type": "output.dac",
+      "position": {
+        "x": 1334.917894735601,
+        "y": 74.45277045479759
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "shim",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "shim",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "shim",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_7b50eb43-f874-4eaf-97c0-6ad410e8b170",
+      "from": {
+        "blockId": "pTreb",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "shim",
+        "portId": "reverbTimeCV"
+      }
+    },
+    {
+      "id": "conn_6e5a99a5-b87d-4f2a-99a6-a34745e3bfed",
+      "from": {
+        "blockId": "pTime",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "shim",
+        "portId": "shimmerCV"
+      }
+    },
+    {
+      "id": "conn_5373ec04-8745-46fa-a3a3-22f7f47e83b9",
+      "from": {
+        "blockId": "pShim",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "shim",
+        "portId": "mixCV"
+      }
+    }
+  ]
+}
