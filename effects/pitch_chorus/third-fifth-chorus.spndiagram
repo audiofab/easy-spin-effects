@@ -5,9 +5,9 @@
     "description": "Port of octave-flanger.spn. The octave-chorus front end -- band-limited input, octave up and down, 3:1 mixer under Pot1 and Pot2 -- but flanged rather than chorused, with the flanger's own tap returned to its feedback input as SpinCAD's Feedback Output / FB In 1 pair did. Flanging the octave sum rather than the dry signal is what makes this different from a plain flanger: the sweep lands on the harmonics the shifters created. Flanger rate and width are at their maximum of 10 because Pot0 scales the rate. baseDelay is 6 ms, not the 1 ms an earlier version used: a 10 ms sweep around a 1 ms centre drives the read address negative, where it wraps into unrelated delay memory. The flanger block now asserts this. STEREO: octave up leans left, octave down right."
   },
   "canvas": {
-    "zoom": 0.5716309272156933,
-    "panX": -497.5046861397002,
-    "panY": 404.7664389629713
+    "zoom": 0.5588971008528456,
+    "panX": 30.46652612027492,
+    "panY": 553.3729585401871
   },
   "blocks": [
     {
@@ -26,11 +26,13 @@
       "id": "pRate",
       "type": "input.pot",
       "position": {
-        "x": 1338.0996003231915,
-        "y": -78.09647558530185
+        "x": 1144.0846213486543,
+        "y": 40.85901597975749
       },
       "parameters": {
-        "potNumber": 0
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
@@ -59,8 +61,8 @@
       "id": "hpf",
       "type": "filter.hpf_1p",
       "position": {
-        "x": 191.86045492388848,
-        "y": 33.34765686858003
+        "x": 247.59656440176136,
+        "y": 112.63684969562888
       },
       "parameters": {
         "freq": 40
@@ -103,21 +105,21 @@
       "id": "mix3",
       "type": "math.mixer3",
       "position": {
-        "x": 1248.8916879771443,
-        "y": -316.0659280227925
+        "x": 1230.7120710849185,
+        "y": -325.15573646890533
       },
       "parameters": {
-        "gain1": -3,
-        "gain2": -3,
-        "gain3": -3
+        "gain1": -2,
+        "gain2": -4,
+        "gain3": -4
       }
     },
     {
       "id": "dac0",
       "type": "output.dac",
       "position": {
-        "x": 2015.49462260089,
-        "y": 84.62224956295222
+        "x": 2047.4125702045253,
+        "y": -249.61630987439207
       },
       "parameters": {
         "dacNumber": 0,
@@ -128,37 +130,12 @@
       "id": "dac1",
       "type": "output.dac",
       "position": {
-        "x": 2020.3437076671216,
-        "y": 210.38975895963574
+        "x": 2115.3729572234524,
+        "y": -35.65361556461801
       },
       "parameters": {
         "dacNumber": 1,
         "gain": 1
-      }
-    },
-    {
-      "id": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-      "type": "math.mixer2",
-      "position": {
-        "x": 1722.970451048602,
-        "y": 123.94113347788164
-      },
-      "parameters": {
-        "gain1": 0,
-        "gain2": 0
-      }
-    },
-    {
-      "id": "block_9e5a61ed-2805-4b39-863e-2a6b1155c078",
-      "type": "fx.chorus",
-      "position": {
-        "x": 1612.9847365172202,
-        "y": -204.4397339560166
-      },
-      "parameters": {
-        "baseDelay": 16,
-        "rate": 7,
-        "width": 0.8
       }
     },
     {
@@ -186,6 +163,54 @@
         "lfoWidth": 2048,
         "semitones": 4
       }
+    },
+    {
+      "id": "block_48f93809-3a04-430a-bafe-da3b38d0059c",
+      "type": "math.mixer3",
+      "position": {
+        "x": 1784.4698410891667,
+        "y": -268.585467997946
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": -3,
+        "gain3": -3
+      }
+    },
+    {
+      "id": "block_b712037b-6aaf-4bd7-9d73-a9d45060e942",
+      "type": "math.mixer3",
+      "position": {
+        "x": 1844.7268072920108,
+        "y": 56.846148971079984
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": -3,
+        "gain3": -3
+      }
+    },
+    {
+      "id": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+      "type": "effects.modulation.chorus4voice",
+      "position": {
+        "x": 1497.6445434185382,
+        "y": -370.43045481221833
+      },
+      "parameters": {
+        "delayLength": 16,
+        "rate": 8,
+        "width": 2
+      }
+    },
+    {
+      "id": "block_7c96d7f5-dc75-495a-a611-3e7c1660a116",
+      "type": "control.power",
+      "position": {
+        "x": 1357.2712628535419,
+        "y": -73.31507620572833
+      },
+      "parameters": {}
     }
   ],
   "connections": [
@@ -242,39 +267,6 @@
       "to": {
         "blockId": "mix3",
         "portId": "input1"
-      }
-    },
-    {
-      "id": "conn_e4319626-0bc8-4ab9-a8db-095e9482831d",
-      "from": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac0",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "conn_fb177054-6358-422a-853b-d6d05e11a98f",
-      "from": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac1",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "conn_9dac34b3-65d4-4596-9809-367c5051f9f0",
-      "from": {
-        "blockId": "hpf",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "input2"
       }
     },
     {
@@ -344,36 +336,124 @@
       }
     },
     {
-      "id": "conn_9bd9ca40-9655-4b6c-acd6-0e8228caa993",
+      "id": "conn_6a966de9-bae7-4d2f-8154-eb2ff5207a60",
+      "from": {
+        "blockId": "block_48f93809-3a04-430a-bafe-da3b38d0059c",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_2b0eb71d-73d4-42d4-ac42-243cea9e0b9c",
+      "from": {
+        "blockId": "block_b712037b-6aaf-4bd7-9d73-a9d45060e942",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_2788639f-395e-482c-9e40-6b62965279f3",
       "from": {
         "blockId": "mix3",
         "portId": "output"
       },
       "to": {
-        "blockId": "block_9e5a61ed-2805-4b39-863e-2a6b1155c078",
-        "portId": "in"
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "input"
       }
     },
     {
-      "id": "conn_06bbcb01-4967-48dd-9b72-d15651fbe168",
+      "id": "conn_b2971a88-6e35-4ef7-8e0e-c722958df83b",
       "from": {
         "blockId": "pRate",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_9e5a61ed-2805-4b39-863e-2a6b1155c078",
-        "portId": "lfo_width"
+        "blockId": "block_7c96d7f5-dc75-495a-a611-3e7c1660a116",
+        "portId": "in"
       }
     },
     {
-      "id": "conn_89fcec83-4889-4b24-a11b-95a6a171fbf8",
+      "id": "conn_4302cc59-4ded-4c14-ba07-7962f4ab2c6a",
       "from": {
-        "blockId": "block_9e5a61ed-2805-4b39-863e-2a6b1155c078",
+        "blockId": "block_7c96d7f5-dc75-495a-a611-3e7c1660a116",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "rateIn"
+      }
+    },
+    {
+      "id": "conn_74c3f41b-5fce-436f-aea8-4401b23ece15",
+      "from": {
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "voice1"
+      },
+      "to": {
+        "blockId": "block_48f93809-3a04-430a-bafe-da3b38d0059c",
         "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_fb13e83e-0250-4878-88f6-2957524f53e3",
+      "from": {
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "voice3"
+      },
+      "to": {
+        "blockId": "block_48f93809-3a04-430a-bafe-da3b38d0059c",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_146ad44c-2e20-4e5c-b062-b84aa3b882ab",
+      "from": {
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "voice2"
+      },
+      "to": {
+        "blockId": "block_b712037b-6aaf-4bd7-9d73-a9d45060e942",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_26398638-f12e-4abb-88f5-46032173f90b",
+      "from": {
+        "blockId": "block_9990afbf-82fc-4c18-95db-ee1208662d5e",
+        "portId": "voice4"
+      },
+      "to": {
+        "blockId": "block_b712037b-6aaf-4bd7-9d73-a9d45060e942",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_c7621a3b-ae74-470a-8143-f7fc51abff9b",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_48f93809-3a04-430a-bafe-da3b38d0059c",
+        "portId": "input3"
+      }
+    },
+    {
+      "id": "conn_1d183cd8-1798-4d6b-82c3-cb7c4bfaf138",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_b712037b-6aaf-4bd7-9d73-a9d45060e942",
+        "portId": "input3"
       }
     }
   ]

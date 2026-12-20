@@ -5,9 +5,9 @@
     "description": "Port of delay-chorus-reverb.spn -- three effects in series, which is what makes it the tightest patch in the catalog for both instructions and delay memory. SpinCAD chain: Input | Pot0 Delay -> Scale/Offset -> Smoother | Pot1 Repeats | Pot2 Level | Feedback Output | ThreeTap | Mixer 3 | LPF 1P | Chorus | Mixer 2 | Minimum reverb | Mixer 2 | LPF 1P | FB In 1 | Output. Signal order is delay, then chorus, then reverb, so the reverb smears the modulated repeats rather than the dry signal. The delay is capped at 400 ms and the reverb room at 250 ms because all three stages share one 32768-word delay map -- at 1000 ms the delay alone would take the whole thing. Feedback is taken after the chorus through a low pass, so repeats get darker and more detuned together. STEREO: the reverb block's two decorrelated outputs feed the two channels. reverbTime 0.7 and delay feedback -6 dB were chosen by measuring the impulse decay against the original: 1630 ms versus the original's 1649. At 0.9 / -3 dB it rang for 3887 ms, well over twice as long."
   },
   "canvas": {
-    "zoom": 0.35668084153767804,
-    "panX": -242.86527416054275,
-    "panY": 149.84029277271657
+    "zoom": 0.7062036690750854,
+    "panX": -47.40110762774975,
+    "panY": 349.29422405658954
   },
   "blocks": [
     {
@@ -94,9 +94,9 @@
         "y": 343.32832719345316
       },
       "parameters": {
-        "baseDelay": 16,
-        "rate": 0.6,
-        "width": 5,
+        "baseDelay": 8,
+        "rate": 2,
+        "width": 1,
         "lfoSel": 0
       }
     },
@@ -181,7 +181,7 @@
         "y": -99.47613203681378
       },
       "parameters": {
-        "freq": 2950
+        "freq": 2040
       }
     },
     {
@@ -192,7 +192,7 @@
         "y": 311.5169582008128
       },
       "parameters": {
-        "freq": 2040
+        "freq": 2100
       }
     },
     {

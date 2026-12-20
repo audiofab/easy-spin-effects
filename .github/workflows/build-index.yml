@@ -22,10 +22,15 @@ jobs:
 
       - run: npm ci
 
+      # Compile every effect with the newest published fv1-core (what the web app
+      # will ship), so a block-library change that breaks an effect fails here, and
+      # its new program fingerprint lands in hash-history.json.
+      - run: npm install --no-save @audiofab-io/fv1-core@latest
+
       - run: npm run build-index
 
-      - name: Commit updated index.json
+      - name: Commit updated index.json and hash-history.json
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: regenerate effects/index.json [skip ci]"
-          file_pattern: effects/index.json
+          file_pattern: effects/index.json effects/hash-history.json

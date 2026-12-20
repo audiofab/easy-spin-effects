@@ -34,7 +34,7 @@
     {
       "slot": 2,
       "path": "multi-voice-chorus.spndiagram",
-      "name": "Multi-Voice Chorus",
+      "name": "Multi-Vox Chorus",
       "description": "A chorus effect with multiple voice modulation",
       "controls": [
         {
@@ -77,7 +77,7 @@
         },
         {
           "pot": 2,
-          "name": "Octave Up/Dn Level",
+          "name": "Octave Up/Dn",
           "description": "",
           "unit": ""
         }
@@ -86,7 +86,7 @@
     {
       "slot": 4,
       "path": "octave-chorus-split.spndiagram",
-      "name": "Octave Chorus Split",
+      "name": "Oct Chor Split",
       "description": "A chorus effect with split octave level control",
       "controls": [
         {
@@ -97,13 +97,13 @@
         },
         {
           "pot": 1,
-          "name": "Octave Up Level",
+          "name": "Octave Up",
           "description": "",
           "unit": ""
         },
         {
           "pot": 2,
-          "name": "Octave Down Level",
+          "name": "Octave Down",
           "description": "",
           "unit": ""
         }
@@ -112,7 +112,7 @@
     {
       "slot": 5,
       "path": "third-fifth-chorus.spndiagram",
-      "name": "Third-Fifth Chorus",
+      "name": "3rd-5th Chorus",
       "description": "A chorus effect with third and fifth interval modulation",
       "controls": [
         {
@@ -138,7 +138,7 @@
     {
       "slot": 6,
       "path": "fourth-fifth-chorus.spndiagram",
-      "name": "Fourth-Fifth Chorus",
+      "name": "4th-5th Chorus",
       "description": "A chorus effect with fourth and fifth interval modulation",
       "controls": [
         {
@@ -163,25 +163,25 @@
     },
     {
       "slot": 7,
-      "path": "octave-multi-chorus.spndiagram",
-      "name": "Octave Multi Chorus",
-      "description": "A multi-chorus effect with octave up/down modulation",
+      "path": "arion-sch-1.spndiagram",
+      "name": "Arion SCH-1",
+      "description": "",
       "controls": [
         {
           "pot": 0,
-          "name": "Speed",
-          "description": "",
+          "name": "Rate",
+          "description": "Modulation speed of the chorus effect",
           "unit": ""
         },
         {
           "pot": 1,
-          "name": "Octave Up Level",
-          "description": "",
+          "name": "Depth",
+          "description": "Modulation depth of the chorus effect",
           "unit": ""
         },
         {
           "pot": 2,
-          "name": "Octave Down Level",
+          "name": "Tone",
           "description": "",
           "unit": ""
         }
@@ -201,13 +201,13 @@
         },
         {
           "pot": 1,
-          "name": "Octave Up Level",
+          "name": "Octave Up",
           "description": "",
           "unit": ""
         },
         {
           "pot": 2,
-          "name": "Octave Down Level",
+          "name": "Octave Down",
           "description": "",
           "unit": ""
         }

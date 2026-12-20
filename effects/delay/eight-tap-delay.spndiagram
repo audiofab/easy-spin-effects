@@ -5,9 +5,9 @@
     "description": "Port of eight-tap-delay.spn. SpinCAD chain: Input | Feedback Output | Pot0 Delay -> Scale/Offset -> Smoother | Pot1 Repeats | Eight Tap | Pot2 Level | LPF 1P | FB In 1 | LPF 1P | Chorus | Mixer 2 | Output. STEREO: the eight-tap block exposes two independent tap mixes, mix1 and mix2, which is a genuine stereo pair rather than a synthesised one -- mix1 feeds the left mixer and mix2 the right, so the eight taps spread across the image. The original summed to mono. Feedback is taken from tap8 through a low pass so repeats darken. time is 1.0 because the smoothed pot scales it. The Chorus stage the original had between the feedback low pass and the output mixer is present -- leaving it out was what made an earlier version of this port sound significantly different. It costs 984 delay words, so the line is 950 ms rather than 1000."
   },
   "canvas": {
-    "zoom": 0.4395669899429456,
-    "panX": 135.23423003292766,
-    "panY": 164.95525192290646
+    "zoom": 0.6819126743112361,
+    "panX": 249.81286942785812,
+    "panY": 185.89755180534695
   },
   "blocks": [
     {
@@ -111,9 +111,9 @@
         "y": 210.5729259070098
       },
       "parameters": {
-        "baseDelay": 12,
-        "rate": 0.9,
-        "width": 5,
+        "baseDelay": 6.2,
+        "rate": 2,
+        "width": 1,
         "lfoSel": 0
       }
     },

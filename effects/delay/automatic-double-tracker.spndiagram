@@ -5,9 +5,9 @@
     "description": "Port of automatic-double-tracker.spn. SpinCAD chain: Input | Pot0 Delay (speedup high-shelf) | Pot1 Chorus Depth -> Scale/Offset | Pot2 Mix | Smoother | ThreeTap | Chorus | LPF 1P | Mixer 3 | Output. An ADT is a short delay plus a detuned copy, so unlike the rest of this family it has NO feedback -- one repeat only. The 3:1 mixer is what the original used: dry, the dry delay tap, and the chorused tap, so you hear the doubling as two distinct voices. Pot1 drives the chorus width CV, so width sits at its maximum of 10 for full pot travel. STEREO: BOTH sides carry the chorused tap -- an earlier version panned the plain tap left and the chorused tap right, which left the left channel with no chorus at all and made the patch sound flat. The stereo now comes from how much of the un-chorused tap each side adds underneath."
   },
   "canvas": {
-    "zoom": 0.3004975455147211,
-    "panX": 207.72952898568383,
-    "panY": 128.6337172926564
+    "zoom": 0.8371749203115283,
+    "panX": 219.51435746389154,
+    "panY": 242.17257374498763
   },
   "blocks": [
     {
@@ -96,9 +96,9 @@
         "y": 290.57383145697463
       },
       "parameters": {
-        "baseDelay": 10,
-        "rate": 0.5,
-        "width": 10,
+        "baseDelay": 5,
+        "rate": 2,
+        "width": 1.5,
         "lfoSel": 0
       }
     },

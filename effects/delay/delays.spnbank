@@ -86,7 +86,7 @@
     {
       "slot": 4,
       "path": "modulated-vintage-delay.spndiagram",
-      "name": "Modulated Vintage Delay",
+      "name": "Mod Vint Delay",
       "description": "",
       "controls": [
         {
@@ -112,7 +112,7 @@
     {
       "slot": 5,
       "path": "delay-chorus-reverb.spndiagram",
-      "name": "Delay-Chorus-Reverb",
+      "name": "Dly-Chor-Rvb",
       "description": "",
       "controls": [
         {
@@ -190,7 +190,7 @@
     {
       "slot": 8,
       "path": "automatic-double-tracker.spndiagram",
-      "name": "Automatic Double Tracker",
+      "name": "ADT",
       "description": "",
       "controls": [
         {

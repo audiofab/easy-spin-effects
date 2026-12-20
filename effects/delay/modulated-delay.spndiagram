@@ -5,9 +5,9 @@
     "description": "Port of modulated-delay.spn. SpinCAD chain: Input | Feedback Output | Pot0 Delay | Pot1 Repeats | Pot2 Level | Scale/Offset | Smoother | ThreeTap | Chorus | Mixer 2 | FB In 1 | Output. The chorus sits INSIDE the feedback loop -- the delay output is modulated and that modulated signal is what feeds back, so each repeat drifts further, which is the point of the patch. No pot drives the chorus, so its rate and width stay at musical values rather than maxima; the max-value rule only applies where a CV scales the parameter."
   },
   "canvas": {
-    "zoom": 0.23663923724708846,
-    "panX": 172.1867198824584,
-    "panY": 227.3621238372793
+    "zoom": 0.9276563692349423,
+    "panX": 363.702470583259,
+    "panY": 263.2900920125476
   },
   "blocks": [
     {
@@ -94,9 +94,9 @@
         "y": 169.382736862054
       },
       "parameters": {
-        "baseDelay": 16,
-        "rate": 0.9,
-        "width": 5,
+        "baseDelay": 8,
+        "rate": 2,
+        "width": 1,
         "lfoSel": 0
       }
     },

@@ -5,9 +5,9 @@
     "description": "Port of octave-flanger.spn. The octave-chorus front end -- band-limited input, octave up and down, 3:1 mixer under Pot1 and Pot2 -- but flanged rather than chorused, with the flanger's own tap returned to its feedback input as SpinCAD's Feedback Output / FB In 1 pair did. Flanging the octave sum rather than the dry signal is what makes this different from a plain flanger: the sweep lands on the harmonics the shifters created. Flanger rate and width are at their maximum of 10 because Pot0 scales the rate. baseDelay is 6 ms, not the 1 ms an earlier version used: a 10 ms sweep around a 1 ms centre drives the read address negative, where it wraps into unrelated delay memory. The flanger block now asserts this. STEREO: octave up leans left, octave down right."
   },
   "canvas": {
-    "zoom": 0.24940068008012992,
-    "panX": 66.8537952215446,
-    "panY": 356.29521030471557
+    "zoom": 0.6887458787739904,
+    "panX": -359.11003220607836,
+    "panY": 607.1828830112377
   },
   "blocks": [
     {
@@ -26,11 +26,13 @@
       "id": "pRate",
       "type": "input.pot",
       "position": {
-        "x": 1374.8366817410852,
-        "y": -86.84337887735421
+        "x": 1188.9916495677562,
+        "y": -9.891920243085337
       },
       "parameters": {
-        "potNumber": 0
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
@@ -108,23 +110,23 @@
       },
       "parameters": {
         "gain1": -3,
-        "gain2": -3,
-        "gain3": -3
+        "gain2": -4,
+        "gain3": -4
       }
     },
     {
       "id": "fl",
       "type": "effects.modulation.flanger",
       "position": {
-        "x": 1618.1867603890407,
-        "y": -303.116444913239
+        "x": 1647.2250466661235,
+        "y": -326.3470739349051
       },
       "parameters": {
         "inputGain": 0,
-        "fbkGain": -4,
-        "baseDelay": 1.4,
+        "fbkGain": -2.5,
+        "baseDelay": 2.5,
         "rate": 8,
-        "width": 0.3,
+        "width": 1,
         "lfoSel": 0
       }
     },
@@ -132,8 +134,8 @@
       "id": "dac0",
       "type": "output.dac",
       "position": {
-        "x": 2015.49462260089,
-        "y": 84.62224956295222
+        "x": 1942.6797324786958,
+        "y": 82.59961372622479
       },
       "parameters": {
         "dacNumber": 0,
@@ -144,8 +146,8 @@
       "id": "dac1",
       "type": "output.dac",
       "position": {
-        "x": 2020.3437076671216,
-        "y": 210.38975895963574
+        "x": 1971.800447585659,
+        "y": 262.9782907145533
       },
       "parameters": {
         "dacNumber": 1,
@@ -156,8 +158,8 @@
       "id": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
       "type": "math.mixer2",
       "position": {
-        "x": 1722.970451048602,
-        "y": 123.94113347788164
+        "x": 1622.257654805398,
+        "y": 65.63372512655303
       },
       "parameters": {
         "gain1": -3,
@@ -173,6 +175,47 @@
       },
       "parameters": {
         "bufferSize": 2048
+      }
+    },
+    {
+      "id": "block_423ed0e0-6519-42d2-9f86-ea01133c8edd",
+      "type": "custom.invert",
+      "position": {
+        "x": 1366.2072268298032,
+        "y": 195.40631869831418
+      },
+      "parameters": {}
+    },
+    {
+      "id": "block_6874cafc-8f3b-4b55-99d7-c005f59f2e8d",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1673.8195852343856,
+        "y": 262.04706750320213
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": -3
+      }
+    },
+    {
+      "id": "block_8b54617b-6a1b-4077-8643-c6ae5d08677b",
+      "type": "control.power",
+      "position": {
+        "x": 1382.3821841241243,
+        "y": -88.83230360687892
+      },
+      "parameters": {}
+    },
+    {
+      "id": "block_e65ffc3f-f635-440c-9406-3aa176ba96cc",
+      "type": "filter.hpf_1p",
+      "position": {
+        "x": 1783.1105347478651,
+        "y": -64.1497602713584
+      },
+      "parameters": {
+        "freq": 350
       }
     }
   ],
@@ -233,17 +276,6 @@
       }
     },
     {
-      "id": "c12",
-      "from": {
-        "blockId": "pRate",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "fl",
-        "portId": "rateIn"
-      }
-    },
-    {
       "id": "conn_62bbb8cf-44cb-4595-9004-be823b23f988",
       "from": {
         "blockId": "hpf",
@@ -252,39 +284,6 @@
       "to": {
         "blockId": "mix3",
         "portId": "input1"
-      }
-    },
-    {
-      "id": "conn_9de9eeff-38e9-4d66-b0a1-33972c8ab5b3",
-      "from": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "fl",
-        "portId": "feedbackIn"
-      }
-    },
-    {
-      "id": "conn_e4319626-0bc8-4ab9-a8db-095e9482831d",
-      "from": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac0",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "conn_fb177054-6358-422a-853b-d6d05e11a98f",
-      "from": {
-        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac1",
-        "portId": "in"
       }
     },
     {
@@ -363,6 +362,108 @@
         "blockId": "mix3",
         "portId": "input2"
       }
+    },
+    {
+      "id": "conn_12702764-d404-4956-957f-447efd4e5783",
+      "from": {
+        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_35a6624e-4308-42ba-bd0d-16ccb82b6de3",
+      "from": {
+        "blockId": "fl",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_423ed0e0-6519-42d2-9f86-ea01133c8edd",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_80ea959b-71b0-4cb2-a25a-942dfd5ee575",
+      "from": {
+        "blockId": "block_423ed0e0-6519-42d2-9f86-ea01133c8edd",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_6874cafc-8f3b-4b55-99d7-c005f59f2e8d",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_b7f8d641-3594-45be-bc56-0db4704270da",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_6874cafc-8f3b-4b55-99d7-c005f59f2e8d",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_c45a1b5a-a1d6-4851-957c-5d19b9778ba5",
+      "from": {
+        "blockId": "block_6874cafc-8f3b-4b55-99d7-c005f59f2e8d",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_d22ccf23-3725-49a0-91ab-520e3f7f6cb9",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_8b54617b-6a1b-4077-8643-c6ae5d08677b",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_67588c07-1e27-45fc-a5a7-197c17825d22",
+      "from": {
+        "blockId": "block_8b54617b-6a1b-4077-8643-c6ae5d08677b",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "rateIn"
+      }
+    },
+    {
+      "id": "conn_ac97c17b-affa-457d-8d19-039dae71da50",
+      "from": {
+        "blockId": "block_76424a83-0587-48d0-8a19-707fd808b0f7",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_e65ffc3f-f635-440c-9406-3aa176ba96cc",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_42153a0f-fb3d-4e80-b60f-503fd1325b49",
+      "from": {
+        "blockId": "block_e65ffc3f-f635-440c-9406-3aa176ba96cc",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "fl",
+        "portId": "feedbackIn"
+      }
     }
-  ]
+  ],
+  "customBlocks": {
+    "custom.invert": "---\n{\n  \"type\": \"custom.invert\",\n  \"name\": \"Invert\",\n  \"category\": \"Utility\",\n  \"description\": \"Flips the polarity of a signal (multiplies it by -1). Use it on the wet signal feeding one side for old-school dry+wet / dry-wet stereo.\",\n  \"color\": \"#607D8B\",\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"Input\", \"type\": \"audio\", \"required\": true }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Output\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [],\n  \"registers\": []\n}\n---\n; Invert: out = -in\nrdax ${input.in}, -1.0\nwrax ${output.out}, 0.0\n"
+  }
 }

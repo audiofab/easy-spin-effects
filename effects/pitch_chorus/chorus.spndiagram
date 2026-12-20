@@ -5,9 +5,9 @@
     "description": "Port of chorus.spn. SpinCAD chain: Input | Pot0 Speed | Pot1 Depth | Pot2 Feedback | Feedback Output | HPF 1P | Mixer 2 | Chorus | Mixer 2 | LPF 1P | FB In 1 | Output. The first 2:1 mixer sums the input with the fed-back, low-passed chorus output; the high pass in front of the delay line keeps the recirculating bass from building up, which is what the original used it for. rate and width are both at their maximum of 10 because Pot0 and Pot1 drive the block's rate and width CVs -- that is what gives full pot travel. MONO, like the original: fx.chorus has a single output, so there is no genuine stereo pair to spread here (see the multi-voice-chorus port, whose block does offer one)."
   },
   "canvas": {
-    "zoom": 0.3235335449737089,
-    "panX": -0.8864519214153006,
-    "panY": 239.48035457983644
+    "zoom": 0.6510683129836362,
+    "panX": -261.5850913242638,
+    "panY": 548.330949992943
   },
   "blocks": [
     {
@@ -26,33 +26,39 @@
       "id": "pRate",
       "type": "input.pot",
       "position": {
-        "x": 953.4012779837944,
-        "y": -60.51167485403721
+        "x": 755.9095330815989,
+        "y": -57.32632412980843
       },
       "parameters": {
-        "potNumber": 0
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
       "id": "pDepth",
       "type": "input.pot",
       "position": {
-        "x": 1012.0997045424856,
-        "y": 27.54726424232223
+        "x": 790.717829208573,
+        "y": 191.59282654011366
       },
       "parameters": {
-        "potNumber": 1
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
       "id": "pFbk",
       "type": "input.pot",
       "position": {
-        "x": 508.55853242308194,
-        "y": 49.60849348266464
+        "x": 201.17218753498756,
+        "y": 87.8327021734122
       },
       "parameters": {
-        "potNumber": 2
+        "potNumber": 2,
+        "custom_range": false,
+        "pot_max": 0.95
       }
     },
     {
@@ -63,8 +69,8 @@
         "y": -224.73733328464115
       },
       "parameters": {
-        "gain1": 0,
-        "gain2": -3
+        "gain1": -3,
+        "gain2": -2
       }
     },
     {
@@ -86,8 +92,8 @@
         "y": -54.88631193032916
       },
       "parameters": {
-        "baseDelay": 16,
-        "rate": 7.7,
+        "baseDelay": 8,
+        "rate": 8,
         "width": 2,
         "lfoSel": 0
       }
@@ -96,22 +102,22 @@
       "id": "lpfFb",
       "type": "filter.lpf_1p",
       "position": {
-        "x": 1366.2764201650084,
-        "y": -400.3994794053219
+        "x": 1017.4805158619378,
+        "y": -537.3695605471671
       },
       "parameters": {
-        "freq": 3235
+        "freq": 4750
       }
     },
     {
       "id": "mixOut",
       "type": "math.mixer2",
       "position": {
-        "x": 1478.6248726114977,
-        "y": 243.25164656779742
+        "x": 1483.892369019492,
+        "y": 157.65482993789516
       },
       "parameters": {
-        "gain1": -6,
+        "gain1": -3,
         "gain2": 0
       }
     },
@@ -138,20 +144,52 @@
         "dacNumber": 1,
         "gain": 1
       }
+    },
+    {
+      "id": "block_741a7532-2d23-46df-8e33-ded29f2ce672",
+      "type": "control.power",
+      "position": {
+        "x": 981.1378671443524,
+        "y": -33.59373396216449
+      },
+      "parameters": {}
+    },
+    {
+      "id": "block_d7498227-afe8-4b2e-9d8e-2194354da335",
+      "type": "control.power",
+      "position": {
+        "x": 445.9989454738875,
+        "y": 85.85691819642156
+      },
+      "parameters": {
+        "power": 2,
+        "invert": true,
+        "flip": true
+      }
+    },
+    {
+      "id": "block_05895a89-dfaa-43bd-8119-cd6c48fde4a5",
+      "type": "custom.invert",
+      "position": {
+        "x": 1174.280334456208,
+        "y": 358.82417458846385
+      },
+      "parameters": {}
+    },
+    {
+      "id": "block_a449dfd5-f590-4ab8-b0f6-7604accbcc3b",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1467.9432592018727,
+        "y": 397.0135235464202
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": 0
+      }
     }
   ],
   "connections": [
-    {
-      "id": "c6",
-      "from": {
-        "blockId": "pRate",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "cho",
-        "portId": "lfo_rate"
-      }
-    },
     {
       "id": "c7",
       "from": {
@@ -171,17 +209,6 @@
       },
       "to": {
         "blockId": "dac0",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "c12",
-      "from": {
-        "blockId": "mixOut",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac1",
         "portId": "in"
       }
     },
@@ -241,17 +268,6 @@
       }
     },
     {
-      "id": "conn_9ad13a30-58e2-474c-9eb2-08a589dc0b2a",
-      "from": {
-        "blockId": "mixOut",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "lpfFb",
-        "portId": "input"
-      }
-    },
-    {
       "id": "conn_98356027-a131-4ad5-949c-fd6c2f6b9066",
       "from": {
         "blockId": "lpfFb",
@@ -263,15 +279,106 @@
       }
     },
     {
-      "id": "conn_d3d4adb9-f200-427f-96e8-0af0edcac562",
+      "id": "conn_160ed23d-f924-47fa-9b03-a59f4582e58f",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_741a7532-2d23-46df-8e33-ded29f2ce672",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_daf09316-8655-4ee5-937e-537c394d7e95",
+      "from": {
+        "blockId": "block_741a7532-2d23-46df-8e33-ded29f2ce672",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "conn_4027844c-7acd-4022-9e62-aa3d0ac13f80",
+      "from": {
+        "blockId": "cho",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "lpfFb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_823dc135-5991-438f-91b9-d141565f107d",
       "from": {
         "blockId": "pFbk",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_d7498227-afe8-4b2e-9d8e-2194354da335",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_7790327a-3e08-42db-ab99-e8d6b422a5ea",
+      "from": {
+        "blockId": "block_d7498227-afe8-4b2e-9d8e-2194354da335",
         "portId": "out"
       },
       "to": {
         "blockId": "mixIn",
         "portId": "level_2"
       }
+    },
+    {
+      "id": "conn_88e14339-6d62-4e06-a435-91d98051ad5c",
+      "from": {
+        "blockId": "cho",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_05895a89-dfaa-43bd-8119-cd6c48fde4a5",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_5ebdbb8b-e6fe-41b0-8be6-6521fccf3e52",
+      "from": {
+        "blockId": "block_05895a89-dfaa-43bd-8119-cd6c48fde4a5",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_a449dfd5-f590-4ab8-b0f6-7604accbcc3b",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_885f661a-5c34-4702-b9dc-3b7c260598cf",
+      "from": {
+        "blockId": "hpf",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_a449dfd5-f590-4ab8-b0f6-7604accbcc3b",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_ae3a64c2-eab6-4ba5-b272-0d7d06730d27",
+      "from": {
+        "blockId": "block_a449dfd5-f590-4ab8-b0f6-7604accbcc3b",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
     }
-  ]
+  ],
+  "customBlocks": {
+    "custom.invert": "---\n{\n  \"type\": \"custom.invert\",\n  \"name\": \"Invert\",\n  \"category\": \"Utility\",\n  \"description\": \"Flips the polarity of a signal (multiplies it by -1). Use it on the wet signal feeding one side for old-school dry+wet / dry-wet stereo.\",\n  \"color\": \"#607D8B\",\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"Input\", \"type\": \"audio\", \"required\": true }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Output\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [],\n  \"registers\": []\n}\n---\n; Invert: out = -in\nrdax ${input.in}, -1.0\nwrax ${output.out}, 0.0\n"
+  }
 }

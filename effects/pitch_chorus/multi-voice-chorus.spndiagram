@@ -5,17 +5,17 @@
     "description": "Port of multi-voice-chorus.spn. SpinCAD chain: Input | Pot0 Speed | Pot1 Depth | Pot2 Feedback | Feedback Output | HPF 1P | Mixer 2 | 4-voice Chorus | Mixer 4 | Mixer 2 | LPF 1P | FB In 1 | Output. FIXES THE DISTORTION IN THE ORIGINAL: that patch summed the four chorus voices through a 4:1 mixer whose coefficients added up to about 2.4, so loud input clipped the accumulator -- the buzz was audible in the TypeScript simulator too, and it was the patch, not the resampler. Here the four voices are summed in two 2:1 mixers at -6 dB each, so each pair sums to exactly unity and nothing overflows. STEREO: that same split is the stereo pair -- voices 1 and 2 go left, voices 3 and 4 right. Their tap centres (0.25/0.33 vs 0.63/0.75) put the two sides on opposite halves of the LFO sweep, so they decorrelate properly instead of just being a copy. rate is at its maximum of 10 and width at 20 because Pot0 and Pot1 drive the CVs. DEPTH IS MATCHED TO THE ORIGINAL, not set to the block maximum: the original's WLDS amplitude is 64 and its rate 50. rate 10 / width 20 assembled to amplitude 1311 and rate 251 -- twenty times the modulation depth and five times the speed, which is audibly a different effect and swamps any A/B. rate 4 / width 2 puts the ORIGINAL's values at mid-pot and gives 2x at full travel."
   },
   "canvas": {
-    "zoom": 0.5964806278780845,
-    "panX": 202.15460857007446,
-    "panY": -27.02523722408432
+    "zoom": 0.7489755684108496,
+    "panX": 335.3581910758012,
+    "panY": 141.9386759518771
   },
   "blocks": [
     {
       "id": "adc",
       "type": "input.adc",
       "position": {
-        "x": -231.00293900156055,
-        "y": 540.089375327367
+        "x": -339.1506589223357,
+        "y": 616.1933263827274
       },
       "parameters": {
         "adcNumber": 0,
@@ -26,53 +26,47 @@
       "id": "pRate",
       "type": "input.pot",
       "position": {
-        "x": -202.00587800312044,
-        "y": 244.0162840334491
+        "x": -362.675618824616,
+        "y": 175.22794009031256
       },
       "parameters": {
-        "potNumber": 0
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
       "id": "pDepth",
       "type": "input.pot",
       "position": {
-        "x": -202.29087969501924,
-        "y": 315.5943940165945
+        "x": -140.8736560363073,
+        "y": 478.48355241578685
       },
       "parameters": {
-        "potNumber": 1
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.1
       }
     },
     {
       "id": "pFbk",
       "type": "input.pot",
       "position": {
-        "x": -13.869255160291743,
-        "y": 758.0772557305819
+        "x": -336.97725788655856,
+        "y": 799.4671238484098
       },
       "parameters": {
-        "potNumber": 2
-      }
-    },
-    {
-      "id": "mixIn",
-      "type": "math.mixer2",
-      "position": {
-        "x": 620.2904347718124,
-        "y": 507.5538707895738
-      },
-      "parameters": {
-        "gain1": -3,
-        "gain2": 0
+        "potNumber": 2,
+        "custom_range": false,
+        "pot_min": 0.5
       }
     },
     {
       "id": "cho",
       "type": "effects.modulation.chorus4voice",
       "position": {
-        "x": 71.2933737733731,
-        "y": 215.07100907558663
+        "x": 97.89303982425758,
+        "y": 265.15274949815813
       },
       "parameters": {
         "gain1": 0,
@@ -82,7 +76,7 @@
         "tap3Center": 0.63,
         "tap4Center": 0.75,
         "rate": 8,
-        "width": 1.95,
+        "width": 8,
         "lfoSel": 0
       }
     },
@@ -90,19 +84,19 @@
       "id": "lpfFb",
       "type": "filter.lpf_1p",
       "position": {
-        "x": 685.5902341964025,
-        "y": 756.9504952574707
+        "x": 365.76315297278813,
+        "y": 103.19976456633502
       },
       "parameters": {
-        "freq": 3235
+        "freq": 4750
       }
     },
     {
       "id": "dac0",
       "type": "output.dac",
       "position": {
-        "x": 899.7300090438798,
-        "y": 446.33863926320987
+        "x": 1099.7133570818903,
+        "y": 271.917072553366
       },
       "parameters": {
         "dacNumber": 0,
@@ -113,8 +107,8 @@
       "id": "dac1",
       "type": "output.dac",
       "position": {
-        "x": 919.5630132185906,
-        "y": 595.021613829856
+        "x": 1103.0063851030814,
+        "y": 575.4743692847874
       },
       "parameters": {
         "dacNumber": 1,
@@ -122,120 +116,81 @@
       }
     },
     {
-      "id": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-      "type": "math.mixer4",
-      "position": {
-        "x": 341.81512427918466,
-        "y": 220.79410233076237
-      },
-      "parameters": {
-        "gain1": -3,
-        "gain2": -4,
-        "gain3": -5
-      }
-    },
-    {
       "id": "block_b751b486-f0f4-4545-9337-89e5e9e16109",
       "type": "math.mixer2",
       "position": {
-        "x": 250.71205734536716,
-        "y": 666.5305495216265
+        "x": 313.46443804013825,
+        "y": 757.3212279736358
       },
       "parameters": {
         "gain1": -3,
-        "gain2": -9
+        "gain2": -3
       }
     },
     {
       "id": "block_32dc15a7-9154-4e5d-b57a-f724b0949899",
       "type": "filter.hpf_1p",
       "position": {
-        "x": -21.221411264647486,
-        "y": 594.66620434524
+        "x": -54.60033716612122,
+        "y": 612.0232458140065
       },
       "parameters": {
         "freq": 40
       }
+    },
+    {
+      "id": "block_5beba21c-cb59-46b5-9a1d-8f7ae85aefa6",
+      "type": "math.mixer3",
+      "position": {
+        "x": 823.2463977060071,
+        "y": 235.72080680066938
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -3,
+        "gain3": -3
+      }
+    },
+    {
+      "id": "block_8fe4e18a-38cf-4605-885f-272ff923701e",
+      "type": "math.mixer3",
+      "position": {
+        "x": 824.7500319017817,
+        "y": 536.4476459555724
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": -3,
+        "gain3": -3
+      }
+    },
+    {
+      "id": "block_3131d3df-7e47-405d-abab-c70191cb53b7",
+      "type": "control.power",
+      "position": {
+        "x": -175.91416931500166,
+        "y": 268.7832807417934
+      },
+      "parameters": {
+        "invert": false,
+        "flip": false
+      }
+    },
+    {
+      "id": "block_82e865d1-15e2-4f52-840f-446a119426c9",
+      "type": "control.power",
+      "position": {
+        "x": -61.89546499382129,
+        "y": 811.8573551581749
+      },
+      "parameters": {
+        "power": 2,
+        "invert": true,
+        "flip": true
+      }
     }
   ],
   "connections": [
-    {
-      "id": "conn_0640de09-07fb-422f-8541-e03250aca03a",
-      "from": {
-        "blockId": "cho",
-        "portId": "voice1"
-      },
-      "to": {
-        "blockId": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-        "portId": "input1"
-      }
-    },
-    {
-      "id": "conn_ebb5d539-c068-44cc-9e87-b1dc176e3ec0",
-      "from": {
-        "blockId": "cho",
-        "portId": "voice2"
-      },
-      "to": {
-        "blockId": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-        "portId": "input2"
-      }
-    },
-    {
-      "id": "conn_f4a33752-90e4-49bc-8fdf-c4c6fb5dcd79",
-      "from": {
-        "blockId": "cho",
-        "portId": "voice3"
-      },
-      "to": {
-        "blockId": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-        "portId": "input3"
-      }
-    },
-    {
-      "id": "conn_3282240b-0361-47f3-9d8f-e2a8b08cfead",
-      "from": {
-        "blockId": "cho",
-        "portId": "voice4"
-      },
-      "to": {
-        "blockId": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-        "portId": "input4"
-      }
-    },
-    {
-      "id": "conn_b136bc06-a0df-4c58-872a-fd32430613ec",
-      "from": {
-        "blockId": "block_d3858025-1e42-4320-a40d-71e445a337d2",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "mixIn",
-        "portId": "input1"
-      }
-    },
-    {
-      "id": "conn_9375bb64-c90f-496e-86e9-b94fc1c100b4",
-      "from": {
-        "blockId": "mixIn",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "lpfFb",
-        "portId": "input"
-      }
-    },
-    {
-      "id": "conn_93a2c3de-5ec8-4c50-a86a-1913903a7ee9",
-      "from": {
-        "blockId": "pFbk",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "block_b751b486-f0f4-4545-9337-89e5e9e16109",
-        "portId": "level_2"
-      }
-    },
     {
       "id": "conn_70afb1af-3ac5-4095-b324-17c80f4785d2",
       "from": {
@@ -248,28 +203,6 @@
       }
     },
     {
-      "id": "conn_0305a102-4389-4831-8e72-2841a96f3211",
-      "from": {
-        "blockId": "mixIn",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac0",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "conn_9527de48-3bcb-4f12-bc7e-473703ab95cb",
-      "from": {
-        "blockId": "mixIn",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac1",
-        "portId": "in"
-      }
-    },
-    {
       "id": "conn_f2484a70-0ca4-4dd4-ac4f-2410f09cf60c",
       "from": {
         "blockId": "block_b751b486-f0f4-4545-9337-89e5e9e16109",
@@ -278,17 +211,6 @@
       "to": {
         "blockId": "cho",
         "portId": "input"
-      }
-    },
-    {
-      "id": "conn_fbc8d227-02f1-4705-a9af-31c3f2441cc1",
-      "from": {
-        "blockId": "pRate",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "cho",
-        "portId": "rateIn"
       }
     },
     {
@@ -325,14 +247,146 @@
       }
     },
     {
-      "id": "conn_26164603-0f60-4e29-acf9-8caa2072b47d",
+      "id": "conn_7426e5d0-fe44-41d0-b61f-d5018633e180",
+      "from": {
+        "blockId": "block_5beba21c-cb59-46b5-9a1d-8f7ae85aefa6",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_4ce1d7f8-e5d2-4122-b775-26c8c050a4f0",
+      "from": {
+        "blockId": "block_8fe4e18a-38cf-4605-885f-272ff923701e",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_34040187-6c26-469d-b280-e2de0d03322a",
+      "from": {
+        "blockId": "cho",
+        "portId": "voice1"
+      },
+      "to": {
+        "blockId": "block_5beba21c-cb59-46b5-9a1d-8f7ae85aefa6",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_cdc3df2f-855d-474b-94da-b2efa9c20d5b",
+      "from": {
+        "blockId": "cho",
+        "portId": "voice3"
+      },
+      "to": {
+        "blockId": "block_5beba21c-cb59-46b5-9a1d-8f7ae85aefa6",
+        "portId": "input3"
+      }
+    },
+    {
+      "id": "conn_40328c63-dc42-4fde-b81e-b7c73bdcdc4a",
+      "from": {
+        "blockId": "cho",
+        "portId": "voice2"
+      },
+      "to": {
+        "blockId": "block_8fe4e18a-38cf-4605-885f-272ff923701e",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_126c0ded-3657-457b-9f36-8df7cd58309a",
+      "from": {
+        "blockId": "cho",
+        "portId": "voice4"
+      },
+      "to": {
+        "blockId": "block_8fe4e18a-38cf-4605-885f-272ff923701e",
+        "portId": "input3"
+      }
+    },
+    {
+      "id": "conn_c2b2a54b-c878-42ce-8e42-bf2a2de5d568",
       "from": {
         "blockId": "block_32dc15a7-9154-4e5d-b57a-f724b0949899",
         "portId": "output"
       },
       "to": {
-        "blockId": "mixIn",
-        "portId": "input2"
+        "blockId": "block_5beba21c-cb59-46b5-9a1d-8f7ae85aefa6",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_6cc2a79d-169a-43bf-a421-7d036a36249e",
+      "from": {
+        "blockId": "block_32dc15a7-9154-4e5d-b57a-f724b0949899",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_8fe4e18a-38cf-4605-885f-272ff923701e",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_07fa15e2-1e90-48bd-9510-8d0bb78ed9f7",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_3131d3df-7e47-405d-abab-c70191cb53b7",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_3d88e8a1-144a-492a-9397-0c1e3c46fd28",
+      "from": {
+        "blockId": "block_3131d3df-7e47-405d-abab-c70191cb53b7",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "cho",
+        "portId": "rateIn"
+      }
+    },
+    {
+      "id": "conn_658c96e3-cf15-4d49-baa6-fec71bc07190",
+      "from": {
+        "blockId": "cho",
+        "portId": "voice3"
+      },
+      "to": {
+        "blockId": "lpfFb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_94e9b32f-e22a-4f4b-998f-f6a5fad2e48b",
+      "from": {
+        "blockId": "block_82e865d1-15e2-4f52-840f-446a119426c9",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_b751b486-f0f4-4545-9337-89e5e9e16109",
+        "portId": "level_2"
+      }
+    },
+    {
+      "id": "conn_a8ac4dd8-e5c3-4575-a527-86e00ff9fabd",
+      "from": {
+        "blockId": "pFbk",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_82e865d1-15e2-4f52-840f-446a119426c9",
+        "portId": "in"
       }
     }
   ]

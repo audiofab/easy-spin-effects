@@ -1,0 +1,418 @@
+{
+  "description": "Every program binary each effect has ever been published as, so a pedal programmed with an older version is still recognised when read back. Appended by scripts/build-index.ts; entries are never removed. Keyed by effect id.",
+  "effects": {
+    "automatic-double-tracker": [
+      {
+        "hash": "2adfea465b79c97f57b41560c8812f2b687ac7ed2047faeda7f662bdd517f2ca",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "9260e36b23c0e04907b9c29c230c923ec8bc037e4066f2e659cfe75e3012b975",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "delay-chorus-reverb": [
+      {
+        "hash": "07cfbdd0afc7c824ea51ba7545914bba6f28f3bf961a49e45b5608d2ca153d6d",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "b6c97ce06ffd06def96fe253d520d0077aa379c3526dd9f89b6fd6ccfe5897e3",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "digital-delay": [
+      {
+        "hash": "21f4b6241d87325443b54522cdbd76936130057942304c0f352b185739287ba5",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "4914007b783efec5dcf4f8ae9a8a362e154abcde3eea4cb9d41efa62e1171bfa",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "eight-tap-delay": [
+      {
+        "hash": "7f2d0c0fddf75c3e704ea307d20eeb1220649737b87a4e4e64aef3b82cb8a7de",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "cfc7fbf15b382f442523caab2c71680de8fa0cbad55a7a2fb6496dbfc48edea2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "mn3011-delay": [
+      {
+        "hash": "5df7151b81744e5a29e4cfd256ff1f82edd5ee37d6d6d2fba57b5a206202b670",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "12f2a63e66cb54448d7f0510ea2bc914ee01bbe3559286ff302d46f07f4f42f2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "modulated-delay": [
+      {
+        "hash": "79c80ecf9fd3951b21ebc074658e0e302b76fa3e8a334d22c0c27951f537a641",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "fc616b44323718761ee843b1214579ff014bfdadf883ce6a18d56f97642cda09",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "modulated-vintage-delay": [
+      {
+        "hash": "a800477679da8001716f879c51484886e579e3b63807588475a4f50d61c3b137",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "924ffa31537df4fb2aaf1dfc02f97dab0761582ac1b196ecceb5a4d03551c32d",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "vintage-delay": [
+      {
+        "hash": "f17ca872abe8414a7ea13dde7d9e8f370b4107a460ba8f0837d9b7570750c0b1",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "71018000c7039ecf85f77153b1e5197622c99189c57e870b440873e4283c4cdc",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "basic-tremolo": [
+      {
+        "hash": "63d9ae462b659a90bf4ff07c100b9d8484e676ca020bbf7d5041b7ee82b2701f",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "b390ed1114f9d01c5de67703cda12688fbc6e460a3585b8b1022a89c57ae9247",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "flanger": [
+      {
+        "hash": "52de3877cc84db75a65053bb7430570be556e6a7f7e5cae8ecdff9ec681cff14",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "f5d9820d1928f1520a25f725b7229df8565b8d9e694fd472e9e661c518e309b2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "harmonic-tremolo": [
+      {
+        "hash": "6c84692373d7dc629771f9b7a6a19a52a85dc00d8afb9b1a6402732dfd0f9421",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "bcd6b2151d4243b76e1774aeb1f55d7c735ba2e98d09106a601cc9f64b36c020",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "chorus": [
+      {
+        "hash": "a87d0de1ff0d55bffab73f3ab37d18f7404121c2f04e02f58ada6095fa836900",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "4da059278cd0cb7bb7cf1869c9d26206806690af6c0b0314a7358f5d2615370d",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "fourth-fifth-chorus": [
+      {
+        "hash": "47eb41a5ccd386a91873c0a5e05ed65e17701c9b32e50a0ac50b9d316b3225c4",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "c4f7a2ae8e8bfff63f73e98cac6dc0f602085465240438d14aa66e481093d075",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "multi-voice-chorus": [
+      {
+        "hash": "aa545ff0a2b8dfb194f34db8f24c95249faab12d93b6d37b7000b306f6bdb173",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "e699bdf00c35f5d883f94e196fe1acc264f39c9ee62ddc7fd28ab7418cac678a",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "octave-chorus-split": [
+      {
+        "hash": "970d3efc98a66ffeb08451ba9cc1833a51a70ae4e09aa6b002ab30437f447d9c",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "acaf180ac0a595b22c753a2d18716218cf582e0cb2076da689f27b21c5f35e8c",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "octave-chorus": [
+      {
+        "hash": "56dc29aeceebd74cb669da66860be5bc3b6a8193c73565de9bb4520ae0afdcd3",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "383aca0fd0bb1518c65769feef111f4776bcc89769bb3f0fa5c81e1f5c1aa50a",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "octave-flanger": [
+      {
+        "hash": "2b8e079aa170d78cd933f75c411ade329620fe133ef006185fdf5ae9543b8814",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "580781bc08a30b7e61b5ed6c25f740ef55fe77c5a8e7019e78cb532b2aa3a738",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "octave-multi-chorus": [
+      {
+        "hash": "f3cc434e377daf9a677ec14dd53ce5f2571db9f2003cdc013b97df75374a71f8",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "6a8750d382e48b16dad0c18d058b3101684828dbd84ef4b3292a139cc6b9e4d2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "third-fifth-chorus": [
+      {
+        "hash": "c0b30d164ac5c059ce4e53db248ce863a66bd0ae4e9caf5fedd5fa583fb78224",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "dc8d00b98cdc6158cf0e271fdb88041cfddef9ae50f4a68310553dea042efeee",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "cascaded-reverb": [
+      {
+        "hash": "1bd7028432560123e3aea778b318f1c89c1778adae136738e53df7a4a5175096",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "356fdba16bd636d60e7c09ddfa97a9941588ab289ad5db70e6e390365e37e7af",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "hall-reverb": [
+      {
+        "hash": "7defca95bbf63ceded54bbd86edfcb66731e61ad0e0d3c7669f8d047a35be52f",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "ff94951fa10deea9fd17c7ea202d72038dd4915df873e9f56604042ad4ddf252",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "mn3011-reverb": [
+      {
+        "hash": "ac5bc19c9acacfc33e8dd8328baf63c132441f26240bb004634580f766c41e3b",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "c4248bc302718d2675d7d58e99f3d3688e38d4c67bb430cd2cedf8023e4ff7ec",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "plate-reverb": [
+      {
+        "hash": "76672d4cce9f8707bba5044216d6a9f0d0b471f8896580225bedf211b843d999",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "0f2debf85705e4d67177f3eccb204ed24fecf45d7b3d1e5b6ac5b6a6df6f0722",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "room-reverb": [
+      {
+        "hash": "d4da56ebf5884290159a5f66e81cecc432d2a9283ef951b202839d136b9d6d3c",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "904e2f35af0be587d51ab547b5b7fbb035f24bcba9a700e0d5c308579a3feb68",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "shimmer-reverb": [
+      {
+        "hash": "10f6c518a9dcf2a7d2d7b8165fff85395ccb14f3efaec8a215695d1b7fcbc875",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "d3368b23184347d88dc2937e7b69e793d17b5f0b3a8ee6bd25367ab998c70edc",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "spring-reverb": [
+      {
+        "hash": "dbca98b660663e5d84fb641f9b7cd62227dcd7620bfef9bde09f6eff13040f78",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "8b079e32b62f86d49f676896c19ac06188eced2959d51f5daf7d29031cb6b20d",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "three-tap-reverb": [
+      {
+        "hash": "7d832d16c6265b7f9e940d0fa7037c8f89ba9819264276a48c9c10a44c3a8548",
+        "source": "spn",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20",
+        "note": "Original .spn, as programmed by easy-spin-web before the move to block diagrams"
+      },
+      {
+        "hash": "8fe0f6d77d95338663fe481ed858f121d1ae18b7da8e680bea5d7d3c9c968384",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ],
+    "arion-sch-1": [
+      {
+        "hash": "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      }
+    ]
+  }
+}

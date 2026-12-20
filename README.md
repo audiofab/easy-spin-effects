@@ -1,13 +1,13 @@
 # easy-spin-effects
 
-A curated, open database of great-sounding effects for Audiofab's [Easy Spin](https://audiofab.com/products/easy-spin) pedal. Every effect in this repository is an FV-1 program (`.spn`, `.spndiagram` or `.hex`) paired with a small JSON metadata file that describes the effect, its controls, its author and any license information. The [Easy Spin web tool](https://easy-spin.audiofab.com) reads this repository directly so that users can browse, preview, and flash any of these effects onto their Easy Spin pedal with a single click.
+A curated, open database of great-sounding effects for Audiofab's [Easy Spin](https://audiofab.com/products/easy-spin) pedal. Every effect in this repository is an FV-1 program (an Audiofab block diagram, `.spndiagram`; `.spn` assembly and `.hex` are accepted too) paired with a small JSON metadata file that describes the effect, its controls, its author and any license information. The [Easy Spin web tool](https://easy-spin.audiofab.com) reads this repository directly so that users can browse, preview, and flash any of these effects onto their Easy Spin pedal with a single click.
 
 ## Repository layout
 
 ```
 effects/
 ├── delay/                   <- one folder per category
-│   ├── digital-delay.spn    <- FV-1 assembly source
+│   ├── digital-delay.spndiagram <- block diagram source
 │   └── digital-delay.json   <- metadata (name, description, pot labels, ...)
 ├── distortion/
 ├── modulation/
@@ -17,10 +17,10 @@ effects/
 ```
 
 Each effect is defined by two files that share the same basename:
-- A **source file** — `.spn` (FV-1 assembly), `.hex` (pre-assembled), or `.spndiagram` (Audiofab Block Diagram).
+- A **source file** — `.spndiagram` (Audiofab Block Diagram), `.spn` (FV-1 assembly), or `.hex` (pre-assembled). If a diagram uses custom blocks, they must be embedded in it (the VS Code extension and the web editor do this when saving).
 - A **metadata file** — `.json` — with a stable `id`, human-readable name, description, tags, author, and per-pot labels.
 
-`effects/index.json` is **generated automatically** by [`scripts/build-index.ts`](scripts/build-index.ts) and committed by a GitHub Action on every push to `main`. You should never need to edit it yourself.
+`effects/index.json` and `effects/hash-history.json` are **generated automatically** by [`scripts/build-index.ts`](scripts/build-index.ts) and committed by a GitHub Action on every push to `main`. The build compiles every effect and fails if one doesn't compile. You should never need to edit either file yourself.
 
 ## Contributing an effect
 
@@ -43,7 +43,7 @@ If you're comfortable with Git, you can skip the issue form and contribute direc
 
 1. Fork the repository.
 2. Pick the right category folder under [`effects/`](effects/) (or create a new one if nothing fits).
-3. Add your source file — for example `effects/reverb/my-great-reverb.spn`.
+3. Add your source file — for example `effects/reverb/my-great-reverb.spndiagram`.
 4. Add a matching metadata file — `effects/reverb/my-great-reverb.json` — using the schema below.
 5. Open a pull request. The PR template will walk you through the checklist.
 
