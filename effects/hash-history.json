@@ -149,6 +149,12 @@
         "source": "spndiagram",
         "fv1Core": "0.13.12",
         "recorded": "2026-12-20"
+      },
+      {
+        "hash": "26c63fbc1ed647be14428858b07470ab09e0a54a380197dced8e84d401d21a14",
+        "source": "spndiagram",
+        "fv1Core": "0.15.0",
+        "recorded": "2026-12-21"
       }
     ],
     "harmonic-tremolo": [

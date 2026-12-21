@@ -2,7 +2,7 @@
   "version": "1.0",
   "metadata": {
     "name": "Flanger",
-    "description": "Port of flanger.spn. SpinCAD chain: Input | Pot0 Rate | Pot1 Width | Pot2 Feedback | Feedback Output | Smoother x3 | Flanger | FB In 1 | Mixer 2 | Output. The original smoothed all three pots before they reached the flanger, and that matters here more than anywhere else in the catalog -- an unsmoothed rate or width step zipper-noises straight through a 1 ms delay line. The smoothing is done with the pot block's own speedup lead-lag filter rather than three control.smoother blocks, for two reasons: it is what SpinCAD's own 'pot speedup high shelf filter' stage was, and control.smoother CANNOT be instantiated more than once per patch -- it emits a fixed 'equ filt' symbol, so a second copy fails assembly with \"Symbol 'FILT' is already defined\". speedup allocates per-instance registers and has no such limit. Feedback is the block's own tap output returned to feedbackIn, as SpinCAD's FB In 1 did. rate and width sit at their maximum of 10 because Pot0 and Pot1 scale them. baseDelay is 5 ms, NOT the 1 ms an earlier version used: the LFO sweep at width 10 is several times wider than 1 ms of delay, so the read address went NEGATIVE and wrapped into unrelated delay memory -- 44232 out-of-buffer reads per test run. Unlike the chorus block, effects.modulation.flanger has no assert guarding sweep against base delay, so this compiled silently. 5 ms keeps the full width range in bounds -- 6 rather than 5 for margin: at 5 ms the sweep lands exactly on address 0 at its extreme, which scans clean but has no headroom for rounding. The block now asserts this relationship, so the bad case can no longer compile silently."
+    "description": "Port of flanger.spn. SpinCAD chain: Input | Pot0 Rate | Pot1 Width | Pot2 Feedback | Feedback Output | Smoother x3 | Flanger | FB In 1 | Mixer 2 | Output. The original smoothed all three pots before they reached the flanger, and that matters here more than anywhere else in the catalog -- an unsmoothed rate or width step zipper-noises straight through a 1 ms delay line. The smoothing is done with the pot block's own speedup lead-lag filter rather than three control.smoother blocks, for two reasons: it is what SpinCAD's own 'pot speedup high shelf filter' stage was, and control.smoother CANNOT be instantiated more than once per patch -- it emits a fixed 'equ filt' symbol, so a second copy fails assembly with \"Symbol 'FILT' is already defined\". speedup allocates per-instance registers and has no such limit. Feedback is the block's own tap output returned to feedbackIn, as SpinCAD's FB In 1 did. rate and width sit at their maximum of 10 because Pot0 and Pot1 scale them. baseDelay is 5 ms, NOT the 1 ms an earlier version used: the LFO sweep at width 10 is several times wider than 1 ms of delay, so the read address went NEGATIVE and wrapped into unrelated delay memory -- 44232 out-of-buffer reads per test run. Unlike the chorus block, effects.modulation.flanger has no assert guarding sweep against base delay, so this compiled silently. 5 ms keeps the full width range in bounds -- 6 rather than 5 for margin: at 5 ms the sweep lands exactly on address 0 at its extreme, which scans clean but has no headroom for rounding. The block now asserts this relationship, so the bad case can no longer compile silently. STEREO: a Stereo Spread block replaces the old Mixer 2 -- Left = dry + wet, Right = dry - wet (the flanger phase-inverted on the right), so the dry sits in the centre and the flanging spreads across both sides. Left is unchanged from the mono version: Spread mixes dry and wet at 0.5 each and both DACs carry +3 dB (gain 1.41589), which restores the old -3 dB / -3 dB mix exactly. Summing both outputs to mono cancels the flanging, so use Left alone for mono. math.stereo_spread is embedded here until an fv1-core release ships it."
   },
   "canvas": {
     "zoom": 0.5547390031472974,
@@ -75,15 +75,17 @@
       }
     },
     {
-      "id": "mix",
-      "type": "math.mixer2",
+      "id": "spread",
+      "type": "math.stereo_spread",
       "position": {
         "x": 1322.227733406051,
         "y": 21.681117554850516
       },
       "parameters": {
-        "gain1": -3,
-        "gain2": -3
+        "mix": 0.5,
+        "gainA": 0,
+        "gainB": 0,
+        "rightPhase": 0
       }
     },
     {
@@ -95,7 +97,7 @@
       },
       "parameters": {
         "dacNumber": 0,
-        "gain": 1
+        "gain": 1.41589
       }
     },
     {
@@ -107,7 +109,7 @@
       },
       "parameters": {
         "dacNumber": 1,
-        "gain": 1
+        "gain": 1.41589
       }
     }
   ],
@@ -157,50 +159,6 @@
       }
     },
     {
-      "id": "c5",
-      "from": {
-        "blockId": "adc",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "mix",
-        "portId": "input1"
-      }
-    },
-    {
-      "id": "c6",
-      "from": {
-        "blockId": "fl",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "mix",
-        "portId": "input2"
-      }
-    },
-    {
-      "id": "c7",
-      "from": {
-        "blockId": "mix",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac0",
-        "portId": "in"
-      }
-    },
-    {
-      "id": "c8",
-      "from": {
-        "blockId": "mix",
-        "portId": "output"
-      },
-      "to": {
-        "blockId": "dac1",
-        "portId": "in"
-      }
-    },
-    {
       "id": "conn_90b0df1a-0f62-42b4-b5c8-2dc2b66ed917",
       "from": {
         "blockId": "fl",
@@ -210,6 +168,53 @@
         "blockId": "fl",
         "portId": "feedbackIn"
       }
+    },
+    {
+      "id": "conn_spread1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "dry"
+      }
+    },
+    {
+      "id": "conn_spread2",
+      "from": {
+        "blockId": "fl",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "wetA"
+      }
+    },
+    {
+      "id": "conn_spread3",
+      "from": {
+        "blockId": "spread",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "dac0",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_spread4",
+      "from": {
+        "blockId": "spread",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "dac1",
+        "portId": "in"
+      }
     }
-  ]
+  ],
+  "customBlocks": {
+    "math.stereo_spread": "---\n{\n  \"type\": \"math.stereo_spread\",\n  \"name\": \"Stereo Spread\",\n  \"category\": \"Gain/Mixing\",\n  \"description\": \"Mono-in, stereo-out mix: Left = dry + wet, Right = dry - wet (the wet is phase-inverted on the right). The dry signal sits in the centre and the effect spreads wide across the two outputs. Summing both outputs to mono cancels the wet, so use Left alone for a mono rig, or set Right Phase to In Phase. Mix = 1.0 removes the dry signal: Left and Right are then the wet and the inverted wet, with nothing in the centre. Up to two wet voices are summed before the split.\",\n  \"color\": \"#2468F2\",\n  \"width\": 180,\n  \"inputs\": [\n    { \"id\": \"dry\", \"name\": \"Dry\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"wetA\", \"name\": \"Wet A\", \"type\": \"audio\", \"required\": false },\n    { \"id\": \"wetB\", \"name\": \"Wet B\", \"type\": \"audio\", \"required\": false },\n    { \"id\": \"mixCV\", \"name\": \"Mix\", \"type\": \"control\", \"required\": false, \"parameter\": \"mix\" }\n  ],\n  \"outputs\": [\n    { \"id\": \"outL\", \"name\": \"Left\", \"type\": \"audio\" },\n    { \"id\": \"outR\", \"name\": \"Right\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"mix\", \"name\": \"Mix\", \"type\": \"number\", \"default\": 0.5, \"min\": 0, \"max\": 1, \"step\": 0.01,\n      \"description\": \"0 = dry only, 0.5 = equal dry and wet (-6 dB each), 1.0 = wet only. Linear crossfade. With a Mix CV patched this is the CV's ceiling.\" },\n    { \"id\": \"gainA\", \"name\": \"Wet A Gain\", \"type\": \"number\", \"default\": 0, \"min\": -24, \"max\": 0, \"step\": 0.1, \"conversion\": \"DBLEVEL\" },\n    { \"id\": \"gainB\", \"name\": \"Wet B Gain\", \"type\": \"number\", \"default\": 0, \"min\": -24, \"max\": 0, \"step\": 0.1, \"conversion\": \"DBLEVEL\",\n      \"description\": \"Only used when Wet B is connected. Two full-level voices can sum past full scale; drop both gains a few dB when using two.\" },\n    { \"id\": \"rightPhase\", \"name\": \"Right Phase\", \"type\": \"select\", \"default\": 0,\n      \"options\": [ { \"label\": \"Inverted (dry - wet)\", \"value\": 0 }, { \"label\": \"In Phase (same as Left)\", \"value\": 1 } ],\n      \"description\": \"Inverted gives the wide stereo spread. In Phase sends the Left mix to both outputs (mono-safe).\" }\n  ],\n  \"registers\": [ \"mwet\" ]\n}\n---\n@section main\n@if pinConnected(dry)\n\n; wet = gainA*wetA (+ gainB*wetB)\n@if pinConnected(wetA)\nrdax ${input.wetA}, ${gainA}\n@else\nclr                         ; no Wet A: dry only (plus Wet B if wired)\n@endif\n@if pinConnected(wetB)\nrdax ${input.wetB}, ${gainB}\n@endif\n\n; mwet = mix * wet\n@mulcv mixCV\nwrax ${reg.mwet}, 0.0\n\n; Left = (1 - mix)*dry + mix*wet = dry - mix*dry + mwet\nrdax ${input.dry}, 1.0\n@mulcv mixCV                ; mix * dry\nsof -1.0, 0.0               ; -mix*dry\nrdax ${input.dry}, 1.0      ; (1 - mix)*dry\n@if pinConnected(outR)\n@if isequalto rightPhase 0\nwrax ${output.outR}, 1.0    ; hold (1 - mix)*dry for the Right side\n@endif\n@endif\nrdax ${reg.mwet}, 1.0       ; ACC = Left mix\n@if pinConnected(outR)\n@if isequalto rightPhase 1\nwrax ${output.outR}, 1.0    ; In Phase: Right = Left\n@endif\n@endif\n@if pinConnected(outL)\nwrax ${output.outL}, 0.0\n@else\nclr\n@endif\n\n; Right (Inverted): (1 - mix)*dry - mix*wet\n@if pinConnected(outR)\n@if isequalto rightPhase 0\nrdax ${output.outR}, 1.0\nrdax ${reg.mwet}, -1.0\nwrax ${output.outR}, 0.0\n@endif\n@endif\n\n@endif\n"
+  }
 }

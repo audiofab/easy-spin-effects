@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-21T20:40:57.697Z",
+  "generatedAt": "2026-12-21T22:25:24.215Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -537,13 +537,14 @@
     {
       "id": "flanger",
       "name": "Flanger",
-      "version": "1.0.0",
-      "description": "A classic flanger with adjustable rate, sweep width, and feedback for everything from subtle swirl to jet-plane whoosh.",
+      "version": "1.1.0",
+      "description": "A classic flanger with adjustable rate, sweep width, and feedback for everything from subtle swirl to jet-plane whoosh. Stereo: the dry signal sits in the centre and the flanging spreads across both outputs; use the left output alone for mono.",
       "category": "Modulation",
       "tags": [
         "flanger",
         "modulation",
-        "sweep"
+        "sweep",
+        "stereo"
       ],
       "author": "Audiofab",
       "hasSource": true,
@@ -588,7 +589,8 @@
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/flanger.spndiagram",
       "knownHashes": [
         "52de3877cc84db75a65053bb7430570be556e6a7f7e5cae8ecdff9ec681cff14",
-        "f5d9820d1928f1520a25f725b7229df8565b8d9e694fd472e9e661c518e309b2"
+        "f5d9820d1928f1520a25f725b7229df8565b8d9e694fd472e9e661c518e309b2",
+        "26c63fbc1ed647be14428858b07470ab09e0a54a380197dced8e84d401d21a14"
       ]
     },
     {

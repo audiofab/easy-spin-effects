@@ -1,10 +1,10 @@
 {
   "id": "flanger",
   "name": "Flanger",
-  "version": "1.0.0",
-  "description": "A classic flanger with adjustable rate, sweep width, and feedback for everything from subtle swirl to jet-plane whoosh.",
+  "version": "1.1.0",
+  "description": "A classic flanger with adjustable rate, sweep width, and feedback for everything from subtle swirl to jet-plane whoosh. Stereo: the dry signal sits in the centre and the flanging spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
-  "tags": ["flanger", "modulation", "sweep"],
+  "tags": ["flanger", "modulation", "sweep", "stereo"],
   "author": "Audiofab",
   "hasSource": true,
   "controls": [
