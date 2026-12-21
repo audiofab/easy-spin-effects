@@ -21,8 +21,12 @@ effects/hash-history.json                         ← GENERATED, append-only —
   client-side (via fv1-core `compileEffect`).
 - **A diagram that uses a non-built-in block must embed it** in its `customBlocks` map
   (`{ "<type>": "<.atl text>" }`) — nothing else is installed when the web app or build-index
-  compiles it. Todd's chorus/octave-flanger (`custom.invert`) and Arion SCH-1 (`sch1.*`) do this.
-  Built-in blocks always win over an embedded copy of the same type.
+  compiles it. Arion SCH-1 (`sch1.*`) does this. Built-in blocks always win over an embedded
+  copy of the same type.
+- **An effect that uses a new built-in block needs the fv1-core release that ships it.** CI's
+  build-index compiles against the latest *published* fv1-core, and so does the live web app.
+  chorus and octave-flanger use `math.invert` (fv1-core 0.14.0; it used to be an embedded
+  `custom.invert`), so nothing that uses it can reach main before that release is out.
 - Build effects with the **Audiofab FV-1 VS Code extension** or **SpinCAD Designer**. New ATL
   blocks (e.g. the eight-tap delay) come from `fv1-core`; effects built on them live here.
 
