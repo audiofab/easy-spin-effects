@@ -404,6 +404,12 @@
         "source": "spndiagram",
         "fv1Core": "0.13.12",
         "recorded": "2026-12-20"
+      },
+      {
+        "hash": "a1d9c17b6ca5da41c4ced28ea040b0d8041f4445f32dc3d274afea0364748064",
+        "source": "spndiagram",
+        "fv1Core": "0.14.0",
+        "recorded": "2026-12-21"
       }
     ],
     "arion-sch-1": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-21T20:17:55.317Z",
+  "generatedAt": "2026-12-21T20:38:45.098Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -650,6 +650,63 @@
       ]
     },
     {
+      "id": "stereo-vibrato",
+      "name": "Stereo Vibrato",
+      "version": "1.0.0",
+      "description": "A pure pitch vibrato with no dry signal, swept a quarter cycle apart on the left and right outputs so the wobble rolls across the stereo field.",
+      "category": "Modulation",
+      "tags": [
+        "vibrato",
+        "modulation",
+        "stereo",
+        "pitch"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Speed of the vibrato, on a curved law for finer control at slow settings.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "How far the pitch swings.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Tone",
+          "description": "Dark to bright.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "stereo-vibrato",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/stereo-vibrato.spndiagram",
+      "knownHashes": [
+        "a1e5f412b17262f406fc11119241bcef9a8e0746cf560cec2beae7c960223785"
+      ]
+    },
+    {
       "id": "arion-sch-1",
       "name": "Arion SCH-1",
       "version": "1.1.0",
@@ -1115,63 +1172,6 @@
       "knownHashes": [
         "f3cc434e377daf9a677ec14dd53ce5f2571db9f2003cdc013b97df75374a71f8",
         "6a8750d382e48b16dad0c18d058b3101684828dbd84ef4b3292a139cc6b9e4d2"
-      ]
-    },
-    {
-      "id": "stereo-vibrato",
-      "name": "Stereo Vibrato",
-      "version": "1.0.0",
-      "description": "A pure pitch vibrato with no dry signal, swept a quarter cycle apart on the left and right outputs so the wobble rolls across the stereo field.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "vibrato",
-        "modulation",
-        "stereo",
-        "pitch"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Speed of the vibrato, on a curved law for finer control at slow settings.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth",
-          "description": "How far the pitch swings.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Tone",
-          "description": "Dark to bright.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "stereo-vibrato",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/stereo-vibrato.spndiagram",
-      "knownHashes": [
-        "a1e5f412b17262f406fc11119241bcef9a8e0746cf560cec2beae7c960223785"
       ]
     },
     {
@@ -1644,7 +1644,7 @@
     {
       "id": "three-tap-reverb",
       "name": "Three Tap Reverb",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A reverb based on a three-tap delay with chirp allpass diffusion, producing a smooth and natural reverberant space.",
       "category": "Reverb",
       "tags": [
@@ -1696,7 +1696,8 @@
       "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/three-tap-reverb.spndiagram",
       "knownHashes": [
         "7d832d16c6265b7f9e940d0fa7037c8f89ba9819264276a48c9c10a44c3a8548",
-        "8fe0f6d77d95338663fe481ed858f121d1ae18b7da8e680bea5d7d3c9c968384"
+        "8fe0f6d77d95338663fe481ed858f121d1ae18b7da8e680bea5d7d3c9c968384",
+        "a1d9c17b6ca5da41c4ced28ea040b0d8041f4445f32dc3d274afea0364748064"
       ]
     }
   ]

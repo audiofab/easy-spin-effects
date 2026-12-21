@@ -1,7 +1,7 @@
 {
   "id": "three-tap-reverb",
   "name": "Three Tap Reverb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A reverb based on a three-tap delay with chirp allpass diffusion, producing a smooth and natural reverberant space.",
   "category": "Reverb",
   "tags": ["reverb", "multi-tap", "diffuse", "ambience"],

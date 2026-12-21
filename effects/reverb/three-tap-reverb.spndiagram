@@ -2,7 +2,7 @@
   "version": "1.0",
   "metadata": {
     "name": "Three Tap Reverb",
-    "description": "Port of three-tap-reverb.spn. SpinCAD chain: Input | Pot0 Delay time -> Smoother | Pot1 Repeats | Pot2 Mix | Feedback Output | HPF 1P | LPF 1P | ThreeTap | Chirp x3 | LFO 0 | Mixer 3 | LPF 1P | Crossfade | FB In 1 | Output. SUBSTITUTION: SpinCAD's Chirp block is an allpass diffuser and the ATL library has no standalone allpass -- the only allpass code in fv1-core sits inside the reverb blocks and cannot be reached from a diagram. Everything else is kept: the input is band-limited by the high pass and low pass, all THREE taps are used and summed in the 3:1 mixer (the original's Chirps sat on two of them), the sum is damped by a low pass and returned to the delay's feedback input, and Pot2 crossfades against dry. Without the allpasses the tail is a little grainier and less smeared than the original; the tap spacing (1.0 / 0.6 / 0.45) is what carries the diffusion instead. STEREO: taps 1 and 2 go left, taps 2 and 3 right, so the three arrival times spread across the image."
+    "description": "Port of three-tap-reverb.spn. Input | HPF 47 Hz | LPF 4 kHz | Triple Tap delay, Pot0 setting the time of all three taps through a smoother. Each tap goes through its own Chirp allpass chain (12, 8 and 4 stages) and into a 3:1 mixer whose levels a slow sine/cosine LFO moves, so the taps swap emphasis and the tail shimmers rather than sitting still. The mix is damped by a low pass and returned to the delay feedback input (Repeats on Pot1). Those losses are what keep the loop stable, so the wet level is made up AFTER the feedback tap: a Gain Boost (+6 dB) on the wet branch only, before the Pot2 dry/wet crossfade. Without it the wet signal sat about 8-10 dB below dry. The crossfade is linear, so the middle of Mix dips by a few dB; a constant-power crossfade would not fit (the program is at 128/128 instructions). Both DACs carry the same mono output."
   },
   "canvas": {
     "zoom": 0.38449673108140336,
@@ -220,6 +220,17 @@
         "gain1": 0,
         "gain2": 0,
         "fade": 1
+      }
+    },
+    {
+      "id": "wetMakeup",
+      "type": "math.gainboost",
+      "position": {
+        "x": 1743.6113666552287,
+        "y": -141.56211605362586
+      },
+      "parameters": {
+        "gain": 1
       }
     }
   ],
@@ -462,8 +473,8 @@
         "portId": "output"
       },
       "to": {
-        "blockId": "block_3fa0c321-e1ea-4cf7-8366-133b45c53c28",
-        "portId": "input2"
+        "blockId": "wetMakeup",
+        "portId": "in"
       }
     },
     {
@@ -486,6 +497,17 @@
       "to": {
         "blockId": "block_3fa0c321-e1ea-4cf7-8366-133b45c53c28",
         "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_wetMakeup",
+      "from": {
+        "blockId": "wetMakeup",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_3fa0c321-e1ea-4cf7-8366-133b45c53c28",
+        "portId": "input2"
       }
     }
   ]

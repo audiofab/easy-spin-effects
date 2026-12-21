@@ -3,7 +3,7 @@
   "name": "Stereo Vibrato",
   "version": "1.0.0",
   "description": "A pure pitch vibrato with no dry signal, swept a quarter cycle apart on the left and right outputs so the wobble rolls across the stereo field.",
-  "category": "Pitch / Chorus",
+  "category": "Modulation",
   "tags": ["vibrato", "modulation", "stereo", "pitch"],
   "author": "Audiofab",
   "hasSource": true,
