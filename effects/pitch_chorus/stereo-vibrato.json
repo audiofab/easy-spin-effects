@@ -1,0 +1,15 @@
+{
+  "id": "stereo-vibrato",
+  "name": "Stereo Vibrato",
+  "version": "1.0.0",
+  "description": "A pure pitch vibrato with no dry signal, swept a quarter cycle apart on the left and right outputs so the wobble rolls across the stereo field.",
+  "category": "Pitch / Chorus",
+  "tags": ["vibrato", "modulation", "stereo", "pitch"],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    { "pot": 0, "name": "Rate",  "description": "Speed of the vibrato, on a curved law for finer control at slow settings.", "unit": "", "range": [0, 1] },
+    { "pot": 1, "name": "Depth", "description": "How far the pitch swings.",                                             "unit": "", "range": [0, 1] },
+    { "pot": 2, "name": "Tone",  "description": "Dark to bright.",                                                       "unit": "", "range": [0, 1] }
+  ]
+}

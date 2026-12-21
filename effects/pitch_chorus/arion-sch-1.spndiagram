@@ -2,20 +2,20 @@
   "version": "1.0",
   "metadata": {
     "name": "Arion SCH-1",
-    "description": "Model of the Arion SCH-1 stereo chorus, built from four custom blocks embedded in this file: the skewed-triangle relaxation-oscillator LFO with the Rate pot law (Pot0), the MN3207 BBD delay with its clock map, smoothing and BBD filtering (Depth on Pot1), the tone stage that shapes both dry and wet (Tone on Pot2), and the output mixers: Out A = dry + wet, Out B = dry - wet, each with makeup gain and a soft clip. STEREO: Out A on the left DAC, Out B on the right. The BBD centre delay (tau0) and clock sweep (m) are placeholders until measured on a real unit."
+    "description": "Model of the Arion SCH-1 stereo chorus. The input goes through the original's tone stage (Tone on Pot2) and pre-emphasis, then is band-limited the way the BBD path is and fed to two Servo Delays. One Triangle LFO (Rate on Pot0, 0.57 to 11.9 Hz) sweeps the two delays in opposite phase (Quad phase 180), and Pot1 scales the sweep depth. Each delay is mixed with the dry signal: delay A to the left DAC, delay B to the right, so the two outputs move against each other for a wide stereo image. Servo gain x32 keeps the delays tracking the triangle closely up to the top of the Rate range."
   },
   "canvas": {
-    "zoom": 0.5897133392358828,
-    "panX": 83.45508723868124,
-    "panY": 590.1692040149488
+    "zoom": 0.5882144973211932,
+    "panX": 100.21176482506633,
+    "panY": 642.2107379104887
   },
   "blocks": [
     {
       "id": "adc",
       "type": "input.adc",
       "position": {
-        "x": 217.61327482723914,
-        "y": -192.43794055147794
+        "x": 116.60222775311101,
+        "y": -246.8940809120984
       },
       "parameters": {
         "adcNumber": 0,
@@ -26,30 +26,34 @@
       "id": "pRate",
       "type": "input.pot",
       "position": {
-        "x": 416.970876167909,
-        "y": -577.0343112333633
+        "x": 706.8964316783419,
+        "y": -13.466060112158573
       },
       "parameters": {
-        "potNumber": 0
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.048
       }
     },
     {
       "id": "pA",
       "type": "input.pot",
       "position": {
-        "x": 553.7640924842256,
-        "y": -359.1100159063092
+        "x": 1260.8806222820674,
+        "y": -66.44180255743038
       },
       "parameters": {
-        "potNumber": 1
+        "potNumber": 1,
+        "custom_range": true,
+        "pot_min": 0.09
       }
     },
     {
       "id": "pB",
       "type": "input.pot",
       "position": {
-        "x": 396.0183756433086,
-        "y": -28.90316071581651
+        "x": 702.9379116482706,
+        "y": -111.21339991714763
       },
       "parameters": {
         "potNumber": 2
@@ -59,170 +63,431 @@
       "id": "dac0",
       "type": "output.dac",
       "position": {
-        "x": 1585.3306901449728,
-        "y": -118.78408413023487
+        "x": 2111.707097572581,
+        "y": -524.6856723294136
       },
       "parameters": {
         "dacNumber": 0,
-        "gain": 1.75
+        "gain": 1.095
       }
     },
     {
       "id": "dac1",
       "type": "output.dac",
       "position": {
-        "x": 1578.350418437185,
-        "y": 35.56333525286766
+        "x": 2132.282465144161,
+        "y": -367.9269982835872
       },
       "parameters": {
         "dacNumber": 1,
-        "gain": 1.75
+        "gain": 1.095
       }
     },
     {
-      "id": "block_cb9099c5-eb50-4f9a-98ea-471e3c155e3b",
-      "type": "sch1.bbd",
+      "id": "block_94bd4795-3bb5-409b-96f7-a02e83a97137",
+      "type": "filter.lpf_1p",
       "position": {
-        "x": 927.55741461081,
-        "y": -344.3623019600259
-      },
-      "parameters": {}
-    },
-    {
-      "id": "block_5d931c29-1331-40cf-aebc-925656d0e7a2",
-      "type": "sch1.lfo",
-      "position": {
-        "x": 667.6880896462817,
-        "y": -561.4485204193948
-      },
-      "parameters": {}
-    },
-    {
-      "id": "block_6de78b0b-aa0b-4583-9e2d-2283f1c20bcc",
-      "type": "sch1.tone",
-      "position": {
-        "x": 602.6242913818235,
-        "y": -234.33081095793045
+        "x": 372.86226745542064,
+        "y": -372.29400517067296
       },
       "parameters": {
-        "tone": 1
+        "freq": 270
       }
     },
     {
-      "id": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-      "type": "sch1.stereo_out",
+      "id": "block_510c2ef1-808c-41f6-8a17-9a72e6566096",
+      "type": "filter.hpf_1p",
       "position": {
-        "x": 1240.4174795368735,
-        "y": -150.48125229955963
+        "x": 355.5566951019091,
+        "y": -163.12809672532885
       },
-      "parameters": {}
+      "parameters": {
+        "freq": 890
+      }
+    },
+    {
+      "id": "block_4df2969e-1de3-4ac9-9545-10cf2c34d9be",
+      "type": "math.mixer2",
+      "position": {
+        "x": 638.1497788967991,
+        "y": -281.7495407385494
+      },
+      "parameters": {
+        "gain2": 0,
+        "gain1": 0
+      }
+    },
+    {
+      "id": "block_e4928e5a-6ade-478f-9966-69c1a7f996d9",
+      "type": "math.crossfade",
+      "position": {
+        "x": 926.9331605014688,
+        "y": -362.79445886405574
+      },
+      "parameters": {
+        "gain1": 0,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "block_9376917a-fae3-4bf3-b6aa-640c37b9ed30",
+      "type": "filter.shelving_hpf",
+      "position": {
+        "x": 1101.2005844334603,
+        "y": -492.089713933088
+      },
+      "parameters": {
+        "frequency": 482,
+        "shelf": -8.1
+      }
+    },
+    {
+      "id": "block_4f2a3ed0-92b5-45bb-bf51-ca30849c5421",
+      "type": "filter.hpf_1p",
+      "position": {
+        "x": 894.0687888479926,
+        "y": -711.3317131882366
+      },
+      "parameters": {
+        "freq": 165
+      }
+    },
+    {
+      "id": "block_e2cd8962-daca-4575-8579-aab451c4c625",
+      "type": "filter.shelving_lpf",
+      "position": {
+        "x": 1433.9142080096121,
+        "y": -742.2569817126575
+      },
+      "parameters": {
+        "frequency": 3000,
+        "shelf": -40
+      }
+    },
+    {
+      "id": "block_d6ea95bf-5dd1-49df-9323-2aaa4b93ee10",
+      "type": "math.gainboost",
+      "position": {
+        "x": 1350.9424385511313,
+        "y": -595.0013116538955
+      },
+      "parameters": {
+        "gain": 1
+      }
+    },
+    {
+      "id": "block_36ae4d4a-dffe-47a0-b0e0-3fc01ab5f92f",
+      "type": "effects.modulation.servo_delay",
+      "position": {
+        "x": 1460.129593916036,
+        "y": -360.1550105991394
+      },
+      "parameters": {
+        "servo_gain": 32,
+        "base_ms": 4.2,
+        "depth_ms": 1.74
+      }
+    },
+    {
+      "id": "block_cbffb226-c1df-4a60-a0b3-c5682ba7ba4d",
+      "type": "control.triangle_lfo",
+      "position": {
+        "x": 973.4528974857867,
+        "y": -86.89858492693557
+      },
+      "parameters": {
+        "rate_hz": 11.86,
+        "quad_deg": 180
+      }
+    },
+    {
+      "id": "block_e5ad4e95-0aeb-48b2-a369-a21893da3d7b",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1736.112380113655,
+        "y": -584.3760210537803
+      },
+      "parameters": {
+        "gain1": -7.5,
+        "gain2": -2.5
+      }
+    },
+    {
+      "id": "block_e3c5b1c2-713c-4ee3-859b-ba3a05591a03",
+      "type": "math.mixer2",
+      "position": {
+        "x": 1737.2010135337673,
+        "y": -384.17391110712185
+      },
+      "parameters": {
+        "gain1": -7.5,
+        "gain2": -2.5
+      }
+    },
+    {
+      "id": "block_168df3fd-57f7-4ffa-958d-1684959dad03",
+      "type": "filter.svf_2p",
+      "position": {
+        "x": 1144.9028587548528,
+        "y": -767.0678773895811
+      },
+      "parameters": {
+        "frequency": 6250,
+        "q": 2.5
+      }
+    },
+    {
+      "id": "block_245ba944-bb33-49a4-ab62-b62ea11f3ce7",
+      "type": "math.gainboost",
+      "position": {
+        "x": 1982.8535671502466,
+        "y": -632.1170142397611
+      },
+      "parameters": {
+        "gain": 2
+      }
+    },
+    {
+      "id": "block_c86ec92e-1ab0-4290-bd80-d5265d732797",
+      "type": "math.gainboost",
+      "position": {
+        "x": 1997.8751479932262,
+        "y": -446.10508556043885
+      },
+      "parameters": {
+        "gain": 2
+      }
+    },
+    {
+      "id": "block_6a5a01c4-ccb6-433f-9669-c3b506288098",
+      "type": "effects.modulation.servo_delay",
+      "position": {
+        "x": 1496.62455756904,
+        "y": 19.771689750405102
+      },
+      "parameters": {
+        "base_ms": 4.2,
+        "depth_ms": 1.74,
+        "servo_gain": 32,
+        "lfoSel": 1
+      }
     }
   ],
   "connections": [
     {
-      "id": "conn_afc6a2d4-c225-42c3-8fb2-483e4431ab74",
-      "from": {
-        "blockId": "block_5d931c29-1331-40cf-aebc-925656d0e7a2",
-        "portId": "tri"
-      },
-      "to": {
-        "blockId": "block_cb9099c5-eb50-4f9a-98ea-471e3c155e3b",
-        "portId": "lfo"
-      }
-    },
-    {
-      "id": "conn_b24a8171-84f1-4d0c-aaa9-71ad4a092994",
-      "from": {
-        "blockId": "pRate",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "block_5d931c29-1331-40cf-aebc-925656d0e7a2",
-        "portId": "rateCV"
-      }
-    },
-    {
-      "id": "conn_5a69e3f1-fd53-4bca-b902-564b2882f60b",
-      "from": {
-        "blockId": "pA",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "block_cb9099c5-eb50-4f9a-98ea-471e3c155e3b",
-        "portId": "depthCV"
-      }
-    },
-    {
-      "id": "conn_63171324-83b8-4198-ad0a-0376b7061722",
+      "id": "conn_f09bf96f-4177-43cb-af48-2a8a598442b6",
       "from": {
         "blockId": "adc",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_6de78b0b-aa0b-4583-9e2d-2283f1c20bcc",
-        "portId": "in"
+        "blockId": "block_94bd4795-3bb5-409b-96f7-a02e83a97137",
+        "portId": "input"
       }
     },
     {
-      "id": "conn_fd97ef0b-ad19-4340-86c5-e34796dd3888",
+      "id": "conn_3afb8f63-21ee-4a36-92a9-419210ebde64",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_510c2ef1-808c-41f6-8a17-9a72e6566096",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "conn_7bec420d-0d84-42a7-8360-ddb32f54b9f9",
+      "from": {
+        "blockId": "block_94bd4795-3bb5-409b-96f7-a02e83a97137",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "block_4df2969e-1de3-4ac9-9545-10cf2c34d9be",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_b0d9867e-56c8-45bd-8291-a9ea9fd056a6",
+      "from": {
+        "blockId": "block_510c2ef1-808c-41f6-8a17-9a72e6566096",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_4df2969e-1de3-4ac9-9545-10cf2c34d9be",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_cee6a67d-0d16-4986-8893-868db1aec60f",
+      "from": {
+        "blockId": "block_94bd4795-3bb5-409b-96f7-a02e83a97137",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "block_e4928e5a-6ade-478f-9966-69c1a7f996d9",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_a80ce630-4ea2-49ed-ba89-40959a16dcb3",
+      "from": {
+        "blockId": "block_4df2969e-1de3-4ac9-9545-10cf2c34d9be",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_e4928e5a-6ade-478f-9966-69c1a7f996d9",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_9fba1ea0-2790-486e-9bfe-f60c394e2def",
       "from": {
         "blockId": "pB",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_6de78b0b-aa0b-4583-9e2d-2283f1c20bcc",
-        "portId": "toneCV"
+        "blockId": "block_e4928e5a-6ade-478f-9966-69c1a7f996d9",
+        "portId": "input0"
       }
     },
     {
-      "id": "conn_1f514e53-d9b1-4f05-9d48-12dff385bb75",
+      "id": "conn_6550fabd-889e-4158-ab52-71eb3ad7e9e8",
       "from": {
-        "blockId": "block_6de78b0b-aa0b-4583-9e2d-2283f1c20bcc",
-        "portId": "out"
+        "blockId": "block_e4928e5a-6ade-478f-9966-69c1a7f996d9",
+        "portId": "output"
       },
       "to": {
-        "blockId": "block_cb9099c5-eb50-4f9a-98ea-471e3c155e3b",
+        "blockId": "block_9376917a-fae3-4bf3-b6aa-640c37b9ed30",
         "portId": "in"
       }
     },
     {
-      "id": "conn_2e57d5d4-feb6-4a0b-92ef-1a49f8af90d6",
+      "id": "conn_ecda65ef-48b9-47a8-a0a5-479d0da01417",
       "from": {
-        "blockId": "adc",
+        "blockId": "block_9376917a-fae3-4bf3-b6aa-640c37b9ed30",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-        "portId": "direct"
+        "blockId": "block_4f2a3ed0-92b5-45bb-bf51-ca30849c5421",
+        "portId": "input"
       }
     },
     {
-      "id": "conn_2df57675-624f-4db2-8c63-b0ef17578a24",
+      "id": "conn_867b673d-3f1a-4b79-933d-e3f52e8c841d",
       "from": {
-        "blockId": "block_6de78b0b-aa0b-4583-9e2d-2283f1c20bcc",
+        "blockId": "block_e2cd8962-daca-4575-8579-aab451c4c625",
         "portId": "out"
       },
       "to": {
-        "blockId": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-        "portId": "dry"
+        "blockId": "block_d6ea95bf-5dd1-49df-9323-2aaa4b93ee10",
+        "portId": "in"
       }
     },
     {
-      "id": "conn_49268f00-3ce6-472b-8e5e-316fe1d350b0",
+      "id": "conn_1a7654d6-954b-4984-bfa4-a4da69577cfe",
       "from": {
-        "blockId": "block_cb9099c5-eb50-4f9a-98ea-471e3c155e3b",
-        "portId": "wet"
+        "blockId": "block_d6ea95bf-5dd1-49df-9323-2aaa4b93ee10",
+        "portId": "out"
       },
       "to": {
-        "blockId": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-        "portId": "wet"
+        "blockId": "block_36ae4d4a-dffe-47a0-b0e0-3fc01ab5f92f",
+        "portId": "in"
       }
     },
     {
-      "id": "conn_c42be289-71ed-4d35-bc04-8801067ab827",
+      "id": "conn_ab9b915b-4bb5-4025-9b40-12446ee7cfa0",
       "from": {
-        "blockId": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-        "portId": "outA"
+        "blockId": "pA",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_36ae4d4a-dffe-47a0-b0e0-3fc01ab5f92f",
+        "portId": "depth"
+      }
+    },
+    {
+      "id": "conn_3d7f8fb4-f9b2-4686-a66a-4443b9d0b602",
+      "from": {
+        "blockId": "block_9376917a-fae3-4bf3-b6aa-640c37b9ed30",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_e5ad4e95-0aeb-48b2-a369-a21893da3d7b",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_b2ea5155-58fe-4af0-9388-143b4283fe9d",
+      "from": {
+        "blockId": "block_9376917a-fae3-4bf3-b6aa-640c37b9ed30",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_e3c5b1c2-713c-4ee3-859b-ba3a05591a03",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "conn_d28191c6-4316-4943-b099-5d681c26fcec",
+      "from": {
+        "blockId": "block_36ae4d4a-dffe-47a0-b0e0-3fc01ab5f92f",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_e5ad4e95-0aeb-48b2-a369-a21893da3d7b",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "conn_c51ec771-1b67-4b0d-8d45-f77466367eac",
+      "from": {
+        "blockId": "block_4f2a3ed0-92b5-45bb-bf51-ca30849c5421",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_168df3fd-57f7-4ffa-958d-1684959dad03",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_0947dad0-8d0e-4b02-b240-a07d2860c9f5",
+      "from": {
+        "blockId": "block_168df3fd-57f7-4ffa-958d-1684959dad03",
+        "portId": "lp"
+      },
+      "to": {
+        "blockId": "block_e2cd8962-daca-4575-8579-aab451c4c625",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_04c82c4e-b44d-47f2-b289-51523685e4f0",
+      "from": {
+        "blockId": "pRate",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_cbffb226-c1df-4a60-a0b3-c5682ba7ba4d",
+        "portId": "rate"
+      }
+    },
+    {
+      "id": "conn_f5425d8a-7b66-499d-a4c0-6c5e87ed7e63",
+      "from": {
+        "blockId": "block_e5ad4e95-0aeb-48b2-a369-a21893da3d7b",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_245ba944-bb33-49a4-ab62-b62ea11f3ce7",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_117a0a84-ade9-430e-9baf-a2db22154c17",
+      "from": {
+        "blockId": "block_245ba944-bb33-49a4-ab62-b62ea11f3ce7",
+        "portId": "out"
       },
       "to": {
         "blockId": "dac0",
@@ -230,21 +495,81 @@
       }
     },
     {
-      "id": "conn_2e7b63f9-7f28-4d82-bdb3-467168521ffa",
+      "id": "conn_d5055fc7-e837-4f41-a511-918af00e8890",
       "from": {
-        "blockId": "block_60449bcc-dd5b-4c6e-a1c9-3dc68241cbc3",
-        "portId": "outB"
+        "blockId": "block_e3c5b1c2-713c-4ee3-859b-ba3a05591a03",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "block_c86ec92e-1ab0-4290-bd80-d5265d732797",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_794e3f7a-4685-49f7-a33c-f16098992521",
+      "from": {
+        "blockId": "block_c86ec92e-1ab0-4290-bd80-d5265d732797",
+        "portId": "out"
       },
       "to": {
         "blockId": "dac1",
         "portId": "in"
       }
+    },
+    {
+      "id": "conn_dcf12a10-5714-4c5c-8e04-071d6f473b5b",
+      "from": {
+        "blockId": "block_cbffb226-c1df-4a60-a0b3-c5682ba7ba4d",
+        "portId": "tri"
+      },
+      "to": {
+        "blockId": "block_36ae4d4a-dffe-47a0-b0e0-3fc01ab5f92f",
+        "portId": "lfo"
+      }
+    },
+    {
+      "id": "conn_76fdaf3d-7a80-4e28-b5a5-cc059da0a246",
+      "from": {
+        "blockId": "block_cbffb226-c1df-4a60-a0b3-c5682ba7ba4d",
+        "portId": "quad"
+      },
+      "to": {
+        "blockId": "block_6a5a01c4-ccb6-433f-9669-c3b506288098",
+        "portId": "lfo"
+      }
+    },
+    {
+      "id": "conn_d15bee82-c713-43ce-979f-cedef99ce6e4",
+      "from": {
+        "blockId": "block_d6ea95bf-5dd1-49df-9323-2aaa4b93ee10",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_6a5a01c4-ccb6-433f-9669-c3b506288098",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "conn_99400e50-1e96-4be7-995e-62f408cdf9c1",
+      "from": {
+        "blockId": "pA",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_6a5a01c4-ccb6-433f-9669-c3b506288098",
+        "portId": "depth"
+      }
+    },
+    {
+      "id": "conn_bcd30c29-0b14-477e-a89c-f6ee32e4502a",
+      "from": {
+        "blockId": "block_6a5a01c4-ccb6-433f-9669-c3b506288098",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "block_e3c5b1c2-713c-4ee3-859b-ba3a05591a03",
+        "portId": "input2"
+      }
     }
-  ],
-  "customBlocks": {
-    "sch1.bbd": "---\n{\n  \"type\": \"sch1.bbd\",\n  \"name\": \"SCH-1 BBD Chorus Delay\",\n  \"category\": \"Effects\",\n  \"subcategory\": \"Modulation\",\n  \"description\": \"MN3207/MN3102 delay for the Arion SCH-1. Depth scales the LFO about its reference (VR2), R46/C30 smooths it (~17.5 Hz), and the clock map gives delay = tau0 / (1 + m*u). Interpolated ADDR_PTR read (no CHO, so it does not depend on the simulator's CHO RDAL convention), then the C7/R11 43 Hz high-pass and one biquad fitted to the BBD input + output filters plus the interpolation loss (in-band -2.9 dB, within 1 dB to 10 kHz).\",\n  \"color\": \"#24f2f2\",\n  \"width\": 220,\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"In\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"lfo\", \"name\": \"LFO (+/-0.5)\", \"type\": \"control\", \"required\": true },\n    { \"id\": \"depthCV\", \"name\": \"Depth\", \"type\": \"control\", \"required\": false }\n  ],\n  \"outputs\": [\n    { \"id\": \"wet\", \"name\": \"Wet\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"depth\", \"name\": \"Depth knob (if unpatched)\", \"type\": \"number\", \"default\": 0.5, \"min\": 0.0, \"max\": 1.0, \"step\": 0.01 },\n    { \"id\": \"tau0\", \"name\": \"Centre delay tau0 (ms)\", \"type\": \"number\", \"default\": 7.0, \"min\": 1.0, \"max\": 20.0, \"step\": 0.01,\n      \"description\": \"Delay with Depth at min (LFO at its reference). PLACEHOLDER until measured (pink noise, Depth min).\" },\n    { \"id\": \"m\", \"name\": \"Clock sweep m\", \"type\": \"number\", \"default\": 0.3, \"min\": -0.7, \"max\": 0.7, \"step\": 0.001,\n      \"description\": \"Clock-frequency swing at full Depth: f_clk = f0*(1 + m*u). Sign sets which LFO slope shortens the delay. PLACEHOLDER until measured.\" },\n    { \"id\": \"off\", \"name\": \"LFO offset\", \"type\": \"number\", \"default\": 0.224, \"min\": 0.0, \"max\": 0.6, \"step\": 0.001,\n      \"description\": \"Triangle centre above the LFO reference, as a fraction of half-swing. Same comparator swings set both, so keep off = 1 - 2 x (LFO Rising fraction). 0.224 for 0.388.\" },\n    { \"id\": \"lfoLp\", \"name\": \"LFO smoothing (Hz)\", \"type\": \"number\", \"default\": 17.5, \"min\": 2.0, \"max\": 100.0, \"step\": 0.1, \"conversion\": \"LOGFREQ\",\n      \"description\": \"R46 390k + pot source vs C30 22n.\" },\n    { \"id\": \"maxDelay\", \"name\": \"Buffer (samples)\", \"type\": \"number\", \"default\": 1024, \"min\": 256, \"max\": 4096, \"step\": 1 }\n  ],\n  \"memories\": [\n    { \"id\": \"bbd\", \"size\": \"maxDelay\" }\n  ],\n  \"registers\": [\"lp\", \"d\", \"ptr\", \"s0\", \"s1\", \"hp\", \"x\", \"z1\", \"z2\", \"y\"]\n}\n---\n@section main\n@if ${param.m} >= 0\n@assert ${param.tau0}*32.768/(1.0-${param.m}) < ${param.maxDelay} - 2, \"Longest delay exceeds the buffer: raise Buffer or lower tau0/m.\"\n@else\n@assert ${param.tau0}*32.768/(1.0+${param.m}) < ${param.maxDelay} - 2, \"Longest delay exceeds the buffer: raise Buffer or lower tau0/m.\"\n@endif\n\n; ---- write the delay line ----\nrdax ${input.in}, 1.0\nwra ${mem.bbd}, 0.0\n\n; ---- modulation: u = depth * (2*tri + off)/(1 + off), |u| <= 1 ----\nrdax ${input.lfo}, 2.0/(1.0+${param.off})\nsof 1.0, ${param.off}/(1.0+${param.off})\n@if pinConnected(depthCV)\nmulx ${input.depthCV}\n@else\nsof ${param.depth}, 0.0\n@endif\n; R46/C30 smoothing (before the clock map, as in the circuit)\nrdfx ${reg.lp}, ${param.lfoLp}\nwrax ${reg.lp}, 0.5*${param.m}\n; clock map: delay = tau0/(1 + m*u), via 0.25/(1+m*u) = EXP(-LOG(0.5*(1+m*u)) - 3)\nsof 1.0, 0.5\nlog -1.0, -3.0\nexp 1.0, 0.0\nsof 4.0*${param.tau0}*32.768/32768.0, 0.0\nwrax ${reg.d}, 0.0\n\n; ---- interpolated read at base + d ----\nor ${mem.bbd}*256\nrdax ${reg.d}, 1.0\nwrax ${reg.ptr}, 1.0\nwrax ADDR_PTR, 0.0\nrmpa 1.0\nwrax ${reg.s0}, 0.0\nor 256\nrdax ${reg.ptr}, 1.0\nwrax ADDR_PTR, 0.0\nrmpa 1.0\nrdax ${reg.s0}, -1.0\nwrax ${reg.s1}, 0.0\nrdax ${reg.ptr}, 1.0\nand 0x0000FF\nlog 1.0, 15.0\nexp 1.0, 0.0\nmulx ${reg.s1}\nrdax ${reg.s0}, 1.0\n\n; ---- C7/R11 high-pass (43 Hz) ----\nrdfx ${reg.hp}, 0.0082493\nwrhx ${reg.hp}, -1.0\nwrax ${reg.x}, 1.0\n; ---- biquad 5.37 kHz, Q 0.825, gain 0.742 folded in (DF2T) ----\n; Fitted to the BBD input x output filters together with the average\n; high-frequency loss of the linear interpolation (<= 1 dB error to 10 kHz).\n; y = b0 x + z1 ; z1 = b1 x - a1 y + z2 ; z2 = b2 x - a2 y\nsof 0.1183189, 0.0\nrdax ${reg.z1}, 1.0\nwrax ${reg.y}, 0.6782292\nrdax ${reg.x}, 0.2366379\nrdax ${reg.z2}, 1.0\nwrax ${reg.z1}, 0.0\nrdax ${reg.y}, -0.3164495\nrdax ${reg.x}, 0.1183189\nwrax ${reg.z2}, 0.0\nrdax ${reg.y}, 1.0\nwrax ${output.wet}, 0.0\n",
-    "sch1.lfo": "---\n{\n  \"type\": \"sch1.lfo\",\n  \"name\": \"SCH-1 LFO\",\n  \"category\": \"Control\",\n  \"description\": \"Arion SCH-1 LFO: Rate pot law (VR1 100kB + R44 5.6k divider, loaded by R43 470k) driving a relaxation-oscillator triangle (IC3 Schmitt + integrator) with unequal comparator swings, so the triangle is skewed. Output is bipolar, +/-0.5 = full swing.\",\n  \"color\": \"#f2c224\",\n  \"width\": 190,\n  \"inputs\": [\n    { \"id\": \"rateCV\", \"name\": \"Rate\", \"type\": \"control\", \"required\": false }\n  ],\n  \"outputs\": [\n    { \"id\": \"tri\", \"name\": \"Triangle (+/-0.5)\", \"type\": \"control\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"rate\", \"name\": \"Rate knob (if unpatched)\", \"type\": \"number\", \"default\": 0.5, \"min\": 0.0, \"max\": 1.0, \"step\": 0.01,\n      \"description\": \"Knob position 0..1 used when no pot is connected.\" },\n    { \"id\": \"fmax\", \"name\": \"Max rate (Hz)\", \"type\": \"number\", \"default\": 10.75, \"min\": 1.0, \"max\": 20.0, \"step\": 0.01,\n      \"description\": \"Rate at full CW. Schematic estimate 10.75 Hz (Arion spec: 90 ms period).\" },\n    { \"id\": \"rise\", \"name\": \"Rising fraction\", \"type\": \"number\", \"default\": 0.388, \"min\": 0.2, \"max\": 0.8, \"step\": 0.001,\n      \"description\": \"Fraction of the period spent rising. 0.5 = symmetric. Estimate 0.388 from LM358-class rails; measure IC3 pin 7 high/low.\" }\n  ],\n  \"registers\": [\"cv\", \"tri\", \"dir\"]\n}\n---\n@section main\n; ---- Rate pot law: cv = f/fmax as a cubic in knob position x (fit error < 0.4 %) ----\n@if pinConnected(rateCV)\nrdax ${input.rateCV}, 0.1830202\nsof 1.0, -0.1648216\nmulx ${input.rateCV}\nsof 1.0, 0.9290869\nmulx ${input.rateCV}\nsof 1.0, 0.0522459\n@else\nclr\nsof 0.0, 0.0522459 + ${param.rate}*(0.9290869 + ${param.rate}*(-0.1648216 + ${param.rate}*0.1830202))\n@endif\nwrax ${reg.cv}, 0.0\n\n; ---- Relaxation oscillator: integrator ramps at +up or -down until it hits +/-0.5 ----\nrdax ${reg.dir}, 1.0\nskp neg, ${local.FALL}\n; rising (dir >= 0)\nclr\nrdax ${reg.cv}, 128.0*${param.fmax}/(${param.rise}*32768.0)\nsof 0.0078125, 0.0\nrdax ${reg.tri}, 1.0\nwrax ${reg.tri}, 1.0\nsof 1.0, -0.5\nskp neg, ${local.DONE}\nclr\nsof 0.0, -0.5\nwrax ${reg.dir}, 0.0\nskp zro, ${local.DONE}\n${local.FALL}:\nclr\nrdax ${reg.cv}, -128.0*${param.fmax}/((1.0-${param.rise})*32768.0)\nsof 0.0078125, 0.0\nrdax ${reg.tri}, 1.0\nwrax ${reg.tri}, 1.0\nsof 1.0, 0.5\nskp gez, ${local.DONE}\nclr\nsof 0.0, 0.5\nwrax ${reg.dir}, 0.0\n${local.DONE}:\nclr\nrdax ${reg.tri}, 1.0\nwrax ${output.tri}, 0.0\n",
-    "sch1.stereo_out": "---\n{\n  \"type\": \"sch1.stereo_out\",\n  \"name\": \"SCH-1 Output Mixers\",\n  \"category\": \"Gain/Mixing\",\n  \"description\": \"IC2 mixers of the Arion SCH-1 with built-in makeup gain and soft clip. Q5 splits the wet: emitter (in phase) to Out A, collector (inverted, 10k source) to Out B. Out A = dry + 1.19*wet, Out B = dry - 0.95*wet. Makeup undoes the SCH-1 Tone block's -8.1 dB normalisation so the level matches the pedal (about bypass level at Tone noon). Each output then goes through a cubic soft clip whose ceiling lands exactly at DAC full scale with the DAC block's Gain at 2. Direct mode sends the clean input to Out B at unity (DAC gain 2).\",\n  \"color\": \"#FF6B6B\",\n  \"width\": 200,\n  \"inputs\": [\n    { \"id\": \"dry\", \"name\": \"Dry (after Tone)\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"wet\", \"name\": \"Wet\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"direct\", \"name\": \"Direct (clean in)\", \"type\": \"audio\", \"required\": false }\n  ],\n  \"outputs\": [\n    { \"id\": \"outA\", \"name\": \"Out A\", \"type\": \"audio\" },\n    { \"id\": \"outB\", \"name\": \"Out B\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"trim\", \"name\": \"Output trim (dB)\", \"type\": \"number\", \"default\": 0.0, \"min\": -12.0, \"max\": 1.0, \"step\": 0.1, \"conversion\": \"DBLEVEL\",\n      \"description\": \"0 dB = the pedal's own level (undoes the Tone block's -8.1 dB). Lower it if you want more clean headroom before the soft clip.\" },\n    { \"id\": \"wetA\", \"name\": \"Wet gain A\", \"type\": \"number\", \"default\": 1.19, \"min\": 0.0, \"max\": 1.4, \"step\": 0.01,\n      \"description\": \"47k/(39k + ~0.5k JFET). Trim from the measured notch depth on Out A.\" },\n    { \"id\": \"wetB\", \"name\": \"Wet gain B\", \"type\": \"number\", \"default\": 0.95, \"min\": 0.0, \"max\": 1.4, \"step\": 0.01,\n      \"description\": \"47k/(10k + 39k + ~0.5k): the collector output carries R27 10k as source resistance. Trim from Out B notch depth.\" },\n    { \"id\": \"mode\", \"name\": \"Out B mode\", \"type\": \"select\", \"default\": 0,\n      \"options\": [ { \"label\": \"Stereo (dry - wet)\", \"value\": 0 }, { \"label\": \"Direct (clean input)\", \"value\": 1 } ] },\n    { \"id\": \"directGain\", \"name\": \"Direct gain\", \"type\": \"number\", \"default\": 0.5, \"min\": 0.0, \"max\": 1.0, \"step\": 0.01,\n      \"description\": \"0.5 = unity with the DAC block's Gain at 2.\" }\n  ],\n  \"registers\": []\n}\n---\n@section main\n; Level plan (DAC block Gain = 2):\n;   v = a*(dry + g*wet), clamped to +/-1 by the register write\n;   out = 0.75*v - 0.25*v^3  (= half of the 1.5v - 0.5v^3 soft clip; DAC x2 restores it)\n;   small-signal gain to the jack = 2 * 0.75 * a = 2.5455 * trim  ->  a = 1.6970 * trim\n;   (2.5455 = +8.1 dB, undoing the SCH-1 Tone normalisation). Coefficients are applied\n;   negated and halved, then SOF -2 restores them, because a*1.19 exceeds the RDAX range.\nrdax ${input.dry}, -0.8485*${param.trim}\nrdax ${input.wet}, -0.8485*${param.trim}*${param.wetA}\nsof -2.0, 0.0\nwrax ${output.outA}, 0.0\nrdax ${output.outA}, 1.0\nmulx ${output.outA}\nsof -0.25, 0.75\nmulx ${output.outA}\nwrax ${output.outA}, 0.0\n@if ${param.mode} == 0\nrdax ${input.dry}, -0.8485*${param.trim}\nrdax ${input.wet}, 0.8485*${param.trim}*${param.wetB}\nsof -2.0, 0.0\nwrax ${output.outB}, 0.0\nrdax ${output.outB}, 1.0\nmulx ${output.outB}\nsof -0.25, 0.75\nmulx ${output.outB}\nwrax ${output.outB}, 0.0\n@else\n@if pinConnected(direct)\nrdax ${input.direct}, ${param.directGain}\n@endif\nwrax ${output.outB}, 0.0\n@endif\n",
-    "sch1.tone": "---\n{\n  \"type\": \"sch1.tone\",\n  \"name\": \"SCH-1 Tone\",\n  \"category\": \"Filter\",\n  \"description\": \"Arion SCH-1 Tone stage (R29/C37/R56/C36/VR3/C39/R60 + IC1b treble shelf), effect-on state (Q6 on). Sits before the dry/wet split, so it shapes both. Pre-/de-emphasis cancel and are left out. Response is affine in the (linear) pot: A(f) + t*D(f). Normalised so the brightest setting peaks at about -1 dB; the circuit is 8.1 dB hotter.\",\n  \"color\": \"#24f26f\",\n  \"width\": 180,\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"In\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"toneCV\", \"name\": \"Tone\", \"type\": \"control\", \"required\": false }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Out\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"tone\", \"name\": \"Tone (if unpatched)\", \"type\": \"number\", \"default\": 0.5, \"min\": 0.0, \"max\": 1.0, \"step\": 0.01,\n      \"description\": \"0 = dark (wiper at L / C36 end), 1 = bright (wiper at H / C37 end).\" }\n  ],\n  \"registers\": [\"l1\", \"l2\", \"l3\", \"y\"]\n}\n---\n@section main\n@if pinConnected(in)\n; two shared real poles of the passive network (270 Hz, 890 Hz)\nrdax ${input.in}, 1.0\nrdfx ${reg.l1}, 0.050455\nwrax ${reg.l1}, 0.0\nrdax ${input.in}, 1.0\nrdfx ${reg.l2}, 0.156888\nwrax ${reg.l2}, 0.0\n; D(f): pot-dependent part\nrdax ${input.in}, 0.99098\nrdax ${reg.l1}, 0.11843\nrdax ${reg.l2}, -1.24124\n@if pinConnected(toneCV)\nmulx ${input.toneCV}\n@else\nsof ${param.tone}, 0.0\n@endif\n; + A(f)\nrdax ${reg.l1}, 0.86413\nrdax ${reg.l2}, 0.13635\n; IC1b treble shelf (+8.1 dB above ~480 Hz), normalised to unity at HF: y - 0.60714*LP482(y)\nwrax ${reg.y}, 1.0\nrdfx ${reg.l3}, 0.0883303\nwrax ${reg.l3}, -0.60714\nrdax ${reg.y}, 1.0\nwrax ${output.out}, 0.0\n@endif\n"
-  }
+  ]
 }

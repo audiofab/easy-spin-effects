@@ -412,6 +412,20 @@
         "source": "spndiagram",
         "fv1Core": "0.13.12",
         "recorded": "2026-12-20"
+      },
+      {
+        "hash": "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-21"
+      }
+    ],
+    "stereo-vibrato": [
+      {
+        "hash": "a1e5f412b17262f406fc11119241bcef9a8e0746cf560cec2beae7c960223785",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-21"
       }
     ]
   }

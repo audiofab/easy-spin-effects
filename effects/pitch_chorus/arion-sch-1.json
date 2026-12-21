@@ -1,15 +1,15 @@
 {
   "id": "arion-sch-1",
   "name": "Arion SCH-1",
-  "version": "1.0.0",
-  "description": "A model of the Arion SCH-1 stereo chorus: its skewed-triangle LFO, BBD delay and tone stage, with the original's dual outputs (dry plus wet on the left, dry minus wet on the right) for a wide stereo image.",
+  "version": "1.1.0",
+  "description": "A model of the Arion SCH-1 stereo chorus: its tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
   "category": "Pitch / Chorus",
   "tags": ["chorus", "modulation", "stereo", "bbd", "vintage"],
   "author": "Audiofab",
   "hasSource": true,
   "controls": [
-    { "pot": 0, "name": "Rate",  "description": "Speed of the chorus LFO, following the original's pot law.", "unit": "", "range": [0, 1] },
-    { "pot": 1, "name": "Depth", "description": "How far the LFO sweeps the BBD delay.",                       "unit": "", "range": [0, 1] },
+    { "pot": 0, "name": "Rate",  "description": "Speed of the chorus LFO, from about 0.6 to 12 Hz.", "unit": "", "range": [0, 1] },
+    { "pot": 1, "name": "Depth", "description": "How far the LFO sweeps the delay.",                       "unit": "", "range": [0, 1] },
     { "pot": 2, "name": "Tone",  "description": "Dark to bright; shapes both the dry and chorused signal.",    "unit": "", "range": [0, 1] }
   ]
 }
