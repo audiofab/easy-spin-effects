@@ -8,7 +8,8 @@ A curated, open database of great-sounding effects for Audiofab's [Easy Spin](ht
 effects/
 ├── delay/                   <- one folder per category
 │   ├── digital-delay.spndiagram <- block diagram source
-│   └── digital-delay.json   <- metadata (name, description, pot labels, ...)
+│   ├── digital-delay.json   <- metadata (name, description, pot labels, ...)
+│   └── delays.spnbank       <- a bank of 8 library effects, offered as one
 ├── distortion/
 ├── modulation/
 ├── pitch_chorus/
@@ -19,6 +20,8 @@ effects/
 Each effect is defined by two files that share the same basename:
 - A **source file** — `.spndiagram` (Audiofab Block Diagram), `.spn` (FV-1 assembly), or `.hex` (pre-assembled). If a diagram uses custom blocks, they must be embedded in it (the VS Code extension and the web editor do this when saving).
 - A **metadata file** — `.json` — with a stable `id`, human-readable name, description, tags, author, and per-pot labels.
+
+A **bank** (`.spnbank`) groups eight library effects that the web app and the VS Code extension offer as a set, to load all at once. It needs a `name` and a `description`, and each slot must point at an effect in this library: a `path` to its source beside the bank, or a `library` effect id. Slot `name`s and pot `controls` in the bank are the names the pedal shows.
 
 `effects/index.json` and `effects/hash-history.json` are **generated automatically** by [`scripts/build-index.ts`](scripts/build-index.ts) and committed by a GitHub Action on every push to `main`. The build compiles every effect and fails if one doesn't compile. You should never need to edit either file yourself.
 

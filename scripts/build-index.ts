@@ -16,6 +16,11 @@
  * (local development, same convention as easy-spin-web's vite.config.ts),
  * otherwise from node_modules (CI installs the latest published release).
  *
+ * Every *.spnbank is indexed too (`banks`), so the web app can offer a whole
+ * bank of library effects to load in one go. Each slot must name an effect in
+ * this library: a `path` beside the bank is resolved to that effect's id, and
+ * the build fails if a slot points at anything else.
+ *
  * Usage:  npx tsx scripts/build-index.ts
  */
 
@@ -88,11 +93,45 @@ interface HashHistory {
   effects: Record<string, HashHistoryEntry[]>;
 }
 
+interface BankSlotControl {
+  pot: number;
+  name: string;
+  description?: string;
+  unit?: string;
+}
+
+/**
+ * One slot of a library bank, shaped like a v3 .spnbank slot that names a
+ * library effect, so a consumer can hand the slots straight to its bank loader.
+ */
+interface BankSlotIndexEntry {
+  slot: number;
+  /** The library effect's id. */
+  library: string;
+  /** The bank's name for the slot, when it has one. */
+  name?: string;
+  /** The bank's pot names, when it has any. */
+  controls?: BankSlotControl[];
+}
+
+interface BankIndexEntry {
+  /** The bank file's base name, e.g. "delays". */
+  id: string;
+  name: string;
+  description: string;
+  directoryPath: string;
+  file: string;
+  sourceUrl: string;
+  /** Assigned slots only, in slot order. */
+  slots: BankSlotIndexEntry[];
+}
+
 interface EffectIndex {
   version: string;
   generatedAt: string;
   categories: string[];
   effects: IndexEntry[];
+  banks: BankIndexEntry[];
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────
@@ -155,6 +194,94 @@ function validate(meta: Record<string, unknown>, filePath: string): void {
       );
     }
   }
+}
+
+/**
+ * Index every .spnbank under effects/. A slot must name a library effect:
+ * `library` by id, or `path` to an effect source beside the bank. Anything
+ * else (an embedded program, a file outside the library) is an error, since
+ * the web app could not load it from the index.
+ */
+function indexBanks(effects: IndexEntry[]): { banks: BankIndexEntry[]; errors: string[] } {
+  const byPath = new Map<string, IndexEntry>();
+  for (const e of effects) for (const f of e.formats) byPath.set(`${e.directoryPath}/${e.file}.${f}`, e);
+  const ids = new Set(effects.map((e) => e.id));
+  const banks: BankIndexEntry[] = [];
+  const errors: string[] = [];
+  const files = globSync("effects/**/*.spnbank", { cwd: REPO_ROOT, posix: true }).sort();
+  for (const relPath of files) {
+    const dirPath = dirname(relPath);
+    const file = basename(relPath, ".spnbank");
+    let bank: any;
+    try {
+      bank = JSON.parse(readFileSync(resolve(REPO_ROOT, relPath), "utf-8"));
+    } catch {
+      errors.push(`${relPath}: invalid JSON`);
+      continue;
+    }
+    if (!bank.name) errors.push(`${relPath}: the bank needs a "name"`);
+    if (!bank.description) errors.push(`${relPath}: the bank needs a "description"`);
+    const slots: BankSlotIndexEntry[] = [];
+    for (const slot of Array.isArray(bank.slots) ? bank.slots : []) {
+      let library: string | undefined;
+      if (slot.source) {
+        errors.push(`${relPath} slot ${slot.slot}: embedded programs can't be offered from the library; put the effect in the library and point at it`);
+        continue;
+      } else if (slot.path) {
+        const target = posixJoin(dirPath, slot.path);
+        library = byPath.get(target)?.id;
+        if (!library) errors.push(`${relPath} slot ${slot.slot}: "${slot.path}" is not an effect in the library`);
+      } else if (slot.library) {
+        library = slot.library;
+        if (!ids.has(library!)) errors.push(`${relPath} slot ${slot.slot}: no library effect "${library}"`);
+      } else {
+        continue; // empty slot
+      }
+      if (!library) continue;
+      const controls: BankSlotControl[] = (Array.isArray(slot.controls) ? slot.controls : [])
+        .filter((c: any) => typeof c?.pot === "number" && typeof c?.name === "string" && c.name.trim())
+        .map((c: any) => ({
+          pot: c.pot,
+          name: c.name,
+          ...(c.description ? { description: c.description } : {}),
+          ...(c.unit ? { unit: c.unit } : {}),
+        }));
+      slots.push({
+        slot: slot.slot,
+        library,
+        ...(slot.name ? { name: slot.name } : {}),
+        ...(controls.length ? { controls } : {}),
+      });
+    }
+    slots.sort((a, b) => a.slot - b.slot);
+    banks.push({
+      id: file,
+      name: bank.name ?? file,
+      description: bank.description ?? "",
+      directoryPath: dirPath,
+      file,
+      sourceUrl: `${GITHUB_BLOB_BASE}/${relPath}`,
+      slots,
+    });
+    console.log(`  ✓ bank ${bank.name ?? file}: ${slots.length} slot(s) — ${relPath}`);
+  }
+  const seen = new Set<string>();
+  for (const b of banks) {
+    if (seen.has(b.id)) errors.push(`two banks are both called ${b.id}.spnbank; bank file names must be unique`);
+    seen.add(b.id);
+  }
+  return { banks, errors };
+}
+
+/** Join and normalise POSIX paths ("effects/delay" + "./x.spn"), resolving "..". */
+function posixJoin(dir: string, rel: string): string {
+  const out: string[] = [];
+  for (const part of `${dir}/${rel}`.replace(/\\/g, "/").split("/")) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") out.pop();
+    else out.push(part);
+  }
+  return out.join("/");
 }
 
 // ── Main ─────────────────────────────────────────────────────────────
@@ -263,12 +390,22 @@ async function buildIndex(): Promise<void> {
   // Extract unique categories in sorted order
   const categories = [...new Set(entries.map((e) => e.category))].sort();
 
+  console.log("");
+  const { banks, errors: bankErrors } = indexBanks(entries);
+
   const index: EffectIndex = {
     version: "1.0.0",
     generatedAt: new Date().toISOString(),
     categories,
     effects: entries,
+    banks,
   };
+
+  if (bankErrors.length > 0) {
+    console.error(`\n✗ ${bankErrors.length} bank problem(s):`);
+    for (const e of bankErrors) console.error(`  ${e}`);
+    process.exit(1);
+  }
 
   if (compileFailures.length > 0) {
     console.error(`\n✗ ${compileFailures.length} effect(s) failed to compile:`);
@@ -279,7 +416,7 @@ async function buildIndex(): Promise<void> {
   writeFileSync(INDEX_PATH, JSON.stringify(index, null, 2) + "\n", "utf-8");
   writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + "\n", "utf-8");
   console.log(
-    `\n✓ Generated ${INDEX_PATH} with ${entries.length} effects in ${categories.length} categories` +
+    `\n✓ Generated ${INDEX_PATH} with ${entries.length} effects in ${categories.length} categories and ${banks.length} bank(s)` +
       `\n✓ ${newHashes} new program fingerprint(s) recorded in ${relative(REPO_ROOT, HISTORY_PATH)}`
   );
 }

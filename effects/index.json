@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-21T20:38:59.374Z",
+  "generatedAt": "2026-12-21T20:40:41.792Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -1698,6 +1698,496 @@
         "7d832d16c6265b7f9e940d0fa7037c8f89ba9819264276a48c9c10a44c3a8548",
         "8fe0f6d77d95338663fe481ed858f121d1ae18b7da8e680bea5d7d3c9c968384",
         "a1d9c17b6ca5da41c4ced28ea040b0d8041f4445f32dc3d274afea0364748064"
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "id": "delays",
+      "name": "Delays",
+      "description": "Eight delays: clean digital and warm vintage repeats, each also with chorus on the repeats, an MN3011 bucket-brigade multi-tap, a lush eight-tap, a Space Echo-style delay with chorus and reverb, and automatic double tracking.",
+      "directoryPath": "effects/delay",
+      "file": "delays",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/delay/delays.spnbank",
+      "slots": [
+        {
+          "slot": 1,
+          "library": "digital-delay",
+          "name": "Digital Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "library": "vintage-delay",
+          "name": "Vintage Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "library": "modulated-delay",
+          "name": "Modulated Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "library": "modulated-vintage-delay",
+          "name": "Mod Vint Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "library": "delay-chorus-reverb",
+          "name": "Dly-Chor-Rvb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "library": "mn3011-delay",
+          "name": "MN3011 Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "library": "eight-tap-delay",
+          "name": "Eight-Tap Delay",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        },
+        {
+          "slot": 8,
+          "library": "automatic-double-tracker",
+          "name": "ADT",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Width"
+            },
+            {
+              "pot": 2,
+              "name": "Level"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pitch-chorus",
+      "name": "Pitch and Chorus Effects",
+      "description": "A collection of pitch and chorus effects for audio processing",
+      "directoryPath": "effects/pitch_chorus",
+      "file": "pitch-chorus",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/pitch-chorus.spnbank",
+      "slots": [
+        {
+          "slot": 1,
+          "library": "chorus",
+          "name": "Chorus",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Depth"
+            },
+            {
+              "pot": 2,
+              "name": "Feedback"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "library": "multi-voice-chorus",
+          "name": "Multi-Vox Chorus",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Depth"
+            },
+            {
+              "pot": 2,
+              "name": "Feedback"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "library": "octave-chorus",
+          "name": "Octave Chorus",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Depth"
+            },
+            {
+              "pot": 2,
+              "name": "Octave Up/Dn"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "library": "octave-chorus-split",
+          "name": "Oct Chor Split",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Octave Up"
+            },
+            {
+              "pot": 2,
+              "name": "Octave Down"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "library": "third-fifth-chorus",
+          "name": "3rd-5th Chorus",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Third Level"
+            },
+            {
+              "pot": 2,
+              "name": "Fifth Level"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "library": "fourth-fifth-chorus",
+          "name": "4th-5th Chorus",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Fourth Level"
+            },
+            {
+              "pot": 2,
+              "name": "Fifth Level"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "library": "arion-sch-1",
+          "name": "Arion SCH-1",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate",
+              "description": "Modulation speed of the chorus effect"
+            },
+            {
+              "pot": 1,
+              "name": "Depth",
+              "description": "Modulation depth of the chorus effect"
+            },
+            {
+              "pot": 2,
+              "name": "Tone"
+            }
+          ]
+        },
+        {
+          "slot": 8,
+          "library": "octave-flanger",
+          "name": "Octave Flanger",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Speed"
+            },
+            {
+              "pot": 1,
+              "name": "Octave Up"
+            },
+            {
+              "pot": 2,
+              "name": "Octave Down"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverbs",
+      "name": "Reverbs",
+      "description": "A collection of reverb effects",
+      "directoryPath": "effects/reverb",
+      "file": "reverbs",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/reverb/reverbs.spnbank",
+      "slots": [
+        {
+          "slot": 1,
+          "library": "room-reverb",
+          "name": "Room Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Reverb Time"
+            },
+            {
+              "pot": 1,
+              "name": "Tone"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "library": "hall-reverb",
+          "name": "Hall Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Reverb Time"
+            },
+            {
+              "pot": 1,
+              "name": "Tone"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "library": "plate-reverb",
+          "name": "Plate Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Damping"
+            },
+            {
+              "pot": 1,
+              "name": "Decay Time"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "library": "spring-reverb",
+          "name": "Spring Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Reverb Time"
+            },
+            {
+              "pot": 1,
+              "name": "Tone"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "library": "shimmer-reverb",
+          "name": "Shimmer Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Reverb Time"
+            },
+            {
+              "pot": 1,
+              "name": "Shimmer"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "library": "mn3011-reverb",
+          "name": "MN3011 Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        },
+        {
+          "slot": 7,
+          "library": "cascaded-reverb",
+          "name": "Cascaded Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Damping"
+            }
+          ]
+        },
+        {
+          "slot": 8,
+          "library": "three-tap-reverb",
+          "name": "Three Tap Reverb",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Delay Time"
+            },
+            {
+              "pot": 1,
+              "name": "Feedback"
+            },
+            {
+              "pot": 2,
+              "name": "Mix"
+            }
+          ]
+        }
       ]
     }
   ]

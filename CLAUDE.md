@@ -50,6 +50,15 @@ A GitHub Action regenerates and commits `index.json` and `hash-history.json` on 
 If `hasSource` is true but no source file is found, the build warns and falls back to
 `format: "spn"`.
 
+**Banks.** build-index also indexes every `effects/**/*.spnbank` into `index.json`'s `banks[]`
+(`id` = file basename, which must be unique; `name`, `description`, `sourceUrl`, and `slots[]` shaped
+like v3 library slots: `{ slot, library: <effect id>, name?, controls? }`). A slot's `path` is
+resolved to the effect beside the bank. The build FAILS if a bank lacks `name`/`description`, a
+slot embeds its program (`source`), or a slot points at anything that isn't a library effect. The
+web app's Banks view and the VS Code "new bank from library" picker read this list, so a bank is
+published by committing it — no app release. A bank holds 8 slots; a category with fewer effects
+than that (Modulation, today) has no bank.
+
 fv1-core comes from a built sibling `../fv1-core` checkout if there is one (local development),
 else `node_modules` — CI runs `npm install --no-save @audiofab-io/fv1-core@latest` first, so it
 compiles with what the web app ships. It is deliberately not a dependency in package.json.
