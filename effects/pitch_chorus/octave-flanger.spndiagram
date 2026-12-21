@@ -179,7 +179,7 @@
     },
     {
       "id": "block_423ed0e0-6519-42d2-9f86-ea01133c8edd",
-      "type": "custom.invert",
+      "type": "math.invert",
       "position": {
         "x": 1366.2072268298032,
         "y": 195.40631869831418
@@ -462,8 +462,5 @@
         "portId": "feedbackIn"
       }
     }
-  ],
-  "customBlocks": {
-    "custom.invert": "---\n{\n  \"type\": \"custom.invert\",\n  \"name\": \"Invert\",\n  \"category\": \"Utility\",\n  \"description\": \"Flips the polarity of a signal (multiplies it by -1). Use it on the wet signal feeding one side for old-school dry+wet / dry-wet stereo.\",\n  \"color\": \"#607D8B\",\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"Input\", \"type\": \"audio\", \"required\": true }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Output\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [],\n  \"registers\": []\n}\n---\n; Invert: out = -in\nrdax ${input.in}, -1.0\nwrax ${output.out}, 0.0\n"
-  }
+  ]
 }
