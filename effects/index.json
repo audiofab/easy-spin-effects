@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-21T22:32:33.790Z",
+  "generatedAt": "2026-12-22T18:28:00.413Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -649,6 +649,66 @@
       "knownHashes": [
         "6c84692373d7dc629771f9b7a6a19a52a85dc00d8afb9b1a6402732dfd0f9421",
         "bcd6b2151d4243b76e1774aeb1f55d7c735ba2e98d09106a601cc9f64b36c020"
+      ]
+    },
+    {
+      "id": "opto-vibe",
+      "name": "Opto Vibe",
+      "version": "1.0.0",
+      "description": "A late-60s photocell vibe: four staggered phase stages swept by a lamp and light-dependent resistors, for the throbbing, lopsided chorus and vibrato heard on countless classic records. Modelled on measurements of an original unit. Stereo: the dry signal sits in the centre and the vibe spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "vibe",
+        "phaser",
+        "chorus",
+        "vibrato",
+        "modulation",
+        "vintage",
+        "stereo"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Speed",
+          "description": "Lamp LFO rate, 0.5 to 8 Hz on a squared taper.",
+          "unit": "Hz",
+          "range": [
+            0.5,
+            8
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Intensity",
+          "description": "How hard the LFO swings the lamp. High settings switch it fully off for part of each cycle: a deeper, more lopsided throb.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Mix",
+          "description": "CCW: dry only. Up to noon: the dry signal and the vibe blend in. CW: the vibe only (its chorus and vibrato voices together), with nothing in the centre, spread wide across the outputs.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "opto-vibe",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/opto-vibe.spndiagram",
+      "knownHashes": [
+        "0279f974091446144913161a973311ffd3a5a576d35533ec99bc6f82c8a51ab4"
       ]
     },
     {
