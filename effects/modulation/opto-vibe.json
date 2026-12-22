@@ -1,0 +1,50 @@
+{
+  "id": "opto-vibe",
+  "name": "Opto Vibe",
+  "version": "1.0.0",
+  "description": "A late-60s photocell vibe: four staggered phase stages swept by a lamp and light-dependent resistors, for the throbbing, lopsided chorus and vibrato heard on countless classic records. Modelled on measurements of an original unit. Stereo: the dry signal sits in the centre and the vibe spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "vibe",
+    "phaser",
+    "chorus",
+    "vibrato",
+    "modulation",
+    "vintage",
+    "stereo"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Speed",
+      "description": "Lamp LFO rate, 0.5 to 8 Hz on a squared taper.",
+      "unit": "Hz",
+      "range": [
+        0.5,
+        8
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Intensity",
+      "description": "How hard the LFO swings the lamp. High settings switch it fully off for part of each cycle: a deeper, more lopsided throb.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Mix",
+      "description": "CCW: dry only. Up to noon: the dry signal and the vibe blend in. CW: the vibe only (its chorus and vibrato voices together), with nothing in the centre, spread wide across the outputs.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

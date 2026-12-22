@@ -1,0 +1,216 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Opto Vibe",
+    "description": "A late-60s photocell vibe. Four transistor phase stages with deliberately mismatched capacitors (15n, 220n, 470p, 4.7n) are swept by one lamp shining on four light-dependent resistors. Stage values follow the measurements of an original unit in Darabundit, Wedelich & Bischoff, DAFx-19, including the non-ideal stages: the 1 uF block cap and the unequal collector/emitter gains turn each stage into a sweeping high shelf, which the paper names as the source of the throb. The lamp lights fast and fades slowly, so the notches shoot up, round over, and sink back slowly, and the vibrato pitch wobble is lopsided. Stereo: the Opto Vibe block's Chorus and Vibrato outputs are both fed to a Stereo Spread, so the dry signal sits in the centre and the vibe spreads across both outputs; use the left output alone for mono. POT0 Speed (0.5 to 8 Hz, squared taper), POT1 Intensity, POT2 Mix (dry to full vibe)."
+  },
+  "canvas": {
+    "zoom": 0.8,
+    "panX": 60,
+    "panY": 120
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pSpeed",
+      "type": "input.pot",
+      "position": {
+        "x": -40,
+        "y": 300
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pIntensity",
+      "type": "input.pot",
+      "position": {
+        "x": -40,
+        "y": 420
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pMix",
+      "type": "input.pot",
+      "position": {
+        "x": 420,
+        "y": 480
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "vibe",
+      "type": "effects.modulation.opto_vibe",
+      "position": {
+        "x": 400,
+        "y": 225
+      },
+      "parameters": {
+        "lfoSel": 0,
+        "speed": 8,
+        "speedMin": 0.5,
+        "intensity": 1,
+        "mix": 0
+      }
+    },
+    {
+      "id": "spread",
+      "type": "math.stereo_spread",
+      "position": {
+        "x": 820,
+        "y": 165
+      },
+      "parameters": {
+        "mix": 1,
+        "gainA": -3,
+        "gainB": -3,
+        "rightPhase": 0
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 1220,
+        "y": 180
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 1225,
+        "y": 355
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c_in",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "vibe",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c_dry",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "dry"
+      }
+    },
+    {
+      "id": "c_speed",
+      "from": {
+        "blockId": "pSpeed",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "vibe",
+        "portId": "speed_cv"
+      }
+    },
+    {
+      "id": "c_int",
+      "from": {
+        "blockId": "pIntensity",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "vibe",
+        "portId": "intensity_cv"
+      }
+    },
+    {
+      "id": "c_chorus",
+      "from": {
+        "blockId": "vibe",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "wetA"
+      }
+    },
+    {
+      "id": "c_vibrato",
+      "from": {
+        "blockId": "vibe",
+        "portId": "wet"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "wetB"
+      }
+    },
+    {
+      "id": "c_mix",
+      "from": {
+        "blockId": "pMix",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "spread",
+        "portId": "mixCV"
+      }
+    },
+    {
+      "id": "c_l",
+      "from": {
+        "blockId": "spread",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c_r",
+      "from": {
+        "blockId": "spread",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    }
+  ],
+  "customBlocks": {
+    "effects.modulation.opto_vibe": "---\n{\n  \"type\": \"effects.modulation.opto_vibe\",\n  \"category\": \"Effects\",\n  \"subcategory\": \"Modulation\",\n  \"name\": \"Opto Vibe\",\n  \"description\": \"Late-60s photocell vibe: four staggered transistor phase stages swept by a lamp and four light-dependent resistors. The lamp lights quickly and fades slowly, which gives the sweep its throb. Mix goes from Chorus (dry and wet in equal parts) to Vibrato (wet only).\",\n  \"color\": \"#00ffff\",\n  \"labelTemplate\": \"${inputConnected.mix_cv ? 'Chorus/Vibrato' : (param.mix < 0.05 ? 'Chorus' : (param.mix > 0.95 ? 'Vibrato' : 'Chorus/Vibrato'))}\",\n  \"inputs\": [\n    { \"id\": \"in\", \"name\": \"Audio Input\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"speed_cv\", \"name\": \"Speed\", \"type\": \"control\", \"required\": false, \"parameter\": \"speed\" },\n    { \"id\": \"intensity_cv\", \"name\": \"Intensity\", \"type\": \"control\", \"required\": false, \"parameter\": \"intensity\" },\n    { \"id\": \"mix_cv\", \"name\": \"Chorus/Vibrato\", \"type\": \"control\", \"required\": false, \"parameter\": \"mix\" }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Out\", \"type\": \"audio\" },\n    { \"id\": \"wet\", \"name\": \"Vibrato Out\", \"type\": \"audio\" },\n    { \"id\": \"lamp\", \"name\": \"Lamp\", \"type\": \"control\" }\n  ],\n  \"parameters\": [\n    {\n      \"id\": \"lfoSel\",\n      \"name\": \"LFO Selection\",\n      \"type\": \"select\",\n      \"default\": 0,\n      \"options\": [\n        { \"value\": 0, \"label\": \"SIN0\" },\n        { \"value\": 1, \"label\": \"SIN1\" }\n      ],\n      \"description\": \"Which SIN oscillator drives the lamp.\"\n    },\n    {\n      \"id\": \"speed\",\n      \"name\": \"Speed (Hz)\",\n      \"type\": \"number\",\n      \"default\": 4.0,\n      \"min\": 0.1,\n      \"max\": 12.0,\n      \"step\": 0.01,\n      \"conversion\": \"HZ_TO_LFO_RATE\",\n      \"description\": \"Lamp LFO rate. With Speed patched, this is the TOP of the sweep: the CV runs from Min Speed up to this, on a squared taper so the slow end gets more of the travel. The original's foot pedal covered about 0 to 7.6 Hz.\"\n    },\n    {\n      \"id\": \"speedMin\",\n      \"name\": \"Min Speed (Hz)\",\n      \"type\": \"number\",\n      \"default\": 0.5,\n      \"min\": 0.1,\n      \"max\": 5.0,\n      \"step\": 0.01,\n      \"conversion\": \"HZ_TO_LFO_RATE\",\n      \"description\": \"Rate with the Speed CV at zero. Only used when Speed is patched.\"\n    },\n    {\n      \"id\": \"intensity\",\n      \"name\": \"Intensity\",\n      \"type\": \"number\",\n      \"default\": 0.8,\n      \"min\": 0.0,\n      \"max\": 1.0,\n      \"step\": 0.01,\n      \"description\": \"How hard the LFO swings the lamp. Low settings hover around the lamp's idle glow; high settings switch it fully off for part of each cycle, which is where the deep, lopsided throb comes from. Patched, this is the CV's ceiling.\"\n    },\n    {\n      \"id\": \"mix\",\n      \"name\": \"Chorus / Vibrato\",\n      \"type\": \"number\",\n      \"default\": 0.0,\n      \"min\": 0.0,\n      \"max\": 1.0,\n      \"step\": 0.01,\n      \"description\": \"0 = Chorus (dry and phase-shifted signal mixed evenly: a phaser with staggered notches). 1 = Vibrato (phase-shifted signal only: pitch wobble). In between blends the two. Patched, this is the CV's ceiling.\"\n    }\n  ],\n  \"registers\": [\n    \"tmp\", \"env\", \"g\",\n    \"k1\", \"k2\", \"k3\", \"k4\",\n    \"lp1\", \"lp2\", \"lp3\", \"lp4\",\n    \"x1\", \"x2\", \"x3\", \"x4\",\n    \"xin\", \"sa\", \"sb\"\n  ]\n}\n---\n; ============================================================================\n; Opto Vibe -- a photocell phase-shift vibe.\n;\n; Phase stages (after Darabundit, Wedelich & Bischoff, \"Digital Grey Box Model\n; of the Uni-Vibe Effects Pedal\", DAFx-19, which measured an original unit):\n; each stage is a transistor phase splitter whose collector (gain -beta) and\n; emitter (gain alpha) legs are recombined through Cp and through a series\n; 1 uF block cap + 4.7k + LDR. Its transfer function (paper eq. 9) rearranges to\n;\n;     H(s)/beta = G * LP(s) - 1,   G = kappa_e * (alpha + beta) / beta,\n;     kappa_e   = Cdc / (Cp + Cdc),  LP = one-pole low-pass at\n;     w0        = 1 / (R' * Cs),     R' = LDR + 4.7k, Cs = Cp series Cdc.\n;\n; With alpha = beta = 1 and Cdc infinite, G = 2 and this is the ideal first-\n; order allpass 2*LP - 1. The real stage is not ideal: the block cap and the\n; unequal legs make it a sweeping high shelf (stage 2 is ~5 dB down at LF),\n; which the paper identifies as the source of the characteristic throb.\n;\n; LP is the bilinear one-pole  y = a*y1 + (1-a)/2 * (x + x1),  k = 1 - a, so\n; 2*LP - 1 is an EXACT allpass at any k. State lives in lp (a low-pass of the\n; input, so it never grows), and each stage keeps its previous input in x.\n;\n;   stage  Cp      alpha  beta  LDR lit  G        f at full light\n;   1      15n     1.01   1.11  12.7k    1.88168  619 Hz\n;   2      220n    0.98   1.09  6.86k    1.55663  76 Hz\n;   3      470p    0.97   1.10  7.69k    1.88093  27 kHz (capped at Fs/4)\n;   4      4.7n    0.95   1.09  6.22k    1.86281  3.1 kHz\n;\n; Every stage is divided by its beta; the product (1.4507) is a fixed gain the\n; real unit adds, left out so Vibrato is level-matched to the dry signal.\n;\n; Lamp + LDRs: all four LDRs see the same lamp, so one normalised conductance\n; g = R'min / R' drives every stage, and each stage's k is a constant multiple\n; of g (k = 1/(Fs * R'min * Cs) * g, the per-stage scales below). g spans\n; about 250:1 (dark LDRs ~3 MOhm), so the sweep covers ~8 octaves.\n;   lamp drive  v = bias + swing * intensity * sin   (lamp can't go below off)\n;   light       L = max(v, 0)^2\n;   LDR         g follows L with a FAST attack and SLOW release (CdS cells\n;               turn on faster than they turn off). Exponential decay in\n;               conductance is a straight-line fall in log frequency, ending in\n;               a sharp cusp when the lamp relights -- the arch-shaped sweep in\n;               the paper's spectrograms, and the \"lopsided\" pulse.\n; ============================================================================\n\n@if ${param.lfoSel} == 0\n@equals lfoNum SIN0\n@equals lfoRateReg SIN0_RATE\n@else\n@equals lfoNum SIN1\n@equals lfoRateReg SIN1_RATE\n@endif\n\n@section header\n; --- lamp drive: v = BIAS + SWING * intensity * sin. BIAS^2 = 0.04 is the\n; idle glow (R' ~ 330k, the paper's mean LDR value); full intensity peaks at 1.\n@equals lampBias 0.2\n@equals lampSwing 0.8\n; --- LDR lag, branchless:  env += c1*d + c2*|d|,  d = L - env\n;   attack  8 ms  -> ka = 1 - exp(-1/(0.008*32768)) = 0.003807\n;   release 60 ms -> kr = 1 - exp(-1/(0.060*32768)) = 0.000508\n;   c1 = (ka + kr)/2, c2 = (ka - kr)/2\n@equals ldrC1 0.002158\n@equals ldrC2 0.001650\n; --- dark floor: g never goes below 4/1024 (~3.3 MOhm against 13k lit)\n@equals gFloor 0.00390625\n; --- per-stage k scales, x_n = 1/(Fs * R'min_n * Cs_n)\n@equals kScale1 0.11868\n@equals kScale2 0.014639\n; stages 3/4 use h = x/2 and k = 1 - (1-h)^2 = x - x^2/4, a cheap fit to the\n; bilinear-prewarped k = 2t/(1+t), t = tan(x/2). h saturates at 1 (k = 1,\n; f = Fs/4) for stage 3, whose real top frequency is above Nyquist.\n; stage 3: h = 2.6215 * g, built as 1.31075 * 2\n@equals hScale3 1.31075\n@equals hScale4 0.29870\n; --- per-stage leg gain G_n = kappa_e (alpha + beta) / beta\n@equals gain1 1.88168\n@equals gain2 1.55663\n@equals gain3 1.88093\n@equals gain4 1.86281\n\n@section init\nskp run, vibe_lfo_done\nwlds ${lfoNum}, ${param.speed}, 32767\nvibe_lfo_done:\n\n@section main\n@if pinConnected(in)\n\n; ---------------- Speed ----------------------------------------------------\n; Rate register = code / 512. Squared taper from speedMin up to speed.\n@if pinConnected(speed_cv)\nrdax ${input.speed_cv}, 1.0\nmulx ${input.speed_cv}\nsof (${param.speed} - ${param.speedMin}) / 512.0, ${param.speedMin} / 512.0\nwrax ${lfoRateReg}, 0.0\n@endif\n\n; ---------------- Lamp -----------------------------------------------------\ncho rdal, ${lfoNum}                 ; ACC = sin, -1..1\n@mulcv intensity_cv                 ; * intensity\nsof ${lampSwing}, ${lampBias}       ; v = bias + swing * intensity * sin\nskp gez, vibe_lamp_on\nclr                                 ; a dark lamp gives no light, not negative light\nvibe_lamp_on:\nwrax ${reg.tmp}, 1.0\nmulx ${reg.tmp}                     ; L = v^2\n\n; ---------------- LDR lag (fast on, slow off) ------------------------------\nrdax ${reg.env}, -1.0               ; d = L - env\nwrax ${reg.tmp}, 1.0\nabsa                                ; |d|\nsof ${ldrC2}, 0.0                   ; c2 * |d|\nrdax ${reg.tmp}, ${ldrC1}           ; + c1 * d\nrdax ${reg.env}, 1.0\nwrax ${reg.env}, 1.0                ; env = lamp-lit LDR conductance, 0..1\n\n@if pinConnected(lamp)\nwrax ${output.lamp}, 1.0\n@endif\n\nsof 1.0 - ${gFloor}, ${gFloor}      ; g = floor + (1 - floor) * env\nwrax ${reg.g}, ${kScale1}\nwrax ${reg.k1}, 0.0\nrdax ${reg.g}, ${kScale2}\nwrax ${reg.k2}, 0.0\n\n; stage 3: h = min(2.6215 g, 1); k3 = 1 - (1-h)^2   (ACC saturation is the min)\nrdax ${reg.g}, ${hScale3}\nsof -2.0, 0.0\nsof -1.0, 0.0\nsof -1.0, 0.999                     ; 1 - h\nwrax ${reg.tmp}, 1.0\nmulx ${reg.tmp}                     ; (1-h)^2\nsof -1.0, 0.999\nwrax ${reg.k3}, 0.0\n\n; stage 4: h = 0.2987 g (never saturates); k4 = 1 - (1-h)^2\nrdax ${reg.g}, -${hScale4}\nsof 1.0, 0.999                      ; 1 - h\nwrax ${reg.tmp}, 1.0\nmulx ${reg.tmp}\nsof -1.0, 0.999\nwrax ${reg.k4}, 0.0\n\n; ---------------- Phase stages ---------------------------------------------\n; Input at half scale: a stage's intermediate (x + x1)/2 - lp can reach twice\n; the signal peak. The output mix restores the 2x.\nrdax ${input.in}, 0.5\nwrax ${reg.xin}, 0.0\n\n; stage 1: xin -> sa\nrdax ${reg.xin}, 0.5\nrdax ${reg.x1}, 0.5\nrdax ${reg.lp1}, -1.0\nmulx ${reg.k1}\nrdax ${reg.lp1}, 1.0\nwrax ${reg.lp1}, ${gain1}\nrdax ${reg.xin}, -1.0\nwrax ${reg.sa}, 0.0\nrdax ${reg.xin}, 1.0\nwrax ${reg.x1}, 0.0\n\n; stage 2: sa -> sb\nrdax ${reg.sa}, 0.5\nrdax ${reg.x2}, 0.5\nrdax ${reg.lp2}, -1.0\nmulx ${reg.k2}\nrdax ${reg.lp2}, 1.0\nwrax ${reg.lp2}, ${gain2}\nrdax ${reg.sa}, -1.0\nwrax ${reg.sb}, 0.0\nrdax ${reg.sa}, 1.0\nwrax ${reg.x2}, 0.0\n\n; stage 3: sb -> sa\nrdax ${reg.sb}, 0.5\nrdax ${reg.x3}, 0.5\nrdax ${reg.lp3}, -1.0\nmulx ${reg.k3}\nrdax ${reg.lp3}, 1.0\nwrax ${reg.lp3}, ${gain3}\nrdax ${reg.sb}, -1.0\nwrax ${reg.sa}, 0.0\nrdax ${reg.sb}, 1.0\nwrax ${reg.x3}, 0.0\n\n; stage 4: sa -> sb (the wet signal, half scale)\nrdax ${reg.sa}, 0.5\nrdax ${reg.x4}, 0.5\nrdax ${reg.lp4}, -1.0\nmulx ${reg.k4}\nrdax ${reg.lp4}, 1.0\nwrax ${reg.lp4}, ${gain4}\nrdax ${reg.sa}, -1.0\nwrax ${reg.sb}, 0.0\nrdax ${reg.sa}, 1.0\nwrax ${reg.x4}, 0.0\n\n; ---------------- Outputs --------------------------------------------------\n@if pinConnected(wet)\nrdax ${reg.sb}, 2.0 - 0.0001\nwrax ${output.wet}, 0.0\n@endif\n\n@if pinConnected(out)\n; out = (1 - m)/2 * dry + (1 + m)/2 * wet,  m = 0 Chorus .. 1 Vibrato.\n; With xin = dry/2 and sb = wet/2:  out = xin + sb + m * (sb - xin)\nrdax ${reg.sb}, 1.0\nrdax ${reg.xin}, -1.0\n@mulcv mix_cv\nrdax ${reg.sb}, 1.0\nrdax ${reg.xin}, 1.0\nwrax ${output.out}, 0.0\n@endif\n\n@endif\n"
+  }
+}
