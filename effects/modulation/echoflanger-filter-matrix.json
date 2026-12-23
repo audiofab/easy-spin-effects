@@ -1,0 +1,49 @@
+{
+  "id": "echoflanger-filter-matrix",
+  "name": "Echoflanger - Filter Matrix",
+  "version": "1.0.0",
+  "description": "The Echoflanger in Filter Matrix mode: a flanger frozen in place, tuned by hand for hollow, metallic, bell-like tones. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo",
+    "filter",
+    "comb"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Tune",
+      "description": "Pitch of the comb. CCW is highest (about 0.9 ms), CW lowest (10 ms).",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Blend",
+      "description": "Dry signal only to effect only.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Resonance. Rings, then squeals near the top.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

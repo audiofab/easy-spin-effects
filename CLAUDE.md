@@ -27,7 +27,10 @@ effects/hash-history.json                         ← GENERATED, append-only —
   build-index compiles against the latest *published* fv1-core, and so does the live web app.
   fv1-core 0.14.0 added `math.invert` (chorus, octave-flanger; it used to be an embedded
   `custom.invert`), `effects.modulation.servo_delay` and `control.triangle_lfo` (Arion SCH-1,
-  Stereo Vibrato), so none of those effects can reach main before that release is out.
+  Stereo Vibrato), so none of those effects can reach main before that release is out. The
+  `echoflanger-*` effects likewise need the first release after 0.17.0
+  (`effects.modulation.echoflanger`; the unpacked one also needs `control.sum`,
+  `control.octave_curve`, `math.soft_limiter` and Servo Delay's long range).
 - Build effects with the **Audiofab FV-1 VS Code extension** or **SpinCAD Designer**. New ATL
   blocks (e.g. the eight-tap delay) come from `fv1-core`; effects built on them live here.
 
@@ -56,8 +59,8 @@ like v3 library slots: `{ slot, library: <effect id>, name?, controls? }`). A sl
 resolved to the effect beside the bank. The build FAILS if a bank lacks `name`/`description`, a
 slot embeds its program (`source`), or a slot points at anything that isn't a library effect. The
 web app's Banks view and the VS Code "new bank from library" picker read this list, so a bank is
-published by committing it — no app release. A bank holds 8 slots; a category with fewer effects
-than that (Modulation, today) has no bank.
+published by committing it — no app release. A bank has 8 slots; leave the spare ones with an empty
+`path` (Echoflanger has 6 effects, Analog Kid 5).
 
 fv1-core comes from a built sibling `../fv1-core` checkout if there is one (local development),
 else `node_modules` — CI runs `npm install --no-save @audiofab-io/fv1-core@latest` first, so it

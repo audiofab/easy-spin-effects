@@ -1,0 +1,50 @@
+{
+  "id": "echoflanger-slap-filter",
+  "name": "Echoflanger - Slap Back + Filter Matrix",
+  "version": "1.0.0",
+  "description": "A hand-tuned Echoflanger comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo",
+    "delay",
+    "filter",
+    "comb"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Tune",
+      "description": "Pitch of the comb. CCW is highest, CW lowest.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Slap Time",
+      "description": "Echo time, 30 to 120 ms.",
+      "unit": "ms",
+      "range": [
+        30,
+        120
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Resonance of the comb.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

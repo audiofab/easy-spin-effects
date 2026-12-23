@@ -1,0 +1,708 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Echoflanger - Unpacked",
+    "author": "Audiofab",
+    "description": "Echoflanger - Chorus + Flange rebuilt from basic blocks instead of the Echoflanger Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop. Knobs: POT0 Rate, POT1 Width, POT2 Feedback."
+  },
+  "canvas": {
+    "zoom": 0.6,
+    "panX": 360,
+    "panY": 220
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": -520,
+        "y": -160
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pot0",
+      "type": "input.pot",
+      "position": {
+        "x": -520,
+        "y": 40
+      },
+      "parameters": {
+        "potNumber": 0,
+        "custom_range": true,
+        "pot_min": 0.01,
+        "pot_max": 1
+      }
+    },
+    {
+      "id": "pot1",
+      "type": "input.pot",
+      "position": {
+        "x": -520,
+        "y": 170
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pot2",
+      "type": "input.pot",
+      "position": {
+        "x": -520,
+        "y": 300
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "fl_lfo",
+      "type": "control.sincos_lfo",
+      "position": {
+        "x": -240,
+        "y": 120
+      },
+      "parameters": {
+        "lfoSel": 0,
+        "speed": 6,
+        "width": 1,
+        "outputRange": "bipolar"
+      }
+    },
+    {
+      "id": "fl_sum",
+      "type": "control.sum",
+      "position": {
+        "x": 20,
+        "y": 60
+      },
+      "parameters": {
+        "gainA": 1,
+        "gainB": 1,
+        "offset": -0.1004
+      }
+    },
+    {
+      "id": "fl_curve",
+      "type": "control.octave_curve",
+      "position": {
+        "x": 260,
+        "y": 60
+      },
+      "parameters": {
+        "octaves": 4,
+        "low": 0.00390625,
+        "high": 0.16015625,
+        "inputRange": 1
+      }
+    },
+    {
+      "id": "fl_mix",
+      "type": "math.mixer2",
+      "position": {
+        "x": 20,
+        "y": -140
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": 0
+      }
+    },
+    {
+      "id": "fl_lim",
+      "type": "math.soft_limiter",
+      "position": {
+        "x": 270,
+        "y": -120
+      },
+      "parameters": {}
+    },
+    {
+      "id": "fl_dly",
+      "type": "effects.modulation.servo_delay",
+      "position": {
+        "x": 510,
+        "y": -60
+      },
+      "parameters": {
+        "servo_gain": 64,
+        "dly_size": 332,
+        "lfoSel": 0,
+        "cv_range": 2048,
+        "loop_comp": 1
+      }
+    },
+    {
+      "id": "fl_tone",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 770,
+        "y": -40
+      },
+      "parameters": {
+        "freq": 6000
+      }
+    },
+    {
+      "id": "fl_hp",
+      "type": "filter.hpf_1p",
+      "position": {
+        "x": 770,
+        "y": 130
+      },
+      "parameters": {
+        "freq": 40
+      }
+    },
+    {
+      "id": "fl_fb",
+      "type": "math.volume",
+      "position": {
+        "x": 510,
+        "y": 200
+      },
+      "parameters": {
+        "gain": -4.8066
+      }
+    },
+    {
+      "id": "fl_boost",
+      "type": "math.gainboost",
+      "position": {
+        "x": 270,
+        "y": 260
+      },
+      "parameters": {
+        "gain": 1
+      }
+    },
+    {
+      "id": "ch_lfo",
+      "type": "control.sincos_lfo",
+      "position": {
+        "x": -240,
+        "y": 740
+      },
+      "parameters": {
+        "lfoSel": 1,
+        "speed": 4,
+        "width": 0.6,
+        "outputRange": "bipolar"
+      }
+    },
+    {
+      "id": "ch_sum",
+      "type": "control.sum",
+      "position": {
+        "x": 20,
+        "y": 680
+      },
+      "parameters": {
+        "gainA": 1,
+        "gainB": 1,
+        "offset": 0.1994
+      }
+    },
+    {
+      "id": "ch_curve",
+      "type": "control.octave_curve",
+      "position": {
+        "x": 260,
+        "y": 680
+      },
+      "parameters": {
+        "octaves": 2,
+        "low": 0.00390625,
+        "high": 0.47998046875,
+        "inputRange": 1
+      }
+    },
+    {
+      "id": "ch_mix",
+      "type": "math.mixer2",
+      "position": {
+        "x": 20,
+        "y": 480
+      },
+      "parameters": {
+        "gain1": -3,
+        "gain2": -13.9794
+      }
+    },
+    {
+      "id": "ch_lim",
+      "type": "math.soft_limiter",
+      "position": {
+        "x": 270,
+        "y": 500
+      },
+      "parameters": {}
+    },
+    {
+      "id": "ch_dly",
+      "type": "effects.modulation.servo_delay",
+      "position": {
+        "x": 510,
+        "y": 560
+      },
+      "parameters": {
+        "servo_gain": 64,
+        "dly_size": 987,
+        "lfoSel": 1,
+        "cv_range": 2048,
+        "loop_comp": 1
+      }
+    },
+    {
+      "id": "ch_tone",
+      "type": "filter.lpf_1p",
+      "position": {
+        "x": 770,
+        "y": 580
+      },
+      "parameters": {
+        "freq": 5000
+      }
+    },
+    {
+      "id": "sp",
+      "type": "math.stereo_spread",
+      "position": {
+        "x": 1040,
+        "y": -160
+      },
+      "parameters": {
+        "mix": 0.5,
+        "gainA": -2,
+        "gainB": -2,
+        "rightPhase": 0
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 1290,
+        "y": -180
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 1290,
+        "y": -50
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "n1",
+      "type": "other.stickynote",
+      "position": {
+        "x": -240,
+        "y": 20
+      },
+      "parameters": {
+        "text": "1. LFO"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "other.stickynote",
+      "position": {
+        "x": 20,
+        "y": -20
+      },
+      "parameters": {
+        "text": "2. Centre + sweep"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "other.stickynote",
+      "position": {
+        "x": 260,
+        "y": -30
+      },
+      "parameters": {
+        "text": "3. Octave curve: sets the delay time"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "other.stickynote",
+      "position": {
+        "x": 20,
+        "y": -240
+      },
+      "parameters": {
+        "text": "4. Input + feedback"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "other.stickynote",
+      "position": {
+        "x": 510,
+        "y": -160
+      },
+      "parameters": {
+        "text": "5. The delay line"
+      }
+    },
+    {
+      "id": "n6",
+      "type": "other.stickynote",
+      "position": {
+        "x": 770,
+        "y": -140
+      },
+      "parameters": {
+        "text": "6. Analog-style tone"
+      }
+    },
+    {
+      "id": "n7",
+      "type": "other.stickynote",
+      "position": {
+        "x": 510,
+        "y": 340
+      },
+      "parameters": {
+        "text": "7. Feedback path: high-pass, level, boost"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_lfo",
+        "portId": "speed"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_lfo",
+        "portId": "width"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "fl_lfo",
+        "portId": "sine"
+      },
+      "to": {
+        "blockId": "fl_sum",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "fl_sum",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_curve",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_mix",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "fl_mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "fl_lim",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "fl_lim",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "fl_curve",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_dly",
+        "portId": "delay"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "fl_dly",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_tone",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "fl_tone",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "fl_hp",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "fl_hp",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "fl_fb",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "blockId": "pot2",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_fb",
+        "portId": "volume"
+      }
+    },
+    {
+      "id": "c13",
+      "from": {
+        "blockId": "fl_fb",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "fl_boost",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c14",
+      "from": {
+        "blockId": "fl_boost",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "fl_mix",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c15",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_lfo",
+        "portId": "speed"
+      }
+    },
+    {
+      "id": "c16",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_lfo",
+        "portId": "width"
+      }
+    },
+    {
+      "id": "c17",
+      "from": {
+        "blockId": "ch_lfo",
+        "portId": "sine"
+      },
+      "to": {
+        "blockId": "ch_sum",
+        "portId": "a"
+      }
+    },
+    {
+      "id": "c18",
+      "from": {
+        "blockId": "ch_sum",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_curve",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c19",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_mix",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c20",
+      "from": {
+        "blockId": "ch_mix",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "ch_lim",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c21",
+      "from": {
+        "blockId": "ch_lim",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_dly",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c22",
+      "from": {
+        "blockId": "ch_curve",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_dly",
+        "portId": "delay"
+      }
+    },
+    {
+      "id": "c23",
+      "from": {
+        "blockId": "ch_dly",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch_tone",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c24",
+      "from": {
+        "blockId": "ch_tone",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "ch_mix",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c25",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sp",
+        "portId": "dry"
+      }
+    },
+    {
+      "id": "c26",
+      "from": {
+        "blockId": "fl_tone",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "sp",
+        "portId": "wetA"
+      }
+    },
+    {
+      "id": "c27",
+      "from": {
+        "blockId": "ch_tone",
+        "portId": "lpf1"
+      },
+      "to": {
+        "blockId": "sp",
+        "portId": "wetB"
+      }
+    },
+    {
+      "id": "c28",
+      "from": {
+        "blockId": "sp",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c29",
+      "from": {
+        "blockId": "sp",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    }
+  ]
+}

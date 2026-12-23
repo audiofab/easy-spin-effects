@@ -1,0 +1,47 @@
+{
+  "id": "echoflanger-flange",
+  "name": "Echoflanger - Flange",
+  "version": "1.0.0",
+  "description": "An analog-style flanger modelled on the EHX Echoflanger, from slow swirl to jet whoosh and squealing feedback. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Rate",
+      "description": "LFO rate, up to 6 Hz.",
+      "unit": "Hz",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Width",
+      "description": "How far the LFO sweeps the delay.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Resonance. Squeals by itself near the top.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

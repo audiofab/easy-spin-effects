@@ -1,0 +1,49 @@
+{
+  "id": "echoflanger-slap-back",
+  "name": "Echoflanger - Slap Back",
+  "version": "1.0.0",
+  "description": "The Echoflanger in slap-back mode: dark, short analog-style echoes with a little pitch wobble. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo",
+    "delay",
+    "slapback"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Time",
+      "description": "Delay time, 30 to 120 ms.",
+      "unit": "ms",
+      "range": [
+        30,
+        120
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Width",
+      "description": "Amount of pitch wobble on the echoes.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Number of echoes. Runs away near the top.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

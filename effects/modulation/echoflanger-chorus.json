@@ -1,0 +1,47 @@
+{
+  "id": "echoflanger-chorus",
+  "name": "Echoflanger - Chorus",
+  "version": "1.0.0",
+  "description": "The Echoflanger in chorus mode: a thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Rate",
+      "description": "LFO rate, up to 5 Hz.",
+      "unit": "Hz",
+      "range": [
+        0,
+        5
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Width",
+      "description": "How far the LFO sweeps the delay.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Resonance. High settings ring but never run away.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "version": "2.0",
+  "name": "Echoflanger",
+  "description": "Six stereo programs modelled on the EHX Echoflanger: flange, chorus, slap-back, a hand-tuned filter matrix, and two combinations. Feedback is always the third knob. The first is Rate, or the delay time or tuning where nothing is being swept.",
+  "author": "",
+  "license": "",
+  "slots": [
+    {
+      "slot": 1,
+      "path": "echoflanger-flange.spndiagram",
+      "name": "Flange",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "path": "echoflanger-chorus.spndiagram",
+      "name": "Chorus",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "path": "echoflanger-slap-back.spndiagram",
+      "name": "Slap Back",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "path": "echoflanger-filter-matrix.spndiagram",
+      "name": "Filter Matrix",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Tune",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Blend",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "path": "echoflanger-chorus-flange.spndiagram",
+      "name": "Chorus+Flange",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "path": "echoflanger-slap-filter.spndiagram",
+      "name": "Slap+Filter",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Tune",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Slap Time",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "path": "",
+      "name": "",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "path": "",
+      "name": "",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

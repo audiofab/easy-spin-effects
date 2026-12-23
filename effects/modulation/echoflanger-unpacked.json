@@ -1,0 +1,49 @@
+{
+  "id": "echoflanger-unpacked",
+  "name": "Echoflanger - Unpacked",
+  "version": "1.0.0",
+  "description": "Echoflanger - Chorus + Flange rebuilt from basic blocks instead of the Echoflanger Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "chorus",
+    "modulation",
+    "stereo",
+    "reference"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Rate",
+      "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
+      "unit": "Hz",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Width",
+      "description": "How far both LFOs sweep.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Flanger resonance. Squeals near the top.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}

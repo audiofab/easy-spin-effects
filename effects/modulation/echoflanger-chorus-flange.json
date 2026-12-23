@@ -1,0 +1,48 @@
+{
+  "id": "echoflanger-chorus-flange",
+  "name": "Echoflanger - Chorus + Flange",
+  "version": "1.0.0",
+  "description": "The Echoflanger flanger and chorus running side by side, each with its own LFO. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "category": "Modulation",
+  "tags": [
+    "echoflanger",
+    "flanger",
+    "modulation",
+    "stereo",
+    "chorus"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Rate",
+      "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
+      "unit": "Hz",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Width",
+      "description": "How far both LFOs sweep.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Feedback",
+      "description": "Flanger resonance. Squeals near the top.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}
