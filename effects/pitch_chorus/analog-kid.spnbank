@@ -1,0 +1,217 @@
+{
+  "version": "2.0",
+  "name": "Analog Kid",
+  "description": "Five stereo programs modelled on the Lerxst Analog Kid dual-LFO chorus: independent or locked rates, in step or inverted, with chorus or vibrato on the right. The first knob is always Rate, the second Depth, and the third belongs to the right side.",
+  "author": "",
+  "license": "",
+  "slots": [
+    {
+      "slot": 1,
+      "path": "analog-kid-independent.spndiagram",
+      "name": "Independent",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate L",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Rate R",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "path": "analog-kid-master-inverted.spndiagram",
+      "name": "Master Inverted",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "path": "analog-kid-master-regular.spndiagram",
+      "name": "Master Regular",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "path": "analog-kid-independent-vibrato.spndiagram",
+      "name": "Indep Vibrato",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate L",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Rate R",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "path": "analog-kid-inverted-vibrato.spndiagram",
+      "name": "Invert Vibrato",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "path": "",
+      "name": "",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "path": "",
+      "name": "",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "path": "",
+      "name": "",
+      "description": "",
+      "controls": [
+        {
+          "pot": 0,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 1,
+          "name": "",
+          "description": "",
+          "unit": ""
+        },
+        {
+          "pot": 2,
+          "name": "",
+          "description": "",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

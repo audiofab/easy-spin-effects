@@ -1,0 +1,272 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Analog Kid - Master Inverted",
+    "author": "Audiofab",
+    "description": "The Analog Kid with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices. Knobs: POT0 Rate, POT1 Depth L, POT2 Depth R."
+  },
+  "canvas": {
+    "zoom": 0.8,
+    "panX": 40,
+    "panY": 40
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pot0",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 130
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pot1",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 260
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pot2",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 390
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "chL",
+      "type": "fx.chorus",
+      "position": {
+        "x": 240,
+        "y": 0
+      },
+      "parameters": {
+        "baseDelay": 12,
+        "rate": 6,
+        "width": 8,
+        "lfoSel": 0,
+        "lfoPhase": 0
+      }
+    },
+    {
+      "id": "chR",
+      "type": "fx.chorus",
+      "position": {
+        "x": 240,
+        "y": 260
+      },
+      "parameters": {
+        "baseDelay": 12,
+        "rate": 6,
+        "width": 8,
+        "lfoSel": 1,
+        "lfoPhase": 1
+      }
+    },
+    {
+      "id": "mixL",
+      "type": "math.mixer2",
+      "position": {
+        "x": 480,
+        "y": 0
+      },
+      "parameters": {
+        "gain1": -6,
+        "gain2": -6
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 720,
+        "y": 0
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 720,
+        "y": 130
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    },
+    {
+      "id": "mixR",
+      "type": "math.mixer2",
+      "position": {
+        "x": 480,
+        "y": 260
+      },
+      "parameters": {
+        "gain1": -6,
+        "gain2": -6
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chR",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "blockId": "chL",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixL",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "mixL",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chL",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chR",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chL",
+        "portId": "lfo_width"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "pot2",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chR",
+        "portId": "lfo_width"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "chR",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "blockId": "mixR",
+        "portId": "output"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "analog-kid-master-inverted",
+  "name": "Analog Kid - Master Inverted",
+  "version": "1.0.0",
+  "description": "The Analog Kid with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "category": "Pitch / Chorus",
+  "tags": [
+    "chorus",
+    "dual-lfo",
+    "modulation",
+    "stereo"
+  ],
+  "author": "Audiofab",
+  "hasSource": true,
+  "controls": [
+    {
+      "pot": 0,
+      "name": "Rate",
+      "description": "Rate of both LFOs, up to 6 Hz.",
+      "unit": "Hz",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "pot": 1,
+      "name": "Depth L",
+      "description": "Depth of the left chorus.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    },
+    {
+      "pot": 2,
+      "name": "Depth R",
+      "description": "Depth of the right chorus.",
+      "unit": "",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ]
+}
