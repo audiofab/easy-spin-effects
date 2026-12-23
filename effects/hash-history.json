@@ -447,6 +447,102 @@
         "fv1Core": "0.16.0",
         "recorded": "2026-12-22"
       }
+    ],
+    "analog-kid-master-regular": [
+      {
+        "hash": "626c2204a1592d521d61ddb9ae9d963d80cb41315a4c5e8e578a63a8128aa6fd",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "analog-kid-master-inverted": [
+      {
+        "hash": "74cbe9ebc6d644fe0edd53e2c634df926948376407ba7827cf9a8bdeb1a45aa0",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "analog-kid-inverted-vibrato": [
+      {
+        "hash": "d26a394a81b6aec198febf20be1cc790339d16c2275a62d7435257a0791edde0",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "analog-kid-independent": [
+      {
+        "hash": "8a0cba6b39f49f3aad73566c1d71d9cb0fff02a10362c867f413720087f5b7cc",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "analog-kid-independent-vibrato": [
+      {
+        "hash": "b3fad35c574ba63e245d88aecab00c100a40fc2fac27446c47a1bd94803033a0",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-unpacked": [
+      {
+        "hash": "94078b7aaa15cd317e9317b226a508959f8cb081c3d36180df49fdea9333371c",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-slap-filter": [
+      {
+        "hash": "be1e6f884368a6bb51433cf9aaec84eb68f59bbd92c71c72ded8d43dce59041f",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-slap-back": [
+      {
+        "hash": "5190962f44b3d1ed0b7a136ec55759ef06eb6d392b6befa5945dea749204fc5d",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-flange": [
+      {
+        "hash": "401a53bc7c8a8346f431dd11920b2f95a11b226455bd446dbc5843e51b53e6e6",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-filter-matrix": [
+      {
+        "hash": "9d00ff30689a7fb4cc3d5fbd27ddb2f35158076cd422277598a114f9f98d852a",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-chorus": [
+      {
+        "hash": "88459b81decc9a5b22c19675bbe3a2354a087b4698c95f03468b53d6406c48ed",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
+    ],
+    "echoflanger-chorus-flange": [
+      {
+        "hash": "086081327bf6c8cd1265036775a5bafd113b51765c274fec550375acbb8911ea",
+        "source": "spndiagram",
+        "fv1Core": "0.18.0",
+        "recorded": "2026-12-23"
+      }
     ]
   }
 }
