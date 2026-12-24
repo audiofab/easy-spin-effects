@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T05:49:12.533Z",
+  "generatedAt": "2026-12-24T14:31:26.300Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -1587,6 +1587,65 @@
       ]
     },
     {
+      "id": "sch-1-chorus",
+      "name": "SCH-1 Chorus",
+      "version": "1.1.0",
+      "description": "A vintage-style stereo chorus: a tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "modulation",
+        "stereo",
+        "bbd",
+        "vintage"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Speed of the chorus LFO, from about 0.6 to 12 Hz.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "How far the LFO sweeps the delay.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Tone",
+          "description": "Dark to bright; shapes both the dry and chorused signal.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "sch-1-chorus",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/sch-1-chorus.spndiagram",
+      "knownHashes": [
+        "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
+        "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0"
+      ]
+    },
+    {
       "id": "third-fifth-chorus",
       "name": "Third & Fifth Chorus",
       "version": "1.0.0",
@@ -1643,65 +1702,6 @@
       "knownHashes": [
         "c0b30d164ac5c059ce4e53db248ce863a66bd0ae4e9caf5fedd5fa583fb78224",
         "dc8d00b98cdc6158cf0e271fdb88041cfddef9ae50f4a68310553dea042efeee"
-      ]
-    },
-    {
-      "id": "triangle-chorus",
-      "name": "Triangle Chorus",
-      "version": "1.1.0",
-      "description": "A vintage-style stereo chorus: a tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "modulation",
-        "stereo",
-        "bbd",
-        "vintage"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Speed of the chorus LFO, from about 0.6 to 12 Hz.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth",
-          "description": "How far the LFO sweeps the delay.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Tone",
-          "description": "Dark to bright; shapes both the dry and chorused signal.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "triangle-chorus",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/triangle-chorus.spndiagram",
-      "knownHashes": [
-        "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
-        "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0"
       ]
     },
     {
@@ -2870,8 +2870,8 @@
         },
         {
           "slot": 7,
-          "library": "triangle-chorus",
-          "name": "Triangle Chorus",
+          "library": "sch-1-chorus",
+          "name": "SCH-1 Chorus",
           "controls": [
             {
               "pot": 0,
