@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-23T23:45:33.426Z",
+  "generatedAt": "2026-12-24T05:49:12.533Z",
   "categories": [
     "Delay",
     "Modulation",
@@ -535,415 +535,6 @@
       ]
     },
     {
-      "id": "echoflanger-chorus",
-      "name": "Echoflanger - Chorus",
-      "version": "1.0.0",
-      "description": "The Echoflanger in chorus mode: a thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "LFO rate, up to 5 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            5
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Width",
-          "description": "How far the LFO sweeps the delay.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Resonance. High settings ring but never run away.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-chorus",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-chorus.spndiagram",
-      "knownHashes": [
-        "88459b81decc9a5b22c19675bbe3a2354a087b4698c95f03468b53d6406c48ed"
-      ]
-    },
-    {
-      "id": "echoflanger-chorus-flange",
-      "name": "Echoflanger - Chorus + Flange",
-      "version": "1.0.0",
-      "description": "The Echoflanger flanger and chorus running side by side, each with its own LFO. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo",
-        "chorus"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Width",
-          "description": "How far both LFOs sweep.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Flanger resonance. Squeals near the top.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-chorus-flange",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-chorus-flange.spndiagram",
-      "knownHashes": [
-        "086081327bf6c8cd1265036775a5bafd113b51765c274fec550375acbb8911ea"
-      ]
-    },
-    {
-      "id": "echoflanger-filter-matrix",
-      "name": "Echoflanger - Filter Matrix",
-      "version": "1.0.0",
-      "description": "The Echoflanger in Filter Matrix mode: a flanger frozen in place, tuned by hand for hollow, metallic, bell-like tones. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo",
-        "filter",
-        "comb"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Tune",
-          "description": "Pitch of the comb. CCW is highest (about 0.9 ms), CW lowest (10 ms).",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Blend",
-          "description": "Dry signal only to effect only.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Resonance. Rings, then squeals near the top.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-filter-matrix",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-filter-matrix.spndiagram",
-      "knownHashes": [
-        "9d00ff30689a7fb4cc3d5fbd27ddb2f35158076cd422277598a114f9f98d852a"
-      ]
-    },
-    {
-      "id": "echoflanger-flange",
-      "name": "Echoflanger - Flange",
-      "version": "1.0.0",
-      "description": "An analog-style flanger modelled on the EHX Echoflanger, from slow swirl to jet whoosh and squealing feedback. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "LFO rate, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Width",
-          "description": "How far the LFO sweeps the delay.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Resonance. Squeals by itself near the top.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-flange",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-flange.spndiagram",
-      "knownHashes": [
-        "401a53bc7c8a8346f431dd11920b2f95a11b226455bd446dbc5843e51b53e6e6"
-      ]
-    },
-    {
-      "id": "echoflanger-slap-back",
-      "name": "Echoflanger - Slap Back",
-      "version": "1.0.0",
-      "description": "The Echoflanger in slap-back mode: dark, short analog-style echoes with a little pitch wobble. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo",
-        "delay",
-        "slapback"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Time",
-          "description": "Delay time, 30 to 120 ms.",
-          "unit": "ms",
-          "range": [
-            30,
-            120
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Width",
-          "description": "Amount of pitch wobble on the echoes.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Number of echoes. Runs away near the top.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-slap-back",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-slap-back.spndiagram",
-      "knownHashes": [
-        "5190962f44b3d1ed0b7a136ec55759ef06eb6d392b6befa5945dea749204fc5d"
-      ]
-    },
-    {
-      "id": "echoflanger-slap-filter",
-      "name": "Echoflanger - Slap Back + Filter Matrix",
-      "version": "1.0.0",
-      "description": "A hand-tuned Echoflanger comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "modulation",
-        "stereo",
-        "delay",
-        "filter",
-        "comb"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Tune",
-          "description": "Pitch of the comb. CCW is highest, CW lowest.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Slap Time",
-          "description": "Echo time, 30 to 120 ms.",
-          "unit": "ms",
-          "range": [
-            30,
-            120
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Resonance of the comb.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-slap-filter",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-slap-filter.spndiagram",
-      "knownHashes": [
-        "be1e6f884368a6bb51433cf9aaec84eb68f59bbd92c71c72ded8d43dce59041f"
-      ]
-    },
-    {
-      "id": "echoflanger-unpacked",
-      "name": "Echoflanger - Unpacked",
-      "version": "1.0.0",
-      "description": "Echoflanger - Chorus + Flange rebuilt from basic blocks instead of the Echoflanger Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop.",
-      "category": "Modulation",
-      "tags": [
-        "echoflanger",
-        "flanger",
-        "chorus",
-        "modulation",
-        "stereo",
-        "reference"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Width",
-          "description": "How far both LFOs sweep.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Feedback",
-          "description": "Flanger resonance. Squeals near the top.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/modulation",
-      "file": "echoflanger-unpacked",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger-unpacked.spndiagram",
-      "knownHashes": [
-        "94078b7aaa15cd317e9317b226a508959f8cb081c3d36180df49fdea9333371c"
-      ]
-    },
-    {
       "id": "flanger",
       "name": "Flanger",
       "version": "1.1.0",
@@ -1178,187 +769,14 @@
       ]
     },
     {
-      "id": "analog-kid-independent",
-      "name": "Analog Kid - Independent",
+      "id": "swept-echo-chorus",
+      "name": "Swept Echo - Chorus",
       "version": "1.0.0",
-      "description": "A dual-LFO stereo chorus modelled on the Lerxst Analog Kid, with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices.",
-      "category": "Pitch / Chorus",
+      "description": "A thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
       "tags": [
-        "chorus",
-        "dual-lfo",
-        "modulation",
-        "stereo"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate L",
-          "description": "Left LFO rate, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth",
-          "description": "Depth of both sides.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Rate R",
-          "description": "Right LFO rate, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid-independent",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid-independent.spndiagram",
-      "knownHashes": [
-        "8a0cba6b39f49f3aad73566c1d71d9cb0fff02a10362c867f413720087f5b7cc"
-      ]
-    },
-    {
-      "id": "analog-kid-independent-vibrato",
-      "name": "Analog Kid - Independent + Vibrato",
-      "version": "1.0.0",
-      "description": "The Analog Kid with chorus on the left and pure vibrato on the right, each at its own rate. Plug into both outputs: the left and right sides are separate chorus voices.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "dual-lfo",
-        "modulation",
-        "stereo",
-        "vibrato"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate L",
-          "description": "Left chorus rate, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth",
-          "description": "Depth of both sides.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Rate R",
-          "description": "Right vibrato rate, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid-independent-vibrato",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid-independent-vibrato.spndiagram",
-      "knownHashes": [
-        "b3fad35c574ba63e245d88aecab00c100a40fc2fac27446c47a1bd94803033a0"
-      ]
-    },
-    {
-      "id": "analog-kid-inverted-vibrato",
-      "name": "Analog Kid - Inverted + Vibrato",
-      "version": "1.0.0",
-      "description": "The Analog Kid with chorus on the left and pure vibrato on the right, locked to one rate and moving in opposite directions. Plug into both outputs: the left and right sides are separate chorus voices.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "dual-lfo",
-        "modulation",
-        "stereo",
-        "vibrato"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Rate of both LFOs, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth L",
-          "description": "Depth of the left chorus.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Depth R",
-          "description": "Depth of the right vibrato.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid-inverted-vibrato",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid-inverted-vibrato.spndiagram",
-      "knownHashes": [
-        "d26a394a81b6aec198febf20be1cc790339d16c2275a62d7435257a0791edde0"
-      ]
-    },
-    {
-      "id": "analog-kid-master-inverted",
-      "name": "Analog Kid - Master Inverted",
-      "version": "1.0.0",
-      "description": "The Analog Kid with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "dual-lfo",
+        "swept echo",
+        "flanger",
         "modulation",
         "stereo"
       ],
@@ -1368,131 +786,16 @@
         {
           "pot": 0,
           "name": "Rate",
-          "description": "Rate of both LFOs, up to 6 Hz.",
+          "description": "LFO rate, up to 5 Hz.",
           "unit": "Hz",
           "range": [
             0,
-            6
+            5
           ]
         },
         {
           "pot": 1,
-          "name": "Depth L",
-          "description": "Depth of the left chorus.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Depth R",
-          "description": "Depth of the right chorus.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid-master-inverted",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid-master-inverted.spndiagram",
-      "knownHashes": [
-        "74cbe9ebc6d644fe0edd53e2c634df926948376407ba7827cf9a8bdeb1a45aa0"
-      ]
-    },
-    {
-      "id": "analog-kid-master-regular",
-      "name": "Analog Kid - Master Regular",
-      "version": "1.0.0",
-      "description": "The Analog Kid with one rate for both sides, sweeping in step. Set the two depths apart for width. Plug into both outputs: the left and right sides are separate chorus voices.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "dual-lfo",
-        "modulation",
-        "stereo"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Rate of both LFOs, up to 6 Hz.",
-          "unit": "Hz",
-          "range": [
-            0,
-            6
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth L",
-          "description": "Depth of the left chorus.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 2,
-          "name": "Depth R",
-          "description": "Depth of the right chorus.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        }
-      ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid-master-regular",
-      "format": "spndiagram",
-      "formats": [
-        "spndiagram"
-      ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid-master-regular.spndiagram",
-      "knownHashes": [
-        "626c2204a1592d521d61ddb9ae9d963d80cb41315a4c5e8e578a63a8128aa6fd"
-      ]
-    },
-    {
-      "id": "arion-sch-1",
-      "name": "Arion SCH-1",
-      "version": "1.1.0",
-      "description": "A model of the Arion SCH-1 stereo chorus: its tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
-      "category": "Pitch / Chorus",
-      "tags": [
-        "chorus",
-        "modulation",
-        "stereo",
-        "bbd",
-        "vintage"
-      ],
-      "author": "Audiofab",
-      "hasSource": true,
-      "controls": [
-        {
-          "pot": 0,
-          "name": "Rate",
-          "description": "Speed of the chorus LFO, from about 0.6 to 12 Hz.",
-          "unit": "",
-          "range": [
-            0,
-            1
-          ]
-        },
-        {
-          "pot": 1,
-          "name": "Depth",
+          "name": "Width",
           "description": "How far the LFO sweeps the delay.",
           "unit": "",
           "range": [
@@ -1502,8 +805,8 @@
         },
         {
           "pot": 2,
-          "name": "Tone",
-          "description": "Dark to bright; shapes both the dry and chorused signal.",
+          "name": "Feedback",
+          "description": "Resonance. High settings ring but never run away.",
           "unit": "",
           "range": [
             0,
@@ -1511,16 +814,367 @@
           ]
         }
       ],
-      "directoryPath": "effects/pitch_chorus",
-      "file": "arion-sch-1",
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-chorus",
       "format": "spndiagram",
       "formats": [
         "spndiagram"
       ],
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/arion-sch-1.spndiagram",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-chorus.spndiagram",
       "knownHashes": [
-        "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
-        "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0"
+        "88459b81decc9a5b22c19675bbe3a2354a087b4698c95f03468b53d6406c48ed"
+      ]
+    },
+    {
+      "id": "swept-echo-chorus-flange",
+      "name": "Swept Echo - Chorus + Flange",
+      "version": "1.0.0",
+      "description": "A flanger and a chorus running side by side, each with its own LFO. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "modulation",
+        "stereo",
+        "chorus"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "How far both LFOs sweep.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Flanger resonance. Squeals near the top.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-chorus-flange",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-chorus-flange.spndiagram",
+      "knownHashes": [
+        "086081327bf6c8cd1265036775a5bafd113b51765c274fec550375acbb8911ea"
+      ]
+    },
+    {
+      "id": "swept-echo-flange",
+      "name": "Swept Echo - Flange",
+      "version": "1.0.0",
+      "description": "An analog-style flanger, from slow swirl to jet whoosh and squealing feedback. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "modulation",
+        "stereo"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "LFO rate, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "How far the LFO sweeps the delay.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Resonance. Squeals by itself near the top.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-flange",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-flange.spndiagram",
+      "knownHashes": [
+        "401a53bc7c8a8346f431dd11920b2f95a11b226455bd446dbc5843e51b53e6e6"
+      ]
+    },
+    {
+      "id": "swept-echo-frozen-comb",
+      "name": "Swept Echo - Frozen Comb",
+      "version": "1.0.0",
+      "description": "A flanger frozen in place, tuned by hand for hollow, metallic, bell-like tones. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "modulation",
+        "stereo",
+        "filter",
+        "comb"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Tune",
+          "description": "Pitch of the comb. CCW is highest (about 0.9 ms), CW lowest (10 ms).",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Blend",
+          "description": "Dry signal only to effect only.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Resonance. Rings, then squeals near the top.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-frozen-comb",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-frozen-comb.spndiagram",
+      "knownHashes": [
+        "9d00ff30689a7fb4cc3d5fbd27ddb2f35158076cd422277598a114f9f98d852a"
+      ]
+    },
+    {
+      "id": "swept-echo-slap-back",
+      "name": "Swept Echo - Slap Back",
+      "version": "1.0.0",
+      "description": "Dark, short analog-style echoes with a little pitch wobble. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "modulation",
+        "stereo",
+        "delay",
+        "slapback"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Time",
+          "description": "Delay time, 30 to 120 ms.",
+          "unit": "ms",
+          "range": [
+            30,
+            120
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "Amount of pitch wobble on the echoes.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Number of echoes. Runs away near the top.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-slap-back",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-slap-back.spndiagram",
+      "knownHashes": [
+        "5190962f44b3d1ed0b7a136ec55759ef06eb6d392b6befa5945dea749204fc5d"
+      ]
+    },
+    {
+      "id": "swept-echo-slap-comb",
+      "name": "Swept Echo - Slap Back + Frozen Comb",
+      "version": "1.0.0",
+      "description": "A hand-tuned comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "modulation",
+        "stereo",
+        "delay",
+        "filter",
+        "comb"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Tune",
+          "description": "Pitch of the comb. CCW is highest, CW lowest.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Slap Time",
+          "description": "Echo time, 30 to 120 ms.",
+          "unit": "ms",
+          "range": [
+            30,
+            120
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Resonance of the comb.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-slap-comb",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-slap-comb.spndiagram",
+      "knownHashes": [
+        "be1e6f884368a6bb51433cf9aaec84eb68f59bbd92c71c72ded8d43dce59041f"
+      ]
+    },
+    {
+      "id": "swept-echo-unpacked",
+      "name": "Swept Echo - Unpacked",
+      "version": "1.0.0",
+      "description": "Swept Echo - Chorus + Flange rebuilt from basic blocks instead of the Swept Echo Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop.",
+      "category": "Modulation",
+      "tags": [
+        "swept echo",
+        "flanger",
+        "chorus",
+        "modulation",
+        "stereo",
+        "reference"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Speed of both LFOs: flanger up to 6 Hz, chorus up to 4 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Width",
+          "description": "How far both LFOs sweep.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Feedback",
+          "description": "Flanger resonance. Squeals near the top.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/modulation",
+      "file": "swept-echo-unpacked",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo-unpacked.spndiagram",
+      "knownHashes": [
+        "94078b7aaa15cd317e9317b226a508959f8cb081c3d36180df49fdea9333371c"
       ]
     },
     {
@@ -1989,6 +1643,352 @@
       "knownHashes": [
         "c0b30d164ac5c059ce4e53db248ce863a66bd0ae4e9caf5fedd5fa583fb78224",
         "dc8d00b98cdc6158cf0e271fdb88041cfddef9ae50f4a68310553dea042efeee"
+      ]
+    },
+    {
+      "id": "triangle-chorus",
+      "name": "Triangle Chorus",
+      "version": "1.1.0",
+      "description": "A vintage-style stereo chorus: a tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "modulation",
+        "stereo",
+        "bbd",
+        "vintage"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Speed of the chorus LFO, from about 0.6 to 12 Hz.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "How far the LFO sweeps the delay.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Tone",
+          "description": "Dark to bright; shapes both the dry and chorused signal.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "triangle-chorus",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/triangle-chorus.spndiagram",
+      "knownHashes": [
+        "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
+        "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0"
+      ]
+    },
+    {
+      "id": "twin-chorus-independent",
+      "name": "Twin Chorus - Independent",
+      "version": "1.0.0",
+      "description": "A dual-LFO stereo chorus with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "dual-lfo",
+        "modulation",
+        "stereo"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate L",
+          "description": "Left LFO rate, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "Depth of both sides.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Rate R",
+          "description": "Right LFO rate, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus-independent",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus-independent.spndiagram",
+      "knownHashes": [
+        "8a0cba6b39f49f3aad73566c1d71d9cb0fff02a10362c867f413720087f5b7cc"
+      ]
+    },
+    {
+      "id": "twin-chorus-independent-vibrato",
+      "name": "Twin Chorus - Independent + Vibrato",
+      "version": "1.0.0",
+      "description": "The Twin Chorus with chorus on the left and pure vibrato on the right, each at its own rate. Plug into both outputs: the left and right sides are separate chorus voices.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "dual-lfo",
+        "modulation",
+        "stereo",
+        "vibrato"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate L",
+          "description": "Left chorus rate, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth",
+          "description": "Depth of both sides.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Rate R",
+          "description": "Right vibrato rate, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus-independent-vibrato",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus-independent-vibrato.spndiagram",
+      "knownHashes": [
+        "b3fad35c574ba63e245d88aecab00c100a40fc2fac27446c47a1bd94803033a0"
+      ]
+    },
+    {
+      "id": "twin-chorus-linked",
+      "name": "Twin Chorus - Linked",
+      "version": "1.0.0",
+      "description": "The Twin Chorus with one rate for both sides, sweeping in step. Set the two depths apart for width. Plug into both outputs: the left and right sides are separate chorus voices.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "dual-lfo",
+        "modulation",
+        "stereo"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Rate of both LFOs, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "Depth of the left chorus.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "Depth of the right chorus.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus-linked",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus-linked.spndiagram",
+      "knownHashes": [
+        "626c2204a1592d521d61ddb9ae9d963d80cb41315a4c5e8e578a63a8128aa6fd"
+      ]
+    },
+    {
+      "id": "twin-chorus-linked-inverted",
+      "name": "Twin Chorus - Linked Inverted",
+      "version": "1.0.0",
+      "description": "The Twin Chorus with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "dual-lfo",
+        "modulation",
+        "stereo"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Rate of both LFOs, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "Depth of the left chorus.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "Depth of the right chorus.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus-linked-inverted",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus-linked-inverted.spndiagram",
+      "knownHashes": [
+        "74cbe9ebc6d644fe0edd53e2c634df926948376407ba7827cf9a8bdeb1a45aa0"
+      ]
+    },
+    {
+      "id": "twin-chorus-inverted-vibrato",
+      "name": "Twin Chorus - Linked Inverted + Vibrato",
+      "version": "1.0.0",
+      "description": "The Twin Chorus with chorus on the left and pure vibrato on the right, locked to one rate and moving in opposite directions. Plug into both outputs: the left and right sides are separate chorus voices.",
+      "category": "Pitch / Chorus",
+      "tags": [
+        "chorus",
+        "dual-lfo",
+        "modulation",
+        "stereo",
+        "vibrato"
+      ],
+      "author": "Audiofab",
+      "hasSource": true,
+      "controls": [
+        {
+          "pot": 0,
+          "name": "Rate",
+          "description": "Rate of both LFOs, up to 6 Hz.",
+          "unit": "Hz",
+          "range": [
+            0,
+            6
+          ]
+        },
+        {
+          "pot": 1,
+          "name": "Depth L",
+          "description": "Depth of the left chorus.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "pot": 2,
+          "name": "Depth R",
+          "description": "Depth of the right vibrato.",
+          "unit": "",
+          "range": [
+            0,
+            1
+          ]
+        }
+      ],
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus-inverted-vibrato",
+      "format": "spndiagram",
+      "formats": [
+        "spndiagram"
+      ],
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus-inverted-vibrato.spndiagram",
+      "knownHashes": [
+        "d26a394a81b6aec198febf20be1cc790339d16c2275a62d7435257a0791edde0"
       ]
     },
     {
@@ -2623,16 +2623,16 @@
       ]
     },
     {
-      "id": "echoflanger",
-      "name": "Echoflanger",
-      "description": "Six stereo programs modelled on the EHX Echoflanger: flange, chorus, slap-back, a hand-tuned filter matrix, and two combinations. Feedback is always the third knob. The first is Rate, or the delay time or tuning where nothing is being swept.",
+      "id": "swept-echo",
+      "name": "Swept Echo",
+      "description": "Six stereo programs built on one swept analog-style delay: flange, chorus, slap-back, a hand-tuned comb filter, and two combinations. Feedback is always the third knob. The first is Rate, or the delay time or tuning where nothing is being swept.",
       "directoryPath": "effects/modulation",
-      "file": "echoflanger",
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/echoflanger.spnbank",
+      "file": "swept-echo",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/modulation/swept-echo.spnbank",
       "slots": [
         {
           "slot": 1,
-          "library": "echoflanger-flange",
+          "library": "swept-echo-flange",
           "name": "Flange",
           "controls": [
             {
@@ -2651,7 +2651,7 @@
         },
         {
           "slot": 2,
-          "library": "echoflanger-chorus",
+          "library": "swept-echo-chorus",
           "name": "Chorus",
           "controls": [
             {
@@ -2670,7 +2670,7 @@
         },
         {
           "slot": 3,
-          "library": "echoflanger-slap-back",
+          "library": "swept-echo-slap-back",
           "name": "Slap Back",
           "controls": [
             {
@@ -2689,8 +2689,8 @@
         },
         {
           "slot": 4,
-          "library": "echoflanger-filter-matrix",
-          "name": "Filter Matrix",
+          "library": "swept-echo-frozen-comb",
+          "name": "Frozen Comb",
           "controls": [
             {
               "pot": 0,
@@ -2708,7 +2708,7 @@
         },
         {
           "slot": 5,
-          "library": "echoflanger-chorus-flange",
+          "library": "swept-echo-chorus-flange",
           "name": "Chorus+Flange",
           "controls": [
             {
@@ -2727,8 +2727,8 @@
         },
         {
           "slot": 6,
-          "library": "echoflanger-slap-filter",
-          "name": "Slap+Filter",
+          "library": "swept-echo-slap-comb",
+          "name": "Slap+Comb",
           "controls": [
             {
               "pot": 0,
@@ -2741,111 +2741,6 @@
             {
               "pot": 2,
               "name": "Feedback"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "analog-kid",
-      "name": "Analog Kid",
-      "description": "Five stereo programs modelled on the Lerxst Analog Kid dual-LFO chorus: independent or locked rates, in step or inverted, with chorus or vibrato on the right. The first knob is always Rate, the second Depth, and the third belongs to the right side.",
-      "directoryPath": "effects/pitch_chorus",
-      "file": "analog-kid",
-      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/analog-kid.spnbank",
-      "slots": [
-        {
-          "slot": 1,
-          "library": "analog-kid-independent",
-          "name": "Independent",
-          "controls": [
-            {
-              "pot": 0,
-              "name": "Rate L"
-            },
-            {
-              "pot": 1,
-              "name": "Depth"
-            },
-            {
-              "pot": 2,
-              "name": "Rate R"
-            }
-          ]
-        },
-        {
-          "slot": 2,
-          "library": "analog-kid-master-inverted",
-          "name": "Master Inverted",
-          "controls": [
-            {
-              "pot": 0,
-              "name": "Rate"
-            },
-            {
-              "pot": 1,
-              "name": "Depth L"
-            },
-            {
-              "pot": 2,
-              "name": "Depth R"
-            }
-          ]
-        },
-        {
-          "slot": 3,
-          "library": "analog-kid-master-regular",
-          "name": "Master Regular",
-          "controls": [
-            {
-              "pot": 0,
-              "name": "Rate"
-            },
-            {
-              "pot": 1,
-              "name": "Depth L"
-            },
-            {
-              "pot": 2,
-              "name": "Depth R"
-            }
-          ]
-        },
-        {
-          "slot": 4,
-          "library": "analog-kid-independent-vibrato",
-          "name": "Indep Vibrato",
-          "controls": [
-            {
-              "pot": 0,
-              "name": "Rate L"
-            },
-            {
-              "pot": 1,
-              "name": "Depth"
-            },
-            {
-              "pot": 2,
-              "name": "Rate R"
-            }
-          ]
-        },
-        {
-          "slot": 5,
-          "library": "analog-kid-inverted-vibrato",
-          "name": "Invert Vibrato",
-          "controls": [
-            {
-              "pot": 0,
-              "name": "Rate"
-            },
-            {
-              "pot": 1,
-              "name": "Depth L"
-            },
-            {
-              "pot": 2,
-              "name": "Depth R"
             }
           ]
         }
@@ -2975,8 +2870,8 @@
         },
         {
           "slot": 7,
-          "library": "arion-sch-1",
-          "name": "Arion SCH-1",
+          "library": "triangle-chorus",
+          "name": "Triangle Chorus",
           "controls": [
             {
               "pot": 0,
@@ -3010,6 +2905,111 @@
             {
               "pot": 2,
               "name": "Octave Down"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twin-chorus",
+      "name": "Twin Chorus",
+      "description": "Five dual-LFO stereo chorus programs: independent or locked rates, in step or inverted, with chorus or vibrato on the right. The first knob is always Rate, the second Depth, and the third belongs to the right side.",
+      "directoryPath": "effects/pitch_chorus",
+      "file": "twin-chorus",
+      "sourceUrl": "https://github.com/audiofab/easy-spin-effects/blob/main/effects/pitch_chorus/twin-chorus.spnbank",
+      "slots": [
+        {
+          "slot": 1,
+          "library": "twin-chorus-independent",
+          "name": "Independent",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate L"
+            },
+            {
+              "pot": 1,
+              "name": "Depth"
+            },
+            {
+              "pot": 2,
+              "name": "Rate R"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "library": "twin-chorus-linked-inverted",
+          "name": "Linked Inverted",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate"
+            },
+            {
+              "pot": 1,
+              "name": "Depth L"
+            },
+            {
+              "pot": 2,
+              "name": "Depth R"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "library": "twin-chorus-linked",
+          "name": "Linked",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate"
+            },
+            {
+              "pot": 1,
+              "name": "Depth L"
+            },
+            {
+              "pot": 2,
+              "name": "Depth R"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "library": "twin-chorus-independent-vibrato",
+          "name": "Indep Vibrato",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate L"
+            },
+            {
+              "pot": 1,
+              "name": "Depth"
+            },
+            {
+              "pot": 2,
+              "name": "Rate R"
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "library": "twin-chorus-inverted-vibrato",
+          "name": "Invert Vibrato",
+          "controls": [
+            {
+              "pot": 0,
+              "name": "Rate"
+            },
+            {
+              "pot": 1,
+              "name": "Depth L"
+            },
+            {
+              "pot": 2,
+              "name": "Depth R"
             }
           ]
         }
