@@ -163,8 +163,8 @@
     },
     {
       "slot": 7,
-      "path": "triangle-chorus.spndiagram",
-      "name": "Triangle Chorus",
+      "path": "sch-1-chorus.spndiagram",
+      "name": "SCH-1 Chorus",
       "description": "",
       "controls": [
         {

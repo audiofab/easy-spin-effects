@@ -653,6 +653,20 @@
         "fv1Core": "0.13.12",
         "recorded": "2026-12-21"
       }
+    ],
+    "sch-1-chorus": [
+      {
+        "hash": "299aca4e418da5a6c5d67a69ca75e0c36cd20c89a6d1a5772c77ae86043a68a2",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-20"
+      },
+      {
+        "hash": "105f8cb9199478679f4761b60f4900e52022bc78c928678a2bdefab911568ec0",
+        "source": "spndiagram",
+        "fv1Core": "0.13.12",
+        "recorded": "2026-12-21"
+      }
     ]
   }
 }

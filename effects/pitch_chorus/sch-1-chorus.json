@@ -1,6 +1,6 @@
 {
-  "id": "triangle-chorus",
-  "name": "Triangle Chorus",
+  "id": "sch-1-chorus",
+  "name": "SCH-1 Chorus",
   "version": "1.1.0",
   "description": "A vintage-style stereo chorus: a tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
   "category": "Pitch / Chorus",

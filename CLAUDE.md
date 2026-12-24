@@ -26,14 +26,14 @@ effects/hash-history.json                         ← GENERATED, append-only —
 - **An effect that uses a new built-in block needs the fv1-core release that ships it.** CI's
   build-index compiles against the latest *published* fv1-core, and so does the live web app.
   fv1-core 0.14.0 added `math.invert` (chorus, octave-flanger; it used to be an embedded
-  `custom.invert`), `effects.modulation.servo_delay` and `control.triangle_lfo` (Triangle Chorus,
+  `custom.invert`), `effects.modulation.servo_delay` and `control.triangle_lfo` (SCH-1 Chorus,
   Stereo Vibrato), so none of those effects can reach main before that release is out. The
   `swept-echo-*` effects embed their voice block (`effects.modulation.swept_echo`), so only the
   unpacked one has a minimum: 0.18.0, for `control.sum`, `control.octave_curve`,
   `math.soft_limiter` and Servo Delay's long range.
 - **Never name an effect, bank or block after someone else's product**, and don't name the product in
-  descriptions or tags: describe the sound. Swept Echo, Twin Chorus and Triangle Chorus were renamed
-  for this in Dec 2026. A renamed effect gets a new `id`, so copy its `hash-history.json` entries to
+  descriptions or tags: describe the sound. Swept Echo and Twin Chorus were renamed for
+  this in Dec 2026 (SCH-1 Chorus is a deliberate exception). A renamed effect gets a new `id`, so copy its `hash-history.json` entries to
   the new id, or pedals programmed before the rename are no longer recognised.
 - Build effects with the **Audiofab FV-1 VS Code extension** or **SpinCAD Designer**. New ATL
   blocks (e.g. the eight-tap delay) come from `fv1-core`; effects built on them live here.
