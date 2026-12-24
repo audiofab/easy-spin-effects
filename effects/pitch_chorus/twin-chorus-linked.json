@@ -1,8 +1,8 @@
 {
-  "id": "analog-kid-master-regular",
-  "name": "Analog Kid - Master Regular",
+  "id": "twin-chorus-linked",
+  "name": "Twin Chorus - Linked",
   "version": "1.0.0",
-  "description": "The Analog Kid with one rate for both sides, sweeping in step. Set the two depths apart for width. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "description": "The Twin Chorus with one rate for both sides, sweeping in step. Set the two depths apart for width. Plug into both outputs: the left and right sides are separate chorus voices.",
   "category": "Pitch / Chorus",
   "tags": [
     "chorus",

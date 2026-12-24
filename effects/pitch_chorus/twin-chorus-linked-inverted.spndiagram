@@ -1,9 +1,9 @@
 {
   "version": "1.0",
   "metadata": {
-    "name": "Analog Kid - Independent",
+    "name": "Twin Chorus - Linked Inverted",
     "author": "Audiofab",
-    "description": "A dual-LFO stereo chorus modelled on the Lerxst Analog Kid, with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices. Knobs: POT0 Rate L, POT1 Depth, POT2 Rate R."
+    "description": "The Twin Chorus with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices. Knobs: POT0 Rate, POT1 Depth L, POT2 Depth R."
   },
   "canvas": {
     "zoom": 0.8,
@@ -83,7 +83,7 @@
         "rate": 6,
         "width": 8,
         "lfoSel": 1,
-        "lfoPhase": 0
+        "lfoPhase": 1
       }
     },
     {
@@ -205,7 +205,7 @@
     {
       "id": "c7",
       "from": {
-        "blockId": "pot2",
+        "blockId": "pot0",
         "portId": "out"
       },
       "to": {
@@ -227,7 +227,7 @@
     {
       "id": "c9",
       "from": {
-        "blockId": "pot1",
+        "blockId": "pot2",
         "portId": "out"
       },
       "to": {

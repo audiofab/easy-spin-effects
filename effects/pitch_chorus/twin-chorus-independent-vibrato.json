@@ -1,8 +1,8 @@
 {
-  "id": "analog-kid-independent-vibrato",
-  "name": "Analog Kid - Independent + Vibrato",
+  "id": "twin-chorus-independent-vibrato",
+  "name": "Twin Chorus - Independent + Vibrato",
   "version": "1.0.0",
-  "description": "The Analog Kid with chorus on the left and pure vibrato on the right, each at its own rate. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "description": "The Twin Chorus with chorus on the left and pure vibrato on the right, each at its own rate. Plug into both outputs: the left and right sides are separate chorus voices.",
   "category": "Pitch / Chorus",
   "tags": [
     "chorus",

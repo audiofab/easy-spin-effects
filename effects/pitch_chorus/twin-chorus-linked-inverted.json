@@ -1,8 +1,8 @@
 {
-  "id": "analog-kid-master-inverted",
-  "name": "Analog Kid - Master Inverted",
+  "id": "twin-chorus-linked-inverted",
+  "name": "Twin Chorus - Linked Inverted",
   "version": "1.0.0",
-  "description": "The Analog Kid with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "description": "The Twin Chorus with one rate for both sides and the right LFO inverted: as one side rises in pitch the other falls, for the widest spread. Plug into both outputs: the left and right sides are separate chorus voices.",
   "category": "Pitch / Chorus",
   "tags": [
     "chorus",

@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-slap-filter",
-  "name": "Echoflanger - Slap Back + Filter Matrix",
+  "id": "swept-echo-slap-comb",
+  "name": "Swept Echo - Slap Back + Frozen Comb",
   "version": "1.0.0",
-  "description": "A hand-tuned Echoflanger comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "A hand-tuned comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo",

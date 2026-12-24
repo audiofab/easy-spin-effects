@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-flange",
-  "name": "Echoflanger - Flange",
+  "id": "swept-echo-flange",
+  "name": "Swept Echo - Flange",
   "version": "1.0.0",
-  "description": "An analog-style flanger modelled on the EHX Echoflanger, from slow swirl to jet whoosh and squealing feedback. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "An analog-style flanger, from slow swirl to jet whoosh and squealing feedback. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo"

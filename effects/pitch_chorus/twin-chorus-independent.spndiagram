@@ -1,9 +1,9 @@
 {
   "version": "1.0",
   "metadata": {
-    "name": "Echoflanger - Slap Back + Filter Matrix",
+    "name": "Twin Chorus - Independent",
     "author": "Audiofab",
-    "description": "A hand-tuned Echoflanger comb filter feeding a slap-back echo, so the repeats carry the metallic comb colour. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono. Knobs: POT0 Tune, POT1 Slap Time, POT2 Feedback."
+    "description": "A dual-LFO stereo chorus with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices. Knobs: POT0 Rate L, POT1 Depth, POT2 Rate R."
   },
   "canvas": {
     "zoom": 0.8,
@@ -57,64 +57,52 @@
       }
     },
     {
-      "id": "fm",
-      "type": "effects.modulation.echoflanger",
+      "id": "chL",
+      "type": "fx.chorus",
       "position": {
         "x": 240,
         "y": 0
       },
       "parameters": {
-        "range": 4,
-        "tune": 1,
-        "lfoOn": 0,
-        "rate": 0.5,
-        "width": 0.5,
-        "feedback": 1,
-        "tone": 8000,
-        "inputGain": -3,
-        "lfoSel": 1,
-        "maxDelay": 10
+        "baseDelay": 12,
+        "rate": 6,
+        "width": 8,
+        "lfoSel": 0,
+        "lfoPhase": 0
       }
     },
     {
-      "id": "sb",
-      "type": "effects.modulation.echoflanger",
+      "id": "chR",
+      "type": "fx.chorus",
       "position": {
-        "x": 480,
-        "y": 130
+        "x": 240,
+        "y": 260
       },
       "parameters": {
-        "range": 2,
-        "tune": 1,
-        "lfoOn": 1,
-        "rate": 1.2,
-        "width": 0.06,
-        "feedback": 0.3,
-        "tone": 3500,
-        "inputGain": 0,
-        "lfoSel": 0,
-        "maxDelay": 120
+        "baseDelay": 12,
+        "rate": 6,
+        "width": 8,
+        "lfoSel": 1,
+        "lfoPhase": 0
       }
     },
     {
-      "id": "sp",
-      "type": "math.stereo_spread",
+      "id": "mixL",
+      "type": "math.mixer2",
       "position": {
-        "x": 720,
+        "x": 480,
         "y": 0
       },
       "parameters": {
-        "mix": 0.5,
-        "gainA": -2,
-        "gainB": -2,
-        "rightPhase": 0
+        "gain1": -6,
+        "gain2": -6
       }
     },
     {
       "id": "dacL",
       "type": "output.dac",
       "position": {
-        "x": 960,
+        "x": 720,
         "y": 0
       },
       "parameters": {
@@ -126,12 +114,24 @@
       "id": "dacR",
       "type": "output.dac",
       "position": {
-        "x": 960,
+        "x": 720,
         "y": 130
       },
       "parameters": {
         "dacNumber": 1,
         "gain": 1
+      }
+    },
+    {
+      "id": "mixR",
+      "type": "math.mixer2",
+      "position": {
+        "x": 480,
+        "y": 260
+      },
+      "parameters": {
+        "gain1": -6,
+        "gain2": -6
       }
     }
   ],
@@ -143,92 +143,48 @@
         "portId": "out"
       },
       "to": {
-        "blockId": "fm",
-        "portId": "input"
+        "blockId": "chL",
+        "portId": "in"
       }
     },
     {
       "id": "c2",
       "from": {
-        "blockId": "fm",
+        "blockId": "adc",
         "portId": "out"
       },
       "to": {
-        "blockId": "sb",
-        "portId": "input"
+        "blockId": "chR",
+        "portId": "in"
       }
     },
     {
       "id": "c3",
       "from": {
-        "blockId": "pot0",
+        "blockId": "adc",
         "portId": "out"
       },
       "to": {
-        "blockId": "fm",
-        "portId": "tuneCV"
+        "blockId": "mixL",
+        "portId": "input1"
       }
     },
     {
       "id": "c4",
       "from": {
-        "blockId": "pot2",
+        "blockId": "chL",
         "portId": "out"
       },
       "to": {
-        "blockId": "fm",
-        "portId": "fbCV"
+        "blockId": "mixL",
+        "portId": "input2"
       }
     },
     {
       "id": "c5",
       "from": {
-        "blockId": "pot1",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "sb",
-        "portId": "tuneCV"
-      }
-    },
-    {
-      "id": "c6",
-      "from": {
-        "blockId": "adc",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "sp",
-        "portId": "dry"
-      }
-    },
-    {
-      "id": "c7",
-      "from": {
-        "blockId": "fm",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "sp",
-        "portId": "wetA"
-      }
-    },
-    {
-      "id": "c8",
-      "from": {
-        "blockId": "sb",
-        "portId": "out"
-      },
-      "to": {
-        "blockId": "sp",
-        "portId": "wetB"
-      }
-    },
-    {
-      "id": "c9",
-      "from": {
-        "blockId": "sp",
-        "portId": "outL"
+        "blockId": "mixL",
+        "portId": "output"
       },
       "to": {
         "blockId": "dacL",
@@ -236,10 +192,76 @@
       }
     },
     {
+      "id": "c6",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chL",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "pot2",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chR",
+        "portId": "lfo_rate"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chL",
+        "portId": "lfo_width"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "chR",
+        "portId": "lfo_width"
+      }
+    },
+    {
       "id": "c10",
       "from": {
-        "blockId": "sp",
-        "portId": "outR"
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input1"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "blockId": "chR",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "mixR",
+        "portId": "input2"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "blockId": "mixR",
+        "portId": "output"
       },
       "to": {
         "blockId": "dacR",

@@ -1,8 +1,8 @@
 {
-  "id": "analog-kid-inverted-vibrato",
-  "name": "Analog Kid - Inverted + Vibrato",
+  "id": "twin-chorus-inverted-vibrato",
+  "name": "Twin Chorus - Linked Inverted + Vibrato",
   "version": "1.0.0",
-  "description": "The Analog Kid with chorus on the left and pure vibrato on the right, locked to one rate and moving in opposite directions. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "description": "The Twin Chorus with chorus on the left and pure vibrato on the right, locked to one rate and moving in opposite directions. Plug into both outputs: the left and right sides are separate chorus voices.",
   "category": "Pitch / Chorus",
   "tags": [
     "chorus",

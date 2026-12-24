@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-chorus",
-  "name": "Echoflanger - Chorus",
+  "id": "swept-echo-chorus",
+  "name": "Swept Echo - Chorus",
   "version": "1.0.0",
-  "description": "The Echoflanger in chorus mode: a thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "A thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo"

@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-unpacked",
-  "name": "Echoflanger - Unpacked",
+  "id": "swept-echo-unpacked",
+  "name": "Swept Echo - Unpacked",
   "version": "1.0.0",
-  "description": "Echoflanger - Chorus + Flange rebuilt from basic blocks instead of the Echoflanger Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop.",
+  "description": "Swept Echo - Chorus + Flange rebuilt from basic blocks instead of the Swept Echo Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "chorus",
     "modulation",

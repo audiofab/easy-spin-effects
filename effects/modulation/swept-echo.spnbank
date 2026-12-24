@@ -1,13 +1,13 @@
 {
   "version": "2.0",
-  "name": "Echoflanger",
-  "description": "Six stereo programs modelled on the EHX Echoflanger: flange, chorus, slap-back, a hand-tuned filter matrix, and two combinations. Feedback is always the third knob. The first is Rate, or the delay time or tuning where nothing is being swept.",
+  "name": "Swept Echo",
+  "description": "Six stereo programs built on one swept analog-style delay: flange, chorus, slap-back, a hand-tuned comb filter, and two combinations. Feedback is always the third knob. The first is Rate, or the delay time or tuning where nothing is being swept.",
   "author": "",
   "license": "",
   "slots": [
     {
       "slot": 1,
-      "path": "echoflanger-flange.spndiagram",
+      "path": "swept-echo-flange.spndiagram",
       "name": "Flange",
       "description": "",
       "controls": [
@@ -33,7 +33,7 @@
     },
     {
       "slot": 2,
-      "path": "echoflanger-chorus.spndiagram",
+      "path": "swept-echo-chorus.spndiagram",
       "name": "Chorus",
       "description": "",
       "controls": [
@@ -59,7 +59,7 @@
     },
     {
       "slot": 3,
-      "path": "echoflanger-slap-back.spndiagram",
+      "path": "swept-echo-slap-back.spndiagram",
       "name": "Slap Back",
       "description": "",
       "controls": [
@@ -85,8 +85,8 @@
     },
     {
       "slot": 4,
-      "path": "echoflanger-filter-matrix.spndiagram",
-      "name": "Filter Matrix",
+      "path": "swept-echo-frozen-comb.spndiagram",
+      "name": "Frozen Comb",
       "description": "",
       "controls": [
         {
@@ -111,7 +111,7 @@
     },
     {
       "slot": 5,
-      "path": "echoflanger-chorus-flange.spndiagram",
+      "path": "swept-echo-chorus-flange.spndiagram",
       "name": "Chorus+Flange",
       "description": "",
       "controls": [
@@ -137,8 +137,8 @@
     },
     {
       "slot": 6,
-      "path": "echoflanger-slap-filter.spndiagram",
-      "name": "Slap+Filter",
+      "path": "swept-echo-slap-comb.spndiagram",
+      "name": "Slap+Comb",
       "description": "",
       "controls": [
         {

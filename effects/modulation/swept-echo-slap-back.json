@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-slap-back",
-  "name": "Echoflanger - Slap Back",
+  "id": "swept-echo-slap-back",
+  "name": "Swept Echo - Slap Back",
   "version": "1.0.0",
-  "description": "The Echoflanger in slap-back mode: dark, short analog-style echoes with a little pitch wobble. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "Dark, short analog-style echoes with a little pitch wobble. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo",

@@ -1,8 +1,8 @@
 {
-  "id": "arion-sch-1",
-  "name": "Arion SCH-1",
+  "id": "triangle-chorus",
+  "name": "Triangle Chorus",
   "version": "1.1.0",
-  "description": "A model of the Arion SCH-1 stereo chorus: its tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
+  "description": "A vintage-style stereo chorus: a tone stage and band-limited delay path, with a triangle LFO sweeping a separate delay for each output in opposite phase for a wide stereo image.",
   "category": "Pitch / Chorus",
   "tags": ["chorus", "modulation", "stereo", "bbd", "vintage"],
   "author": "Audiofab",

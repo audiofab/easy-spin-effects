@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-chorus-flange",
-  "name": "Echoflanger - Chorus + Flange",
+  "id": "swept-echo-chorus-flange",
+  "name": "Swept Echo - Chorus + Flange",
   "version": "1.0.0",
-  "description": "The Echoflanger flanger and chorus running side by side, each with its own LFO. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "A flanger and a chorus running side by side, each with its own LFO. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo",

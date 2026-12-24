@@ -2,7 +2,7 @@
   "version": "1.0",
   "metadata": {
     "name": "Stereo Vibrato",
-    "description": "Pitch vibrato in stereo: wet only, no dry signal. The input goes through the same tone stage as the Arion SCH-1 (Tone on Pot2), then feeds two Servo Delays centred on 3.05 ms. One sine/cosine LFO sweeps them a quarter cycle apart, the sine to the left DAC and the cosine to the right, so the pitch movement rolls between the two sides. Rate (Pot0) is cubed for finer control at slow speeds and never reaches zero. Depth (Pot1) scales the 1.5 ms sweep."
+    "description": "Pitch vibrato in stereo: wet only, no dry signal. The input goes through the same tone stage as the Triangle Chorus (Tone on Pot2), then feeds two Servo Delays centred on 3.05 ms. One sine/cosine LFO sweeps them a quarter cycle apart, the sine to the left DAC and the cosine to the right, so the pitch movement rolls between the two sides. Rate (Pot0) is cubed for finer control at slow speeds and never reaches zero. Depth (Pot1) scales the 1.5 ms sweep."
   },
   "blocks": [
     {

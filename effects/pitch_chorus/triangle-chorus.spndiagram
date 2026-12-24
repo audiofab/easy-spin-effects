@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "metadata": {
-    "name": "Arion SCH-1",
-    "description": "Model of the Arion SCH-1 stereo chorus. The input goes through the original's tone stage (Tone on Pot2) and pre-emphasis, then is band-limited the way the BBD path is and fed to two Servo Delays. One Triangle LFO (Rate on Pot0, 0.57 to 11.9 Hz) sweeps the two delays in opposite phase (Quad phase 180), and Pot1 scales the sweep depth. Each delay is mixed with the dry signal: delay A to the left DAC, delay B to the right, so the two outputs move against each other for a wide stereo image. Servo gain x32 keeps the delays tracking the triangle closely up to the top of the Rate range."
+    "name": "Triangle Chorus",
+    "description": "A vintage-style stereo chorus. The input goes through a tone stage (Tone on Pot2) and pre-emphasis, then is band-limited the way the BBD path is and fed to two Servo Delays. One Triangle LFO (Rate on Pot0, 0.57 to 11.9 Hz) sweeps the two delays in opposite phase (Quad phase 180), and Pot1 scales the sweep depth. Each delay is mixed with the dry signal: delay A to the left DAC, delay B to the right, so the two outputs move against each other for a wide stereo image. Servo gain x32 keeps the delays tracking the triangle closely up to the top of the Rate range."
   },
   "canvas": {
     "zoom": 0.5882144973211932,

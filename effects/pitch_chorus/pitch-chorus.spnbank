@@ -163,8 +163,8 @@
     },
     {
       "slot": 7,
-      "path": "arion-sch-1.spndiagram",
-      "name": "Arion SCH-1",
+      "path": "triangle-chorus.spndiagram",
+      "name": "Triangle Chorus",
       "description": "",
       "controls": [
         {

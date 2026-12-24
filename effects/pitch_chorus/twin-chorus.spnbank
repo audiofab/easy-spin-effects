@@ -1,13 +1,13 @@
 {
   "version": "2.0",
-  "name": "Analog Kid",
-  "description": "Five stereo programs modelled on the Lerxst Analog Kid dual-LFO chorus: independent or locked rates, in step or inverted, with chorus or vibrato on the right. The first knob is always Rate, the second Depth, and the third belongs to the right side.",
+  "name": "Twin Chorus",
+  "description": "Five dual-LFO stereo chorus programs: independent or locked rates, in step or inverted, with chorus or vibrato on the right. The first knob is always Rate, the second Depth, and the third belongs to the right side.",
   "author": "",
   "license": "",
   "slots": [
     {
       "slot": 1,
-      "path": "analog-kid-independent.spndiagram",
+      "path": "twin-chorus-independent.spndiagram",
       "name": "Independent",
       "description": "",
       "controls": [
@@ -33,8 +33,8 @@
     },
     {
       "slot": 2,
-      "path": "analog-kid-master-inverted.spndiagram",
-      "name": "Master Inverted",
+      "path": "twin-chorus-linked-inverted.spndiagram",
+      "name": "Linked Inverted",
       "description": "",
       "controls": [
         {
@@ -59,8 +59,8 @@
     },
     {
       "slot": 3,
-      "path": "analog-kid-master-regular.spndiagram",
-      "name": "Master Regular",
+      "path": "twin-chorus-linked.spndiagram",
+      "name": "Linked",
       "description": "",
       "controls": [
         {
@@ -85,7 +85,7 @@
     },
     {
       "slot": 4,
-      "path": "analog-kid-independent-vibrato.spndiagram",
+      "path": "twin-chorus-independent-vibrato.spndiagram",
       "name": "Indep Vibrato",
       "description": "",
       "controls": [
@@ -111,7 +111,7 @@
     },
     {
       "slot": 5,
-      "path": "analog-kid-inverted-vibrato.spndiagram",
+      "path": "twin-chorus-inverted-vibrato.spndiagram",
       "name": "Invert Vibrato",
       "description": "",
       "controls": [

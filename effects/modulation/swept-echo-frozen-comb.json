@@ -1,11 +1,11 @@
 {
-  "id": "echoflanger-filter-matrix",
-  "name": "Echoflanger - Filter Matrix",
+  "id": "swept-echo-frozen-comb",
+  "name": "Swept Echo - Frozen Comb",
   "version": "1.0.0",
-  "description": "The Echoflanger in Filter Matrix mode: a flanger frozen in place, tuned by hand for hollow, metallic, bell-like tones. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
+  "description": "A flanger frozen in place, tuned by hand for hollow, metallic, bell-like tones. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono.",
   "category": "Modulation",
   "tags": [
-    "echoflanger",
+    "swept echo",
     "flanger",
     "modulation",
     "stereo",

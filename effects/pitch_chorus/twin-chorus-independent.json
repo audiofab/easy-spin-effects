@@ -1,8 +1,8 @@
 {
-  "id": "analog-kid-independent",
-  "name": "Analog Kid - Independent",
+  "id": "twin-chorus-independent",
+  "name": "Twin Chorus - Independent",
   "version": "1.0.0",
-  "description": "A dual-LFO stereo chorus modelled on the Lerxst Analog Kid, with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices.",
+  "description": "A dual-LFO stereo chorus with a separate rate for each side so the two drift in and out of step. Plug into both outputs: the left and right sides are separate chorus voices.",
   "category": "Pitch / Chorus",
   "tags": [
     "chorus",

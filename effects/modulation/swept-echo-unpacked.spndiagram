@@ -1,9 +1,9 @@
 {
   "version": "1.0",
   "metadata": {
-    "name": "Echoflanger - Unpacked",
+    "name": "Swept Echo - Unpacked",
     "author": "Audiofab",
-    "description": "Echoflanger - Chorus + Flange rebuilt from basic blocks instead of the Echoflanger Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop. Knobs: POT0 Rate, POT1 Width, POT2 Feedback."
+    "description": "Swept Echo - Chorus + Flange rebuilt from basic blocks instead of the Swept Echo Voice block, as a reference for building your own. Sounds the same. Open it in the editor and probe the wires to watch the LFOs, delay times and feedback loop. Knobs: POT0 Rate, POT1 Width, POT2 Feedback."
   },
   "canvas": {
     "zoom": 0.6,

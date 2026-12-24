@@ -1,0 +1,211 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Swept Echo - Chorus",
+    "author": "Audiofab",
+    "description": "A thick, slightly dark chorus that gets more metallic as Feedback comes up. Stereo: the dry signal sits in the centre and the effect spreads across both outputs; use the left output alone for mono. Knobs: POT0 Rate, POT1 Width, POT2 Feedback."
+  },
+  "canvas": {
+    "zoom": 0.8,
+    "panX": 40,
+    "panY": 40
+  },
+  "blocks": [
+    {
+      "id": "adc",
+      "type": "input.adc",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "adcNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "pot0",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 130
+      },
+      "parameters": {
+        "potNumber": 0
+      }
+    },
+    {
+      "id": "pot1",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 260
+      },
+      "parameters": {
+        "potNumber": 1
+      }
+    },
+    {
+      "id": "pot2",
+      "type": "input.pot",
+      "position": {
+        "x": 0,
+        "y": 390
+      },
+      "parameters": {
+        "potNumber": 2
+      }
+    },
+    {
+      "id": "ch",
+      "type": "effects.modulation.swept_echo",
+      "position": {
+        "x": 240,
+        "y": 0
+      },
+      "parameters": {
+        "range": 2,
+        "tune": 0.6,
+        "lfoOn": 1,
+        "rate": 5,
+        "width": 0.6,
+        "feedback": 0.9,
+        "tone": 5000,
+        "inputGain": -3,
+        "lfoSel": 0,
+        "maxDelay": 30
+      }
+    },
+    {
+      "id": "sp",
+      "type": "math.stereo_spread",
+      "position": {
+        "x": 480,
+        "y": 0
+      },
+      "parameters": {
+        "mix": 0.5,
+        "gainA": 0,
+        "gainB": 0,
+        "rightPhase": 0
+      }
+    },
+    {
+      "id": "dacL",
+      "type": "output.dac",
+      "position": {
+        "x": 720,
+        "y": 0
+      },
+      "parameters": {
+        "dacNumber": 0,
+        "gain": 1
+      }
+    },
+    {
+      "id": "dacR",
+      "type": "output.dac",
+      "position": {
+        "x": 720,
+        "y": 130
+      },
+      "parameters": {
+        "dacNumber": 1,
+        "gain": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch",
+        "portId": "input"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "blockId": "pot0",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch",
+        "portId": "rateCV"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "blockId": "pot1",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch",
+        "portId": "widthCV"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "blockId": "adc",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sp",
+        "portId": "dry"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "blockId": "ch",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "sp",
+        "portId": "wetA"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "blockId": "sp",
+        "portId": "outL"
+      },
+      "to": {
+        "blockId": "dacL",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "blockId": "sp",
+        "portId": "outR"
+      },
+      "to": {
+        "blockId": "dacR",
+        "portId": "in"
+      }
+    },
+    {
+      "id": "c_fb",
+      "from": {
+        "blockId": "pot2",
+        "portId": "out"
+      },
+      "to": {
+        "blockId": "ch",
+        "portId": "fbCV"
+      }
+    }
+  ],
+  "customBlocks": {
+    "effects.modulation.swept_echo": "---\n{\n  \"type\": \"effects.modulation.swept_echo\",\n  \"name\": \"Swept Echo Voice\",\n  \"category\": \"Effects\",\n  \"subcategory\": \"Modulation\",\n  \"description\": \"Swept analog-style delay voice: flanger, chorus, slap-back or tuned comb, set by Max Delay and Range. Feedback above 1.0 squeals without clipping. Wet only, so mix the dry signal yourself. Each voice uses one SIN/RMP LFO pair.\",\n  \"color\": \"#24F2F2\",\n  \"width\": 200,\n  \"inputs\": [\n    { \"id\": \"input\", \"name\": \"Input\", \"type\": \"audio\", \"required\": true },\n    { \"id\": \"tuneCV\", \"name\": \"Tune\", \"type\": \"control\", \"required\": false, \"parameter\": \"tune\" },\n    { \"id\": \"rateCV\", \"name\": \"LFO Rate\", \"type\": \"control\", \"required\": false },\n    { \"id\": \"widthCV\", \"name\": \"LFO Width\", \"type\": \"control\", \"required\": false, \"parameter\": \"width\" },\n    { \"id\": \"fbCV\", \"name\": \"Feedback\", \"type\": \"control\", \"required\": false, \"parameter\": \"feedback\" }\n  ],\n  \"outputs\": [\n    { \"id\": \"out\", \"name\": \"Wet Out\", \"type\": \"audio\" }\n  ],\n  \"parameters\": [\n    { \"id\": \"maxDelay\", \"name\": \"Max Delay (ms)\", \"type\": \"number\", \"default\": 10, \"min\": 1, \"max\": 120, \"step\": 0.1, \"conversion\": \"MS_TO_SAMPLES\",\n      \"description\": \"Longest delay the voice reaches (Tune and LFO both at the top). Flange ~10 ms, Chorus ~30 ms, Slap Back ~120 ms.\" },\n    { \"id\": \"range\", \"name\": \"Range (octaves)\", \"type\": \"number\", \"default\": 4, \"min\": 0.25, \"max\": 7.5, \"step\": 0.05,\n      \"description\": \"How far below Max Delay the bottom of the travel sits, in octaves (halvings of the delay). 4 octaves on 10 ms reaches down to about 0.85 ms. The delay is 8 samples + the octave curve over the rest, so the shortest possible delay is 8 samples (0.24 ms) at any setting.\" },\n    { \"id\": \"tune\", \"name\": \"Tune\", \"type\": \"number\", \"default\": 0.5, \"min\": 0, \"max\": 1, \"step\": 0.01,\n      \"description\": \"Centre of the sweep across the Range, 0 = shortest delay, 1 = Max Delay (on an octave scale). With a Tune CV patched this is the CV's ceiling, so leave it at 1.0 to give the pot the full travel.\" },\n    { \"id\": \"lfoOn\", \"name\": \"LFO\", \"type\": \"select\", \"default\": 1,\n      \"options\": [ { \"label\": \"On\", \"value\": 1 }, { \"label\": \"Off (static comb)\", \"value\": 0 } ],\n      \"description\": \"Off frees the SIN LFO and holds the delay at Tune: a manually tuned comb filter.\" },\n    { \"id\": \"rate\", \"name\": \"LFO Rate (Hz)\", \"type\": \"number\", \"default\": 0.5, \"min\": 0.05, \"max\": 10, \"step\": 0.01, \"conversion\": \"HZ_TO_LFO_RATE\",\n      \"description\": \"Sweep rate. A patched Rate CV sweeps from the minimum up to this value.\" },\n    { \"id\": \"width\", \"name\": \"LFO Width\", \"type\": \"number\", \"default\": 0.5, \"min\": 0, \"max\": 1, \"step\": 0.01,\n      \"description\": \"Peak-to-peak sweep as a fraction of the Range (1.0 sweeps the whole Range). The sweep is clamped at both ends of the Range, so a wide sweep around an off-centre Tune flattens at the end it hits.\" },\n    { \"id\": \"feedback\", \"name\": \"Feedback\", \"type\": \"number\", \"default\": 0.5, \"min\": -1.25, \"max\": 1.25, \"step\": 0.01,\n      \"description\": \"Loop gain. Negative inverts the regeneration (hollower flange). Magnitudes above 1.0 self-oscillate; a soft limiter in the loop bounds the squeal at about -3.5 dBFS instead of clipping. With a Feedback CV patched this is the CV's ceiling.\" },\n    { \"id\": \"tone\", \"name\": \"BBD Tone\", \"type\": \"number\", \"default\": 5000, \"min\": 1000, \"max\": 12000, \"step\": 10, \"conversion\": \"LOGFREQ\",\n      \"description\": \"One-pole low-pass in the delay path, standing in for a BBD's anti-alias filtering. Inside the loop, so repeats darken.\" },\n    { \"id\": \"loopCut\", \"name\": \"Loop Low Cut\", \"type\": \"number\", \"default\": 40, \"min\": 10, \"max\": 200, \"step\": 1, \"conversion\": \"LOGFREQ\",\n      \"description\": \"High-pass in the feedback path only; the first echo is untouched. Without it a loop gain above 1.0 also applies at DC, and the squeal can settle into a silent constant level. Higher values thin the repeats.\" },\n    { \"id\": \"inputGain\", \"name\": \"Input Gain\", \"type\": \"number\", \"default\": -3, \"min\": -24, \"max\": 0, \"step\": 0.1, \"conversion\": \"DBLEVEL\",\n      \"description\": \"Level into the delay line. Lower it if hot input drives the loop limiter when you don't want it to.\" },\n    { \"id\": \"lfoSel\", \"name\": \"LFO Select\", \"type\": \"select\", \"default\": 0,\n      \"options\": [ { \"label\": \"SIN0 + RMP0\", \"value\": 0 }, { \"label\": \"SIN1 + RMP1\", \"value\": 1 } ],\n      \"description\": \"Which LFO pair this voice uses. Two voices in one patch must use different pairs.\" }\n  ],\n  \"memories\": [\n    { \"id\": \"line\", \"size\": \"${maxDelay} + 2\" }\n  ],\n  \"registers\": [ \"mod\", \"tgt\", \"lp\", \"hp\", \"t\" ]\n}\n---\n; Tune and the LFO both move the delay on an exponential (octave) scale, the way a\n; BBD's clock sweep does, so the sweep sounds even at both ends. The read is\n; interpolated at any Tune position: a ramp LFO is servoed onto the target.\n; Limit: the servoed ramp has a maximum slew, so very deep sweeps at long delays and\n; fast rates fall short (120 ms over 7.5 octaves at 10 Hz reaches about 60% of its\n; depth). Every setting up to 30 ms tracks within 1%.\n@if isequalto lfoSel 0\n@equals sinNum SIN0\n@equals sinRate SIN0_RATE\n@equals rmpNum RMP0\n@equals rmpRate RMP0_RATE\n@else\n@equals sinNum SIN1\n@equals sinRate SIN1_RATE\n@equals rmpNum RMP1\n@equals rmpRate RMP1_RATE\n@endif\n\n@section init\nskp run, done_lfo\n@if isequalto lfoOn 1\nwlds ${sinNum}, ${rate}, 32767\n@endif\n; Ramp at rate 0: the servo below sets its rate every sample.\n; Size 4096 -> cho rdal reads position/8192, so position (samples) = rdal * 8192.\nwldr ${rmpNum}, 0, 4096\ndone_lfo:\n\n@section main\n@if pinConnected(input)\n\n@assert ${param.maxDelay} <= 4000, \"Swept Echo: Max Delay must stay under ~122 ms (the 4096-sample servo ramp).\"\n\n; ---- 1. Sweep position z in [-1, 1] -----------------------------------------\n@if isequalto lfoOn 1\n@if pinConnected(rateCV)\nrdax ${input.rateCV}, ${rate} / 512.0\nsof 1.0, ${param.rate.min} / 512.0\nwrax ${sinRate}, 0.0\n@endif\ncho rdal, ${sinNum}          ; +/-1.0 (full amplitude loaded in init)\n@mulcv widthCV               ; x width (x pot)\nwrax ${reg.mod}, 0.0\n@endif\n\n@cv tuneCV                   ; ACC = tune (x pot), 0..1\nsof 1.999, -1.0              ; -> -1 .. +1  (one MAC, no intermediate clip)\n@if isequalto lfoOn 1\nrdax ${reg.mod}, 1.0         ; + sweep. ACC saturation clamps z to [-1, 1]:\n@endif                       ; the sweep pins at the ends of the Range.\n\n; ---- 2. Octave scale: delay = maxDelay * 2^((x - 1) * range), x = (z+1)/2 ---\n; exp computes 2^(16*ACC), so ACC = (z - 1) * range / 32.\nsof ${param.range} / 32.0, -${param.range} / 32.0\nexp 1.0, 0.0                 ; delay / maxDelay, in (0, 1]\n; -> ramp readback units (samples / 8192), with an 8-sample floor:\n;    delay = 8 + r * (maxDelay - 8). The floor keeps the servo target off zero,\n;    where a one-sample undershoot would wrap the ramp to the far end of the\n;    buffer (a loud glitch every LFO cycle). 8/8192 = 1/1024 is exact in S.10.\nsof (${maxDelay} - 8) / 8192.0, 8 / 8192.0\nwrax ${reg.tgt}, 0.0\n\n; ---- 3. Servo the ramp onto the target (gain 64; see SKILL.md) -------------\ncho rdal, ${rmpNum}\nrdax ${reg.tgt}, -1.0\nsof -2.0, 0.0\nsof -2.0, 0.0\nsof -2.0, 0.0\nsof -2.0, 0.0\nsof -2.0, 0.0\nsof -2.0, 0.0\nwrax ${rmpRate}, 0.0\n\n; ---- 4. Interpolated read, BBD tone -----------------------------------------\ncho rda, ${rmpNum}, REG | COMPC, ${mem.line}\ncho rda, ${rmpNum}, 0, ${mem.line} + 1\nrdfx ${reg.lp}, ${tone}\nwrax ${reg.lp}, 1.0\nwrax ${output.out}, 1.0\n\n; ---- 5. Regeneration through a soft limiter, then write the line ----------\n; y = x - x^3/3: unity gain for small signals, flattens to 0.667 at |x| = 1,\n; and ACC saturation holds |x| <= 1, so the loop can exceed unity gain (squeal)\n; and settle into a bounded oscillation rather than hard clipping.\n; Low cut first (ACC still holds the wet): hp tracks the wet's slow average, and\n; wrhx leaves wet - average. The loop then has no gain at DC, where it would\n; otherwise latch at a constant level instead of squealing.\nrdfx ${reg.hp}, ${loopCut}\nwrhx ${reg.hp}, -1.0\n@mulcv fbCV                  ; wet * feedback (x pot)\nrdax ${input.input}, ${inputGain}\nwrax ${reg.t}, 1.0\nmulx ${reg.t}\nmulx ${reg.t}\nsof -0.33333, 0.0\nrdax ${reg.t}, 1.0\nwra ${mem.line}, 0.0\n\n@endif\n"
+  }
+}
